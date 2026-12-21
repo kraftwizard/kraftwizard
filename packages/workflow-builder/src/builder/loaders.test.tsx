@@ -125,12 +125,15 @@ describe('host loaders get the tenant context (EMB-11)', () => {
     const { select } = setup({ dataSources: { forms }, versions, templates, inFlight, onPublish: vi.fn(), context: CONTEXT });
     select('form');
     await waitFor(() => expect(forms).toHaveBeenCalledWith(expect.objectContaining({ stepType: 'trigger.form', context: CONTEXT })));
+    // A panel asks its loader in an effect, which can run a moment after its
+    // lazy chunk replaces the loading placeholder (Node 22 in CI saw no call
+    // yet), so each of these waits for the call, as the publish check does.
     fireEvent.click(screen.getByRole('tab', { name: 'Versions' }));
     await loaded();
-    expect(versions).toHaveBeenCalledWith(CONTEXT);
+    await waitFor(() => expect(versions).toHaveBeenCalledWith(CONTEXT));
     fireEvent.click(screen.getByRole('tab', { name: 'Templates' }));
     await loaded();
-    expect(templates).toHaveBeenCalledWith(CONTEXT);
+    await waitFor(() => expect(templates).toHaveBeenCalledWith(CONTEXT));
     expect(await screen.findByText('Lead routing')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Publish' }));
     await loaded();
