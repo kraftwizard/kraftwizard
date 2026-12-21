@@ -5,7 +5,11 @@
     "baseUrl": ".",
     "noEmit": false,
     "declaration": true,
-    "paths": { "@/*": ["./src/*"] }
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kraftwizard/expressions": ["../expressions/src/index.ts"],
+      "@kraftwizard/expressions/checks": ["../expressions/src/checks.ts"]
+    }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.ts"]

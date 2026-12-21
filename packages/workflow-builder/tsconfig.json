@@ -11,7 +11,16 @@
       "@kraftwizard/expressions": ["../expressions/src/index.ts"],
       "@kraftwizard/workflow-core": ["../workflow-core/src/index.ts"],
       "@kraftwizard/workflow-core/runtime": ["../workflow-core/src/runtime-entry/index.ts"],
-      "@kraftwizard/workflow-core/ops": ["../workflow-core/src/ops/index.ts"]
+      "@kraftwizard/workflow-core/ops": ["../workflow-core/src/ops/index.ts"],
+      "@kraftwizard/expressions/checks": ["../expressions/src/checks.ts"],
+      "@kraftwizard/workflow-core/git": ["../workflow-core/src/git/index.ts"],
+      "@kraftwizard/workflow-core/mcp": ["../workflow-core/src/mcp/index.ts"],
+      "@kraftwizard/workflow-core/partners": ["../workflow-core/src/partners/index.ts"],
+      "@kraftwizard/workflow-core/sandbox": ["../workflow-core/src/sandbox/index.ts"],
+      "@kraftwizard/workflow-core/steps": ["../workflow-core/src/steps-external/index.ts"],
+      "@kraftwizard/workflow-core/postgres": ["../workflow-core/src/postgres/index.ts"],
+      "@kraftwizard/workflow-core/webhooks": ["../workflow-core/src/webhooks/index.ts"],
+      "@kraftwizard/workflow-core/testing": ["../workflow-core/src/testing/index.ts"]
     }
   },
   "include": ["src/**/*"],

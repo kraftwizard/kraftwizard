@@ -1535,6 +1535,11 @@ width control doing nothing. Grid subtracts the gap from the tracks for you.
 
 Stacked (implicit) rows always render full width.
 
+The span goes through `--kwf-cell-span`, which the components' stylesheet
+sets to the full grid when the row is narrow (a phone, a sidebar), so
+fields side by side on a desktop stack there instead of squeezing. With no
+stylesheet the variable is unset and the span applies as before.
+
 ```ts
 function getFieldWidthStyle(field: FieldDefinition, explicitRow: boolean): React__default.CSSProperties;
 ```

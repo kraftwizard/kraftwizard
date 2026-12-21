@@ -8,10 +8,11 @@
       "@kraftwizard/forms-core": ["../core/src/index.ts"],
       "@kraftwizard/forms-core/*": ["../core/src/*"],
       "@kraftwizard/forms-components": ["../components/src/index.ts"],
-      "@kraftwizard/forms-components/*": ["../components/src/*"]
+      "@kraftwizard/forms-components/*": ["../components/src/*"],
+      "@kraftwizard/expressions": ["../expressions/src/index.ts"],
+      "@kraftwizard/expressions/checks": ["../expressions/src/checks.ts"]
     }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "**/*.test.ts", "**/*.test.tsx"]
 }
-
