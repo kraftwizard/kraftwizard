@@ -1,6 +1,6 @@
 {
   "name": "@kraftwizard/expressions",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Safe expression evaluation for KraftWizard computed fields — no eval, no Function constructor, CSP-friendly",
   "author": "AKSHITH JOBIRIN S",
   "license": "MIT",

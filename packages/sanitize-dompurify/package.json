@@ -1,6 +1,6 @@
 {
   "name": "@kraftwizard/sanitize-dompurify",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "DOMPurify-backed sanitizer for KraftWizard's HTML-rendering fields",
   "author": "AKSHITH JOBIRIN S",
   "license": "MIT",

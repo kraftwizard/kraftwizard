@@ -1,5 +1,0 @@
----
-'@kraftwizard/workflow-builder': minor
----
-
-Licence keys follow policy v2, from the shared check the forms builder uses. A key lists its domains with no wildcard: `*` and `*.acme.com` cover nothing, and a domain covers its subdomains only when the key was issued with `subdomains`. Preview deployments on Vercel, Netlify and Cloudflare Pages are covered when the key lists their project in `previews`, and no longer because a preview is named for a licensed domain. A version released after the key's `updatesUntil` stays licensed, with no badge and no KraftWizard marks, and the browser console says once to renew; `verifyLicense` returns `{ state: 'licensed', payload, warning: 'updates_lapsed' }`, and `LicenseStatus` gains that `warning`. Every key is format `v: 2` and names its signing key. No customer keys were issued before this, so there is nothing to migrate; a development key from a preview build must be signed again. Nothing more loads up front: the warning is printed by the licence check, which loads after first paint.

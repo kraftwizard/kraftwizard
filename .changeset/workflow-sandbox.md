@@ -1,5 +1,0 @@
----
-'@kraftwizard/workflow-core': minor
----
-
-The Run code step behind a real isolation boundary, in a new server-only entry, `@kraftwizard/workflow-core/sandbox`. Each run is a new Node process, under Node's permission model with an empty environment, a heap cap and a wall-clock kill, running the code in QuickJS compiled to WebAssembly with no host function exposed: no network, files, timers, `require`, `process` or environment, only the ECMAScript built-ins. Memory, stack, time, input and result limits apply. The step is off for every tenant until the host's `enabledFor` turns it on, and isn't a built-in: hosts register `CODE_STEP`, and a definition with it requires the new `customCode` feature. Needs Node 22.13 or later (or 23.5 or later) — on an older Node `createCodeSandbox()` refuses to run — and the optional peers `quickjs-emscripten-core` and `@jitl/quickjs-wasmfile-release-sync`, pinned to 0.32.0 (MIT; see THIRD_PARTY_NOTICES.md). New guide: docs/custom-code.md; the threat model gains threat 11.

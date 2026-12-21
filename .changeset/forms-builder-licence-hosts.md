@@ -1,5 +1,0 @@
----
-'@kraftwizard/forms-builder': minor
----
-
-Licence hosts, shared with the workflow builder. **Breaking:** `verifyLicense(key, host, product, trust?)` takes the product explicitly, `'forms'` or `'workflow'`, as its third argument; a call from plain JavaScript that passes the trust third still checks Forms, as before. `host` is a hostname, or `{ hostname, protocol, electron }` (the new `LicenseHost` type). **Changed:** without a key, only `localhost`, `*.localhost` and loopback addresses (`127.x.x.x`, `[::1]`) run without the watermark; `*.local` names and `0.0.0.0` now need a key. A key covers preview deployments on `*.vercel.app`, `*.netlify.app` and `*.pages.dev` only for its own projects: one named for a licensed domain (`acme-git-main-team.vercel.app` for `acme.com`), or one the key lists; any key covered every preview before. Keys can carry a new optional `allow` list — `customDomains` (any host, for a SaaS whose tenants bring their own domains), `file` (pages opened from a file) and `electron` (Electron apps) — and keys without it verify as before. The editors pass the page's protocol and Electron to the check.
