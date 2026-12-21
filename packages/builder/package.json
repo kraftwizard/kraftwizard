@@ -1,6 +1,6 @@
 {
   "name": "@kraftwizard/forms-builder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "KraftWizard Builder - Drag-and-drop form designer for React",
   "author": "Ciranta IT",
   "license": "SEE LICENSE IN LICENSE.md",
@@ -78,7 +78,7 @@
     "build:css": "tailwindcss -i ./src/styles/builder.css -o ./dist/styles.css --minify && node ../../scripts/layer-css.mjs dist/styles.css dist/styles.layer.css"
   },
   "peerDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
   },
@@ -86,15 +86,15 @@
     "@dnd-kit/core": "^6.1.0",
     "@dnd-kit/sortable": "^8.0.0",
     "@dnd-kit/utilities": "^3.2.2",
-    "@kraftwizard/expressions": "^0.1.0",
-    "@kraftwizard/forms-components": "^0.1.0",
+    "@kraftwizard/expressions": "^0.2.0",
+    "@kraftwizard/forms-components": "^0.2.0",
     "clsx": "^2.1.0",
     "jspdf": "^4.0.0",
     "tailwind-merge": "^2.2.0",
     "zustand": "^4.5.0"
   },
   "devDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "ajv": "^6.15.0",

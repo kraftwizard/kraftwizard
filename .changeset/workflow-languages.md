@@ -1,5 +1,0 @@
----
-'@kraftwizard/workflow-builder': minor
----
-
-Draft packs for five more languages: French, German, Brazilian Portuguese, Arabic and Hebrew. They are machine-translated, not yet reviewed by native speakers, and not yet supported. Each is a pack under `@kraftwizard/workflow-builder/locales/<code>` that a host passes as `messages` with its `locale`. A pack covers every string of the editor, the run screens and the ops screens, including the built-in steps' names, setting labels and options, the step summaries on the canvas and schedule descriptions; settings help in the language loads with `locale`. Plurals follow each language's rules (`Intl.PluralRules`), falling back to `other`. `Locale` gains the five codes. Spanish, which loads with the editor, now also translates settings help and options (loaded the first time an editor runs in Spanish) and the canvas summaries. A host can translate its own steps with `step.<type>`, `field.<type>.<setting>`, `.help` and `.opt.<value>` keys. Behaviour note: English summaries now use real plurals ("1 case", "Every minute" for `*/1`).

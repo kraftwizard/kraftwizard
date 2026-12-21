@@ -1,7 +1,0 @@
----
-'@kraftwizard/workflow-core': minor
----
-
-Secrets are used only whole. Redaction finds a secret's own text, so a value worked out from one — `{{ substring(secrets.x, 1) }}`, `{{ join(split(secrets.x, ""), " ") }}` — was saved in the clear. **Breaking:** `validate()` now refuses, with the new issue code `secret.use`, every use of `secrets` but a bare `{{secrets.NAME}}`: a function, pipe or operator on it, a property or index of it, `{{secrets}}` itself or a computed name, a secret compared (a condition's operands, Switch's value), a secret in a number field, and any secret in Run code or in Run workflow's input. A definition that did any of these validated before and now fails, so the runtime refuses to start or activate it. The docs now say plainly that redaction protects logs and stored run data, not exfiltration: an editor who may use a secret can still send it to a server they control.
-
-Webhook requests that fail verification no longer use up the tenant's webhook limit. Only a delivery that passes its signature or token check counts as `webhook`; one that fails first — a bad or missing signature or token, no active workflow at that address, the wrong method, too large a body — counts as the new `InboundKind` `'webhook.unverified'`, and past that limit gets 429 with `Retry-After` instead of 401, 404, 405 or 413. A signed delivery is now limited after it is verified rather than before anything is read. An `inboundLimit` with a `perMinute` function gives `webhook.unverified` its own number; a fixed number applies to it separately.

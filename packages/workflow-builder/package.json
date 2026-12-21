@@ -1,6 +1,6 @@
 {
   "name": "@kraftwizard/workflow-builder",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The KraftWizard workflow builder: an embeddable React editor, run list and run inspector for your users' workflows",
   "author": "Ciranta IT",
   "license": "SEE LICENSE IN LICENSE.md",
@@ -129,18 +129,18 @@
     "playground:build": "node scripts/build-css.mjs && vite build --config playground/vite.config.mjs --outDir dist --emptyOutDir"
   },
   "dependencies": {
-    "@kraftwizard/forms-components": "^0.1.0",
-    "@kraftwizard/expressions": "^0.1.0",
+    "@kraftwizard/forms-components": "^0.2.0",
+    "@kraftwizard/expressions": "^0.2.0",
     "@xyflow/react": "^12.11.6"
   },
   "peerDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0",
-    "@kraftwizard/workflow-core": "^0.1.0"
+    "@kraftwizard/workflow-core": "^0.2.0"
   },
   "devDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "react": "^18.2.0 || ^19.0.0",
@@ -148,7 +148,7 @@
     "rimraf": "^5.0.5",
     "tsup": "^8.5.1",
     "vitest": "^4.1.12",
-    "@kraftwizard/workflow-core": "^0.1.0",
+    "@kraftwizard/workflow-core": "^0.2.0",
     "pg": "^8.23.1",
     "@types/pg": "^8.23.1"
   },

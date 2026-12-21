@@ -1,6 +1,6 @@
 {
   "name": "@kraftwizard/forms-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "KraftWizard Components — accessible React form components",
   "author": "Ciranta IT",
   "license": "MIT",
@@ -68,7 +68,7 @@
     "test:tz": "TZ=Asia/Kolkata vitest run src/test/dates.test.tsx && TZ=America/New_York vitest run src/test/dates.test.tsx"
   },
   "peerDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "@react-google-maps/api": "^2.20.4",
     "react": "^18.0.0 || ^19.0.0",
     "react-dom": "^18.0.0 || ^19.0.0"
@@ -92,7 +92,7 @@
     "tailwind-merge": "^2.2.0"
   },
   "devDependencies": {
-    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.2.0",
     "@react-google-maps/api": "^2.20.8",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
