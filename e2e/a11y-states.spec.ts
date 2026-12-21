@@ -72,10 +72,22 @@ const STATES: Record<string, (page: Page) => Promise<void>> = {
     const form = await preview(page);
     await form.getByRole('combobox', { name: /^Plan/ }).click();
     await expect(page.getByRole('listbox')).toBeVisible();
-    // The list highlights an option a frame after it opens. Scanned in that
-    // frame, axe read an option's highlighted background with its text not yet
-    // recoloured (iPhone in CI: #17151f on #5b4cf0, 3.21:1). Scan once it has.
-    await expect(page.locator('[role="option"][data-highlighted]')).toHaveCount(1);
+    // The list highlights an option as it opens, and WebKit recolours it over a
+    // few frames: the option's background and colour first, then, a frame
+    // later, the label inside it, which inherits that colour. Scanned in that
+    // frame, axe read the label's old colour on the new background (CI, WebKit
+    // and iPhone: #17151f on #5b4cf0, 3.21:1). Scan once the label has caught up.
+    const highlighted = page.locator('[role="option"][data-highlighted]');
+    await expect(highlighted).toHaveCount(1);
+    await expect
+      .poll(() =>
+        highlighted.evaluate((option) => {
+          const label = option.querySelector('span');
+          const style = getComputedStyle(option);
+          return !!label && style.backgroundColor !== 'rgba(0, 0, 0, 0)' && getComputedStyle(label).color === style.color;
+        })
+      )
+      .toBe(true);
   },
   'a date picker open': async (page) => {
     // A date that showed the today cell on the browser's button face, below
