@@ -51,6 +51,11 @@ jobs:
       - name: Pack
         run: node scripts/release-tarballs.mjs pack release-tarballs
 
+      # The smoke test opens each consumer build in Chromium, as CI's Packaging
+      # job does; without this it stopped at "Playwright was just installed".
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
       # A release that skips these can ship a tarball that installs but does
       # not work, which is unfixable: npm versions burn permanently and the
       # unpublish window is 72 hours.
