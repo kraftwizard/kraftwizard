@@ -265,8 +265,8 @@ applies it.
 ## Development
 
 ```bash
-git clone <repository-url> kraftwizard
-cd kraftwizard/sdk
+git clone https://github.com/kraftwizard/kraftwizard.git
+cd kraftwizard
 npm install
 
 npm run build       # all packages, in dependency order

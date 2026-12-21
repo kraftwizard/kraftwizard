@@ -6,8 +6,8 @@ that matter, and the checks CI runs.
 ## Setup
 
 ```bash
-git clone <repository-url> kraftwizard
-cd kraftwizard/sdk
+git clone https://github.com/kraftwizard/kraftwizard.git
+cd kraftwizard
 npm install
 npm run build
 ```

@@ -167,10 +167,10 @@
   "homepage": "https://workflow.kraftwizard.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "url": "git+https://github.com/kraftwizard/kraftwizard.git",
     "directory": "packages/workflow-builder"
   },
   "bugs": {
-    "url": "https://github.com/kraftwizard/sdk/issues"
+    "url": "https://github.com/kraftwizard/kraftwizard/issues"
   }
 }

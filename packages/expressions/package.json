@@ -73,10 +73,10 @@
   "homepage": "https://forms.kraftwizard.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "url": "git+https://github.com/kraftwizard/kraftwizard.git",
     "directory": "packages/expressions"
   },
   "bugs": {
-    "url": "https://github.com/kraftwizard/sdk/issues"
+    "url": "https://github.com/kraftwizard/kraftwizard/issues"
   }
 }
