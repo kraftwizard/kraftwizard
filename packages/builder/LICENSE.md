@@ -1,6 +1,6 @@
 # KraftWizard Forms Builder — Commercial License
 
-Copyright (c) 2025 AKSHITH JOBIRIN S. All rights reserved.
+Copyright (c) 2025 Ciranta IT. All rights reserved.
 
 `@kraftwizard/forms-builder` is **commercial software**. It is not MIT-licensed, and it is
 not covered by the MIT licence that applies to `@kraftwizard/forms-core`,

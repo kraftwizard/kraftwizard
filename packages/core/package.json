@@ -2,7 +2,7 @@
   "name": "@kraftwizard/forms-core",
   "version": "0.1.0",
   "description": "KraftWizard Core - JSON schema parser and form renderer for React",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "MIT",
   "engines": {
     "node": ">=22"

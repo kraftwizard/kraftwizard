@@ -2,7 +2,7 @@
   "name": "@kraftwizard/forms-builder",
   "version": "0.1.0",
   "description": "KraftWizard Builder - Drag-and-drop form designer for React",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "SEE LICENSE IN LICENSE.md",
   "engines": {
     "node": ">=22"

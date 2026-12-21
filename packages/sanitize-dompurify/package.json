@@ -2,7 +2,7 @@
   "name": "@kraftwizard/sanitize-dompurify",
   "version": "0.1.0",
   "description": "DOMPurify-backed sanitizer for KraftWizard's HTML-rendering fields",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "MIT",
   "engines": {
     "node": ">=22"

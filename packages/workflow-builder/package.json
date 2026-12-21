@@ -2,7 +2,7 @@
   "name": "@kraftwizard/workflow-builder",
   "version": "0.1.0",
   "description": "The KraftWizard workflow builder: an embeddable React editor, run list and run inspector for your users' workflows",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "SEE LICENSE IN LICENSE.md",
   "engines": {
     "node": ">=22"

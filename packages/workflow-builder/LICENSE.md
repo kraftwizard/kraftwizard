@@ -1,6 +1,6 @@
 # KraftWizard Workflow Builder — Commercial License
 
-Copyright (c) 2026 AKSHITH JOBIRIN S. All rights reserved.
+Copyright (c) 2026 Ciranta IT. All rights reserved.
 
 `@kraftwizard/workflow-builder` is **commercial software**. It is not
 MIT-licensed, and it is not covered by the MIT licence that applies to

@@ -2,7 +2,7 @@
   "name": "@kraftwizard/expressions",
   "version": "0.1.0",
   "description": "Safe expression evaluation for KraftWizard computed fields — no eval, no Function constructor, CSP-friendly",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "MIT",
   "engines": {
     "node": ">=22"

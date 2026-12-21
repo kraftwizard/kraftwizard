@@ -2,7 +2,7 @@
   "name": "@kraftwizard/workflow-core",
   "version": "0.1.0",
   "description": "The KraftWizard workflow format, runtime and built-in steps — run your users' workflows in your own backend",
-  "author": "AKSHITH JOBIRIN S",
+  "author": "Ciranta IT",
   "license": "MIT",
   "engines": {
     "node": ">=22"

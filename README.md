@@ -309,4 +309,4 @@ MIT for `core`, `components`, `themes`, `expressions` and
 `sanitize-dompurify`. `@kraftwizard/forms-builder` is commercial —
 [LICENSE.md](packages/builder/LICENSE.md).
 
-© [AKSHITH JOBIRIN S](https://github.com/akshith-07)
+© Ciranta IT
