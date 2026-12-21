@@ -1,107 +1,106 @@
 # KraftWizard Forms
 
-A React form builder: JSON-driven forms, 64 accessible components, a
-drag-and-drop designer, conditional logic, and CSP-safe expressions.
+**JSON-driven forms for React, with an embeddable drag-and-drop form builder.**
 
-[![npm](https://img.shields.io/npm/v/@kraftwizard/forms-core.svg)](https://www.npmjs.com/package/@kraftwizard/forms-core)
+[![npm version](https://img.shields.io/npm/v/@kraftwizard/forms-core.svg?label=npm)](https://www.npmjs.com/package/@kraftwizard/forms-core)
+[![CI](https://github.com/kraftwizard/kraftwizard/actions/workflows/ci.yml/badge.svg)](https://github.com/kraftwizard/kraftwizard/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![React 18 | 19](https://img.shields.io/badge/react-18%20%7C%2019-blue.svg)
-![TypeScript 5](https://img.shields.io/badge/typescript-5-blue.svg)
+![TypeScript](https://img.shields.io/badge/types-TypeScript-blue.svg)
 
-## Open core
+[Website](https://forms.kraftwizard.com) ·
+[npm](https://www.npmjs.com/package/@kraftwizard/forms-builder) ·
+[Changelog](packages/core/CHANGELOG.md) ·
+[Report an issue](https://github.com/kraftwizard/kraftwizard/issues)
 
-| Package | What it is | License |
+Describe a form as JSON and render it with `<KraftForm>`, or let your users
+design forms themselves in `<FormBuilder>`, the same renderer with a visual
+editor around it.
+
+## Features
+
+- **64 accessible field types:** text, number, choice, date, file, layout,
+  display and action fields, each checked with axe on every release.
+- **Drag-and-drop form builder:** embeddable in your app, with undo, preview,
+  templates, themes, PDF export and 555 translatable interface strings.
+- **Conditional logic:** show, hide, enable, disable or set fields, with 17
+  operators and nested `and` / `or` groups.
+- **Validation:** built-in rules, your own validators, and the same rules
+  checked again on the server.
+- **Secure by default:** no `eval`, no raw HTML unless you add a sanitizer,
+  and network actions off until you allow their hosts. Works under a strict
+  Content Security Policy.
+- **Themes:** five CSS themes, or your own with `--kwf-*` custom properties.
+- **Server rendering:** works in the Next.js App Router and any React 18 or 19
+  app; ESM and CommonJS builds with full TypeScript types.
+
+## Packages
+
+| Package | Description | License |
 |---|---|---|
-| [`@kraftwizard/forms-core`](packages/core) | Schema, store, renderer, engines | MIT |
-| [`@kraftwizard/forms-components`](packages/components) | 64 accessible field components | MIT |
-| [`@kraftwizard/forms-themes`](packages/themes) | 5 CSS themes | MIT |
-| [`@kraftwizard/expressions`](packages/expressions) | No-eval expression evaluator | MIT |
-| [`@kraftwizard/sanitize-dompurify`](packages/sanitize-dompurify) | HTML sanitizer adapter | MIT |
-| [`@kraftwizard/forms-builder`](packages/builder) | Drag-and-drop designer | **Commercial** |
+| [`@kraftwizard/forms-core`](https://www.npmjs.com/package/@kraftwizard/forms-core) | Schema, form store, renderer and engines | MIT |
+| [`@kraftwizard/forms-components`](https://www.npmjs.com/package/@kraftwizard/forms-components) | The 64 field components and their styles | MIT |
+| [`@kraftwizard/forms-themes`](https://www.npmjs.com/package/@kraftwizard/forms-themes) | Five ready-made CSS themes | MIT |
+| [`@kraftwizard/expressions`](https://www.npmjs.com/package/@kraftwizard/expressions) | Safe formula and condition evaluator, no `eval` | MIT |
+| [`@kraftwizard/sanitize-dompurify`](https://www.npmjs.com/package/@kraftwizard/sanitize-dompurify) | DOMPurify adapter for HTML fields | MIT |
+| [`@kraftwizard/forms-builder`](https://www.npmjs.com/package/@kraftwizard/forms-builder) | Drag-and-drop form builder | [Commercial](packages/builder/LICENSE.md) |
 
-Everything needed to *render* forms is MIT and always will be. The visual
-designer is commercial — free to evaluate without a time limit, licence
-required for production. See [packages/builder/LICENSE.md](packages/builder/LICENSE.md).
+The packages are released together at one version. Everything needed to
+render forms is MIT. The form builder is commercial: free to evaluate with no
+time limit, and licensed for production use.
 
-## Quick start
+## Installation
+
+To render forms:
 
 ```bash
 npm install @kraftwizard/forms-core @kraftwizard/forms-components
 ```
 
+To add the form builder:
+
+```bash
+npm install @kraftwizard/forms-builder @kraftwizard/forms-core @kraftwizard/forms-components
+```
+
+Requires React 18 or 19, and Node.js 22 or later wherever the packages are
+built or run on a server.
+
+## Quick start
+
 ```tsx
-import { KraftForm } from '@kraftwizard/forms-core';
+import { KraftForm, type FormSchema } from '@kraftwizard/forms-core';
 import { registerAllComponents } from '@kraftwizard/forms-components';
 import '@kraftwizard/forms-components/styles.css';
 
 registerAllComponents();
 
-const schema = {
+const schema: FormSchema = {
   id: 'contact',
   version: '1.0.0',
   fields: [
-    {
-      id: 'f1',
-      name: 'fullName',
-      type: 'text',
-      props: { label: 'Your name', required: true },
-      validation: [{ type: 'required', message: 'Name is required' }],
-    },
+    { id: 'f1', name: 'fullName', type: 'text', props: { label: 'Your name', required: true } },
     {
       id: 'f2',
       name: 'email',
       type: 'email',
       props: { label: 'Email address', placeholder: 'name@example.com' },
-      validation: [{ type: 'email', message: 'Invalid email address' }],
+      validation: [{ type: 'email', message: 'Enter a valid email address' }],
     },
-    {
-      id: 'f3',
-      name: 'message',
-      type: 'textarea',
-      props: { label: 'Message', rows: 4 },
-    },
-    { id: 'f4', type: 'button', props: { label: 'Send', buttonType: 'submit' } },
+    { id: 'f3', name: 'message', type: 'textarea', props: { label: 'Message', rows: 4 } },
   ],
 };
 
-export function Contact() {
-  return <KraftForm schema={schema} handlers={{ onSubmit: (v) => console.log(v) }} />;
-}
-```
-
-Submitting logs `{ fullName: '…', email: '…', message: '…' }`.
-
-### Give every field a `name`
-
-`id` is opaque and generated; `name` is the data key. Values are stored under
-`name ?? id`, so a field without a name submits as `{"text-1738169400123": "…"}`,
-which no backend can consume. The designer derives a name from the label
-automatically; when hand-writing a schema, set it.
-
-### Registering in the Next.js App Router
-
-Register the components in client code — the file that renders `<KraftForm>`,
-or a `'use client'` module it imports. `@kraftwizard/forms-components` is client code,
-so calling `registerAllComponents()` from a Server Component such as a root
-layout throws.
-
-```tsx
-'use client';
-
-import { KraftForm, type FormSchema } from '@kraftwizard/forms-core';
-import { registerAllComponents } from '@kraftwizard/forms-components';
-
-registerAllComponents();
-
-export function SignupForm({ schema }: { schema: FormSchema }) {
+export function ContactForm() {
   return <KraftForm schema={schema} onSubmit={(values) => console.log(values)} />;
 }
 ```
 
-A type registered after a form is on screen is picked up — the form rebuilds,
-keeping what was typed — and in development a field whose type is not
-registered says so in the console.
+Submitting logs `{ fullName: '…', email: '…', message: '…' }`. Values are keyed
+by each field's `name`, so give every field one; the form builder derives it
+from the label.
 
-## The designer
+## Form builder
 
 ```tsx
 'use client';
@@ -111,32 +110,31 @@ import '@kraftwizard/forms-components/styles.css';
 import '@kraftwizard/forms-builder/styles.css';
 
 export default function Designer() {
-  return <FormBuilder onSave={(schema) => save(schema)} />;
+  return (
+    <FormBuilder
+      licenseKey={process.env.NEXT_PUBLIC_KRAFTWIZARD_LICENSE}
+      onSave={async (schema) => {
+        await fetch('/api/forms', { method: 'POST', body: JSON.stringify(schema) });
+      }}
+    />
+  );
 }
 ```
 
-The designer registers the built-in field types itself. It keeps one thing on
-the user's machine: an autosaved draft in `localStorage`, under a
-`storageKey` you give each user and form (see
-[the designer's README](packages/builder#persistence)); `onSave` is where the
-form is stored.
+- `onSave` receives the form as JSON: store it, and render it later with
+  `<KraftForm schema={…}>`.
+- Pass a saved form back as `initialSchema` to edit it.
+- The canvas runs the real renderer, so what users design is exactly what they
+  publish.
+- Without a `licenseKey` the builder is fully functional and shows an
+  evaluation watermark on domains other than `localhost`.
 
-The canvas mounts the **real** renderer in design mode and decorates each field
-with selection chrome, rather than drawing approximations. Canvas, preview,
-published form and PDF export are one code path.
+All props, theming, translations and persistence are documented in the
+[form builder README](packages/builder#readme).
 
-## Components
+## Guides
 
-64 field types, 84 type strings counting aliases. Text, numeric, choice, date,
-file, layout, display and action categories — see
-[the components README](packages/components#whats-in-the-box) for the full
-table.
-
-Every one is `axe`-tested on every release, and because the suite iterates the
-registry rather than a hand-written list, a new type is covered the moment it
-is registered.
-
-## Conditional logic
+### Conditional logic
 
 ```json
 {
@@ -153,15 +151,15 @@ is registered.
 }
 ```
 
-17 operators, 6 actions, nestable with `and` / `or`. Reference other fields by
-`name`.
+17 operators and 6 actions, nestable with `and` / `or`. Conditions refer to
+other fields by `name`.
 
-## Validation
+### Validation
 
-Built in: `required`, `minLength`, `maxLength`, `min`, `max`, `pattern`,
-`email`, `url`.
+Built-in rules: `required`, `minLength`, `maxLength`, `min`, `max`, `pattern`,
+`email` and `url`. Add your own:
 
-```tsx
+```ts
 import { registerValidator } from '@kraftwizard/forms-core';
 
 registerValidator('strongPassword', (value) => {
@@ -171,142 +169,108 @@ registerValidator('strongPassword', (value) => {
 });
 ```
 
-## Themes
+To check a submission on the server with the form's own rules, use
+`validateValues` from `@kraftwizard/forms-core/server/validate`.
+
+### Themes
 
 ```ts
 import '@kraftwizard/forms-components/styles.css';
 import '@kraftwizard/forms-themes/dark.css';
 ```
 
-`default`, `dark`, `material`, `bootstrap`, `compact`. Themes are scoped to
-`[data-kwf-theme]`, so two forms on a page can use different ones. Custom themes
-are a set of `--kwf-*` custom properties — no build step.
+Choose from `default`, `dark`, `material`, `bootstrap` and `compact`. Themes are
+scoped to `[data-kwf-theme]`, so two forms on one page can use different ones.
+A custom theme is a set of `--kwf-*` custom properties, with no build step.
+
+### Next.js App Router
+
+The packages' entry points carry `"use client"`, so a Server Component can
+render `<KraftForm>` or `<FormBuilder>` directly, with no `dynamic(…, { ssr: false })`.
+Call `registerAllComponents()` in client code: the file that renders the form,
+or a `'use client'` module it imports. For server-only code, such as checking
+a schema in a route handler, use `@kraftwizard/forms-core/server` and
+`@kraftwizard/forms-builder/server`.
+
+### Content Security Policy
+
+Nothing evaluates strings as code, so no `'unsafe-eval'` is needed. Fields set
+inline `style` attributes, so `style-src-attr` needs `'unsafe-inline'`. To keep
+it off `<style>` elements, pass your policy's nonce as `nonce` on `<KraftForm>`
+or `<FormBuilder>`, or wrap a page in `<StyleNonceProvider nonce>`.
 
 ## Security
 
-Four things KraftWizard does not do, because a schema is data and may come from a
-database, an API, or another user:
+A schema is data that may come from a database, an API or another user, so
+KraftWizard treats it as untrusted:
 
-- **No `eval`.** Computed expressions parse to an AST and run through an
-  allowlist interpreter. Works under a strict CSP with no `unsafe-eval`.
-- **No raw HTML by default.** `html` and `staticText` render escaped text
-  unless you install a sanitizer. There is no regex "sanitizer" — those are
-  defeated by `<svg onload>` and unquoted handlers.
-- **No unvetted navigation or exfiltration.** The `navigate` action rejects
-  `javascript:` URLs and opens tabs with `noopener`; the `callApi` action is
-  off until you allowlist hosts, and remote options (`optionsUrl`) and
-  embedded forms (`formUrl`) load only from the page's own origin or a host
-  in that same `allowedApiHosts` list. Pass `fetcher` to send credentials.
-- **No styling outside the field.** A field's `style` and `className` keep
-  sizing, spacing, colour, type and flex/grid settings, and lose positioning
-  (`position`, `inset`, `z-index`, transforms, and utilities like `fixed`) and
-  `url(…)` values, so a schema cannot draw over the page or load a tracker.
-  The sanitizer drops `class` from HTML for the same reason. For schemas you
-  write yourself, `trustSchemaStyles` applies them as they are.
+- **No `eval`.** Expressions are parsed and run by an allowlist interpreter.
+- **No raw HTML by default.** HTML fields render as text until you pass a
+  sanitizer such as `@kraftwizard/sanitize-dompurify`.
+- **No unvetted network access.** `javascript:` URLs are rejected, the
+  `callApi` action is off until you allow its hosts, and remote options and
+  embedded forms load only from your own origin or those hosts.
+- **No styling outside the field.** A schema can't position content over the
+  page or load images through CSS, unless you mark your schemas as trusted
+  with `trustSchemaStyles`.
 
-## Browser support
+To report a vulnerability, see the [security policy](packages/core/SECURITY.md).
 
-The stylesheets use `color-mix()` and `:has()`, so forms look as designed in
-Chrome and Edge 111+, Firefox 121+ and Safari 16.2+. Older browsers still
-render working forms, without some tints and alignment.
+## Compatibility
 
-The packages run on React 18 and 19. CI runs the unit tests on both, and on
-each builds a Vite app and a Next.js app from the packed packages: in
-Chromium, a form is filled in, shows a field by its rule and submits its
-values, a select opens under a nonce-only `style-src`, and the designer adds
-a field and previews it.
+| | Supported |
+|---|---|
+| React | 18 and 19 |
+| Browsers | Chrome and Edge 111+, Firefox 121+, Safari 16.2+ (older browsers render working forms with simpler styling) |
+| Node.js | 22 or later |
+| TypeScript | `moduleResolution` `bundler`, `node16` or `nodenext` |
+| Modules | ESM and CommonJS |
 
-## Node.js and TypeScript
-
-The packages need Node.js 22 or later (`engines`), wherever they are installed,
-built or run on a server: the maintained LTS lines, since Node.js 20 reached
-its end of life in April 2026, and what CI tests. In the browser only the
-browser matters.
-
-Subpath entries (`@kraftwizard/forms-core/server/validate`,
-`@kraftwizard/forms-builder/locales/es`, the `styles.css` files) are declared
-in each package's `exports`, so TypeScript resolves them with
-`"moduleResolution": "bundler"`, `"node16"` or `"nodenext"`. The old `"node"`
-(`node10`) resolution reads no `exports` and cannot find them; the main
-entries still resolve under it. Each release's declarations are checked under
-`bundler` and under `node16` as ESM and as CommonJS.
-
-## Server rendering and CSP
-
-Forms render on the server and hydrate; in Next.js App Router the packages'
-entries carry `"use client"`, so a server component can render
-`<KraftForm>` directly, and the designer needs no `dynamic(…, { ssr: false })`
-wrapper. For code that must run on the server — checking a schema in a route
-handler, verifying a licence — use `@kraftwizard/forms-core/server` and
-`@kraftwizard/forms-builder/server`, which carry no directive. To check a
-submission with the form's own rules, use `validateValues` from
-`@kraftwizard/forms-core/server/validate`.
-
-Nothing evaluates strings as code, so a Content Security Policy without
-`'unsafe-eval'` works. The components set inline `style` attributes, so
-`style-src` needs `'unsafe-inline'`. The demo site runs under such a policy.
-
-To keep `'unsafe-inline'` off `<style>` elements, pass your policy's nonce as
-`nonce` on `<KraftForm>`, `<KraftFormProvider>` or `<FormBuilder>` (or wrap a
-page of forms in `<StyleNonceProvider nonce>`). It reaches the `<style>`
-elements the popups add — a select list's, and the scroll lock of selects,
-menus and dialogs — so `style-src-elem` can be `'self' 'nonce-…'`. Server
-rendering still writes `style` attributes, which `style-src-attr
-'unsafe-inline'` allows.
+Every release is tested on React 18 and 19, built into Vite and Next.js apps
+from the packed packages, and run in Chromium, Firefox, WebKit and on Android
+and iPhone, with accessibility checks in light and dark mode. Each package is
+published from GitHub Actions with npm provenance.
 
 ## Versioning
 
-The packages follow semantic versioning and release together. Until 1.0, a
-minor version may change behaviour or remove an API, and its changelog says
-how to move across; a patch version does not. A schema keeps working across
-versions: `migrateSchema` brings an older one up to date, and the renderer
-applies it.
+KraftWizard follows [semantic versioning](https://semver.org). Before 1.0, a
+minor version may change behaviour or remove an API, and its changelog
+explains how to upgrade; a patch version does not. Saved schemas keep working
+across versions: `migrateSchema` brings an older one up to date, and the
+renderer applies it for you.
 
-## Development
+## Roadmap
+
+- **KraftWizard Workflow:** an MIT workflow runtime (`@kraftwizard/workflow-core`)
+  and an embeddable workflow builder (`@kraftwizard/workflow-builder`), developed
+  in this repository and coming to npm next.
+- UI adapters for MUI and shadcn/ui.
+- Option lists backed by data sources.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+set up the repository, run the tests and propose a change.
 
 ```bash
 git clone https://github.com/kraftwizard/kraftwizard.git
 cd kraftwizard
 npm install
-
-npm run build       # all packages, in dependency order
-npm run typecheck
-npm test
-npm run pack:check  # every exports path resolves inside the tarball
-npm run attw        # types resolve for both import and require
-npm run smoke       # tarballs install and build in scratch Vite + Next apps
-npm run e2e         # real pointer drag, in a real browser
-
+npm run build && npm test
 npm run dev -w @kraftwizard/forms-demo   # http://localhost:3000
 ```
 
-```
-packages/
-├── core/                 @kraftwizard/forms-core
-├── components/           @kraftwizard/forms-components
-├── builder/              @kraftwizard/forms-builder
-├── themes/               @kraftwizard/forms-themes
-├── expressions/          @kraftwizard/expressions
-├── sanitize-dompurify/   @kraftwizard/sanitize-dompurify
-└── demo/                 The KraftWizard Forms site (Next.js), on the packages' source
-```
+### Contributors
 
-## Status
-
-0.1.0 — first release. Unit suites, plus a Playwright suite covering real
-pointer drag.
-
-Not yet: UI adapters for MUI / shadcn (planned for 0.3.0), and data-source-backed
-option lists.
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Akshith Jobirin S ([@akshith-07](https://github.com/akshith-07))
 
 ## License
 
-MIT for `core`, `components`, `themes`, `expressions` and
-`sanitize-dompurify`. `@kraftwizard/forms-builder` is commercial —
-[LICENSE.md](packages/builder/LICENSE.md).
+The form renderer packages (`forms-core`, `forms-components`, `forms-themes`,
+`expressions` and `sanitize-dompurify`) and `workflow-core` are
+[MIT](LICENSE). `@kraftwizard/forms-builder` and `@kraftwizard/workflow-builder`
+are commercial software; see their licences:
+[forms-builder](packages/builder/LICENSE.md),
+[workflow-builder](packages/workflow-builder/LICENSE.md).
 
 © Ciranta IT

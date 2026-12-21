@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "description": "The KraftWizard workflow builder: an embeddable React editor, run list and run inspector for your users' workflows",
   "author": "Ciranta IT",
+  "contributors": [
+    "Akshith Jobirin S (https://github.com/akshith-07)"
+  ],
   "license": "SEE LICENSE IN LICENSE.md",
   "engines": {
     "node": ">=22"

@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "description": "KraftWizard Core - JSON schema parser and form renderer for React",
   "author": "Ciranta IT",
+  "contributors": [
+    "Akshith Jobirin S (https://github.com/akshith-07)"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=22"

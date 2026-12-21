@@ -3,6 +3,9 @@
   "version": "0.2.0",
   "description": "The KraftWizard workflow format, runtime and built-in steps — run your users' workflows in your own backend",
   "author": "Ciranta IT",
+  "contributors": [
+    "Akshith Jobirin S (https://github.com/akshith-07)"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=22"

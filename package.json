@@ -4,6 +4,9 @@
   "private": true,
   "description": "KraftWizard — A modern React form builder with drag-and-drop, conditional logic, and premium themes",
   "author": "Ciranta IT",
+  "contributors": [
+    "Akshith Jobirin S (https://github.com/akshith-07)"
+  ],
   "license": "MIT",
   "workspaces": [
     "packages/*"
