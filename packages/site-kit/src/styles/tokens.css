@@ -43,7 +43,11 @@
   --kw-spark: #ea5a24;
   --kw-spark-soft: #fdebe3;
 
-  --kw-success: #13805b;
+  /* #13805b read 4.3:1 on its own tint (badges); #0f7552 is 5.0:1 there, 5.7:1 on white. */
+  --kw-success: #0f7552;
+  /* Text on a solid accent: white on the light accents (5.6:1), dark on the
+     dark ones, where white read 3.1:1 on the Forms purple. */
+  --kw-on-accent: #fff;
   --kw-success-soft: #e3f4ec;
   --kw-warning: #a86200;
   --kw-warning-soft: #fdf1dc;
@@ -68,7 +72,7 @@
   :root:not([data-theme='light']) {
     --kw-bg: #0d0c11; --kw-surface: #15141b; --kw-surface-2: #1a1921; --kw-sunken: #111016; --kw-hover: #1f1e27;
     --kw-border: #282632; --kw-border-strong: #383543; --kw-text: #f3f2f7; --kw-text-2: #bab7c7; --kw-text-3: #918da1;
-    --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64);
+    --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64); --kw-on-accent: #15141b;
     --kw-forms: #8d82ff; --kw-forms-strong: #a59cff; --kw-forms-soft: rgba(141, 130, 255, 0.14); --kw-forms-line: rgba(141, 130, 255, 0.42);
     --kw-flow: #3cc9a0; --kw-flow-strong: #5ad8b2; --kw-flow-soft: rgba(60, 201, 160, 0.13); --kw-flow-line: rgba(60, 201, 160, 0.4);
     --kw-spark: #ff7a45; --kw-spark-soft: rgba(255, 122, 69, 0.14);
@@ -85,7 +89,7 @@
 [data-kw-theme='dark']:not(.kw-root) {
   --kw-bg: #0d0c11; --kw-surface: #15141b; --kw-surface-2: #1a1921; --kw-sunken: #111016; --kw-hover: #1f1e27;
   --kw-border: #282632; --kw-border-strong: #383543; --kw-text: #f3f2f7; --kw-text-2: #bab7c7; --kw-text-3: #918da1;
-  --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64);
+  --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64); --kw-on-accent: #15141b;
   --kw-forms: #8d82ff; --kw-forms-strong: #a59cff; --kw-forms-soft: rgba(141, 130, 255, 0.14); --kw-forms-line: rgba(141, 130, 255, 0.42);
   --kw-flow: #3cc9a0; --kw-flow-strong: #5ad8b2; --kw-flow-soft: rgba(60, 201, 160, 0.13); --kw-flow-line: rgba(60, 201, 160, 0.4);
   --kw-spark: #ff7a45; --kw-spark-soft: rgba(255, 122, 69, 0.14);
@@ -206,7 +210,7 @@ button { cursor: pointer; }
 .kw-btn:active { transform: translateY(1px); }
 .kw-btn-primary { background: var(--kw-ink); color: var(--kw-on-ink); border-color: var(--kw-ink); }
 .kw-btn-primary:hover { background: color-mix(in srgb, var(--kw-ink) 86%, var(--kw-accent)); border-color: transparent; }
-.kw-btn-accent { background: var(--kw-accent); color: #fff; border-color: var(--kw-accent); }
+.kw-btn-accent { background: var(--kw-accent); color: var(--kw-on-accent); border-color: var(--kw-accent); }
 .kw-btn-accent:hover { background: var(--kw-accent-strong); border-color: var(--kw-accent-strong); }
 .kw-btn-ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--kw-text-2); }
 .kw-btn-ghost:hover { background: var(--kw-hover); color: var(--kw-text); border-color: transparent; }
@@ -272,7 +276,7 @@ button { cursor: pointer; }
 .kw-chip { height: 28px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--kw-border); background: var(--kw-surface); color: var(--kw-text-2); font-size: 12.5px; font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; transition: all var(--kw-t-fast) var(--kw-ease); }
 .kw-chip:hover { border-color: var(--kw-border-strong); color: var(--kw-text); }
 .kw-chip[aria-pressed='true'] { background: var(--kw-ink); color: var(--kw-on-ink); border-color: var(--kw-ink); }
-.kw-chip .kw-n { font: 500 10.5px/1 var(--kw-font-mono); opacity: 0.7; }
+.kw-chip .kw-n { font: 500 10.5px/1 var(--kw-font-mono); }
 .kw-kbd { display: inline-block; font: 500 11px/1 var(--kw-font-mono); padding: 3px 5px; border-radius: 4px; border: 1px solid var(--kw-border); border-bottom-width: 2px; color: var(--kw-text-3); background: var(--kw-surface); }
 /* Site change: the strong jade, which clears 4.5:1 on the tint in both themes. */
 .kw-var { display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 5px; background: var(--kw-flow-soft); color: var(--kw-flow-strong); font: 500 11.5px var(--kw-font-mono); white-space: nowrap; }

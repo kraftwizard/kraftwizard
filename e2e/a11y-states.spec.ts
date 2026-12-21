@@ -72,6 +72,10 @@ const STATES: Record<string, (page: Page) => Promise<void>> = {
     const form = await preview(page);
     await form.getByRole('combobox', { name: /^Plan/ }).click();
     await expect(page.getByRole('listbox')).toBeVisible();
+    // The list highlights an option a frame after it opens. Scanned in that
+    // frame, axe read an option's highlighted background with its text not yet
+    // recoloured (iPhone in CI: #17151f on #5b4cf0, 3.21:1). Scan once it has.
+    await expect(page.locator('[role="option"][data-highlighted]')).toHaveCount(1);
   },
   'a date picker open': async (page) => {
     // A date that showed the today cell on the browser's button face, below

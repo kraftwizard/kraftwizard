@@ -112,7 +112,7 @@
 .kws-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .kws-plan { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: 20px; border: 1px solid var(--kw-border); background: var(--kw-surface); }
 .kws-plan.is-featured { border-color: var(--kw-accent); box-shadow: 0 0 0 1px var(--kw-accent), var(--kw-shadow-lg); }
-.kws-plan-flag { position: absolute; top: -12px; left: 22px; height: 24px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; background: var(--kw-accent); color: #fff; font: 600 11px/1 var(--kw-font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
+.kws-plan-flag { position: absolute; top: -12px; left: 22px; height: 24px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; background: var(--kw-accent); color: var(--kw-on-accent); font: 600 11px/1 var(--kw-font-mono); letter-spacing: 0.04em; text-transform: uppercase; }
 /* Site change: white on the dark theme's accents measured 2.1:1 on the jade and 3.1:1 on the iris, so there the flag's text is the page's ink. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .kws-plan-flag { color: var(--kw-bg); } }
 :root[data-theme='dark'] .kws-plan-flag { color: var(--kw-bg); }

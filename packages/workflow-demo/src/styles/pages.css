@@ -51,7 +51,7 @@
 .ws-inspector-note { padding: 10px 16px; border-top: 1px solid var(--kw-border); background: var(--kw-accent-soft); font-size: 12.5px; color: var(--kw-text); display: flex; gap: 8px; }
 .ws-inspector-note .kw-i { color: var(--kw-accent); margin-top: 2px; }
 .ws-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.ws-how .site-card .site-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--kw-accent); color: #fff; font: 600 13px var(--kw-font-mono); margin-bottom: 16px; }
+.ws-how .site-card .site-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--kw-accent); color: var(--kw-on-accent); font: 600 13px var(--kw-font-mono); margin-bottom: 16px; }
 .ws-diagram { margin-top: 18px; border: 1px solid var(--kw-border); border-radius: 20px; background: var(--kw-surface-2); padding: 18px; }
 .ws-diagram svg { display: block; width: 100%; height: auto; }
 .ws-diagram .ws-tall { display: none; max-width: 380px; margin: 0 auto; }

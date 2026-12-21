@@ -19,6 +19,15 @@ type Violation = { id: string; impact: string | null; nodes: Array<{ target: str
  */
 const PHONE_KNOWN: Record<string, string[]> = {};
 
+/**
+ * The site fades sections in as they scroll into view (`.site-reveal`, 560 ms).
+ * Scanned mid-fade, their text is part-transparent: on WebKit in CI the home
+ * page's code card read as 29 contrast failures, gone on the retry. With
+ * reduced motion they are drawn as they end up, which is what axe should judge,
+ * as a11y-states.spec.ts does.
+ */
+test.use({ contextOptions: { reducedMotion: 'reduce' } });
+
 for (const route of ROUTES) {
   test(`${route} has no serious or critical accessibility violations`, async ({ page }, info) => {
     await page.goto(route);
