@@ -38,11 +38,16 @@ for (const [site, host] of [['dark', 'Light'], ['light', 'Dark']] as const) {
     await page.emulateMedia({ colorScheme: site });
     await page.goto('/');
     await page.getByRole('group', { name: 'Builder theme' }).getByRole('button', { name: host }).click();
-    const c = await colours(page);
-    // The canvas is the host's: white when Light, dark when Dark.
-    expect(contrast(c.paper, host === 'Light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'), `paper ${c.paper}`).toBeLessThan(1.5);
-    expect(contrast(c.label, c.paper), `label ${c.label} on ${c.paper}`).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(c.input[1], c.input[0]), `input ${c.input[1]} on ${c.input[0]}`).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(c.input[0], c.paper), `input ${c.input[0]} on ${c.paper}`).toBeLessThan(1.5);
+    // Inputs fade their colours over 200 ms (`transition-all duration-200`),
+    // so one read straight after the click can catch an input mid-fade: on
+    // WebKit in CI it was still white on the dark canvas. Read until settled.
+    await expect(async () => {
+      const c = await colours(page);
+      // The canvas is the host's: white when Light, dark when Dark.
+      expect(contrast(c.paper, host === 'Light' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'), `paper ${c.paper}`).toBeLessThan(1.5);
+      expect(contrast(c.label, c.paper), `label ${c.label} on ${c.paper}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c.input[1], c.input[0]), `input ${c.input[1]} on ${c.input[0]}`).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(c.input[0], c.paper), `input ${c.input[0]} on ${c.paper}`).toBeLessThan(1.5);
+    }).toPass({ timeout: 5_000 });
   });
 }
