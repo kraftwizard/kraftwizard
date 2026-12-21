@@ -690,7 +690,7 @@ function Designer({
    * paste kept to one designer and one page load: nothing reached the
    * system clipboard.
    */
-  const pasteFallback = useRef<ReturnType<typeof setTimeout>>();
+  const pasteFallback = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(pasteFallback.current), []);
   const pasteNow = (field: FieldDefinition | null, focusWasOnCanvas: boolean, fromClipboard = false) => {
     clearTimeout(pasteFallback.current);
@@ -1090,7 +1090,7 @@ function ChangeReporter({ onChange, delay }: { onChange: React.RefObject<((schem
   const store = useBuilderStoreApi();
   const revision = useBuilderStore((state) => state.revision);
   const reportedRevision = React.useRef(revision);
-  const timer = React.useRef<ReturnType<typeof setTimeout>>();
+  const timer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const report = React.useRef(() => {});
   report.current = () => {
     clearTimeout(timer.current);
