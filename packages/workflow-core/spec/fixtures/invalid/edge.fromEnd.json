@@ -1,0 +1,15 @@
+{
+  "id": "wf_end_error",
+  "schemaVersion": 1,
+  "name": "An error connection out of End",
+  "requires": ["errorOutputs"],
+  "nodes": [
+    { "id": "start", "type": "trigger.manual", "settings": {} },
+    { "id": "end", "type": "flow.end", "settings": { "status": "failed", "message": "Out of budget" } },
+    { "id": "alert", "type": "util.set", "settings": { "name": "alerted", "value": "yes" } }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "end" },
+    { "id": "e2", "from": "end", "to": "alert", "port": "error" }
+  ]
+}

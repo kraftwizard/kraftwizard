@@ -1,0 +1,36 @@
+{
+  "extends": "../site-kit/tsconfig.site.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kraftwizard/site-kit": ["../site-kit/src/index.ts"],
+      "@kraftwizard/site-kit/routes": ["../site-kit/src/routes.ts"],
+      "@kraftwizard/site-kit/kit.css": ["../site-kit/src/styles/kit.css"],
+      "@kraftwizard/expressions": ["../expressions/src/index.ts"],
+      "@kraftwizard/sanitize-dompurify": ["../sanitize-dompurify/src/index.ts"],
+      "@kraftwizard/forms-core": ["../core/src/index.ts"],
+      "@kraftwizard/forms-core/*": ["../core/src/*"],
+      "@kraftwizard/forms-components": ["../components/src/index.ts"],
+      "@kraftwizard/forms-components/*": ["../components/src/*"],
+      "@kraftwizard/forms-builder": ["../builder/src/index.ts"],
+      "@kraftwizard/forms-builder/*": ["../builder/src/*"],
+      "@kraftwizard/forms-themes": ["../themes/src/index.ts"],
+      "@kraftwizard/forms-themes/*": ["../themes/src/*"]
+    }
+  },
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    ".next/verify/types/**/*.ts",
+    "../core/src/**/*.ts",
+    "../core/src/**/*.tsx",
+    "../components/src/**/*.ts",
+    "../components/src/**/*.tsx",
+    "../builder/src/**/*.ts",
+    "../builder/src/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "../*/src/**/*.test.ts", "../*/src/**/*.test.tsx", "../*/src/test/**"]
+}

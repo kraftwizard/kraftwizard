@@ -1,0 +1,99 @@
+/**
+ * KraftWizard Material Theme
+ * Google Material Design inspired theme
+ */
+[data-kwf-theme='material'] {
+  /* Primary Colors - Material Blue */
+  /* Material's blue 700: #2196f3 was 3.1:1 as text — outline buttons, the
+     active tab. */
+  --kwf-primary: #1976d2;
+  --kwf-primary-hover: #1565c0;
+  /* Filled buttons: white on #2196f3 was 3.1:1. */
+  --kwf-primary-solid: #1a78c2;
+  --kwf-primary-solid-hover: #1565c0;
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: #e3f2fd;
+  --kwf-secondary: #ff4081;
+  /* Fills under white text: #ff4081 and #f44336 were 3.3:1 and 3.7:1. */
+  --kwf-secondary-solid: #c51162;
+  --kwf-error-solid: #d32f2f;
+  --kwf-secondary-hover: #f50057;
+
+  /* Status Colors */
+  --kwf-success: #4caf50;
+  --kwf-success-light: #e8f5e9;
+  --kwf-warning: #ff9800;
+  --kwf-warning-light: #fff3e0;
+  --kwf-error: #f44336;
+  --kwf-error-light: #ffebee;
+  --kwf-info: #2196f3;
+  --kwf-info-light: #e3f2fd;
+
+  /* Status text, 4.5:1 on the page and on the status tint. */
+  --kwf-success-text: #367c39;
+  --kwf-warning-text: #a16000;
+  --kwf-error-text: #c6362c;
+  --kwf-info-text: #1971b6;
+
+  /* Background Colors */
+  --kwf-background: #ffffff;
+  --kwf-surface: #fafafa;
+  --kwf-canvas: #eeeeee;
+
+  /* Border Colors */
+  --kwf-border: #e0e0e0;
+  --kwf-control-border: #8e8e8e;
+  --kwf-border-hover: rgba(0, 0, 0, 0.87);
+  --kwf-border-focus: #2196f3;
+
+  /* Text Colors */
+  --kwf-text: rgba(0, 0, 0, 0.87);
+  --kwf-text-secondary: rgba(0, 0, 0, 0.6);
+  --kwf-text-disabled: rgba(0, 0, 0, 0.38);
+  --kwf-text-placeholder: rgba(0, 0, 0, 0.6);
+
+  /* Typography - Roboto */
+  --kwf-font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Border Radius - More rounded for Material */
+  --kwf-radius: 4px;
+  --kwf-radius-sm: 4px;
+  --kwf-radius-lg: 8px;
+
+  /* Shadows - Material elevation */
+  --kwf-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+  --kwf-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 2px 1px -1px rgba(0, 0, 0, 0.12);
+  --kwf-shadow-lg: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+}
+
+/* Material-style input with underline effect */
+[data-kwf-theme='material'] .kwf-input {
+  border: none;
+  border-bottom: 1px solid var(--kwf-control-border);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  transition: border-color var(--kwf-transition-fast);
+}
+
+[data-kwf-theme='material'] .kwf-input:focus {
+  border-bottom: 2px solid var(--kwf-primary);
+  box-shadow: none;
+  padding-bottom: calc(var(--kwf-spacing-sm) - 1px);
+}
+
+/* Material ripple button */
+[data-kwf-theme='material'] .kwf-button {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: var(--kwf-shadow-sm);
+}
+
+[data-kwf-theme='material'] .kwf-button:hover {
+  box-shadow: var(--kwf-shadow);
+}
+
+[data-kwf-theme='material'] .kwf-button:active {
+  box-shadow: var(--kwf-shadow-lg);
+}
+

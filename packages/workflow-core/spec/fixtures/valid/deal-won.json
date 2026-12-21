@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../schema.json",
+  "id": "wf_deal_won",
+  "schemaVersion": 1,
+  "version": 3,
+  "name": "Deal won → kick-off",
+  "nodes": [
+    {
+      "id": "event",
+      "type": "trigger.event",
+      "name": "Deal stage changed",
+      "settings": {
+        "event": "deal.stageChanged"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "won",
+      "type": "logic.if",
+      "name": "Won?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{event.payload.to}}",
+            "op": "eq",
+            "right": "Won"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "kickoff",
+      "type": "task.create",
+      "name": "Book kick-off",
+      "settings": {
+        "connection": "conn_partner_tasks",
+        "title": "Kick-off call: {{event.payload.title}}",
+        "assignee": "{{event.payload.owner}}",
+        "due": "1"
+      },
+      "x": -150,
+      "y": 280
+    },
+    {
+      "id": "cheer",
+      "type": "slack.message",
+      "name": "Tell #wins",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#wins",
+        "message": "Won: *{{event.payload.title}}* — {{event.payload.amount | currency:\"EUR\"}}"
+      },
+      "x": -150,
+      "y": 410
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "succeeded"
+      },
+      "x": 0,
+      "y": 560
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "event",
+      "to": "won"
+    },
+    {
+      "id": "e2",
+      "from": "won",
+      "to": "kickoff",
+      "port": "true"
+    },
+    {
+      "id": "e3",
+      "from": "kickoff",
+      "to": "cheer"
+    },
+    {
+      "id": "e4",
+      "from": "cheer",
+      "to": "end"
+    },
+    {
+      "id": "e5",
+      "from": "won",
+      "to": "end",
+      "port": "false"
+    }
+  ]
+}

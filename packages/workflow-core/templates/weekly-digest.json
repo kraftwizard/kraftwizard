@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_weekly_digest",
+  "name": "Weekly digest",
+  "description": "Every Monday at 9:00, fetches last week’s numbers, summarises them and emails the team.",
+  "settings": {
+    "timezone": "Europe/London"
+  },
+  "meta": {
+    "template": {
+      "category": "Reporting",
+      "input": {
+        "firedAt": "2026-01-05T09:00:00.000Z",
+        "cron": "0 9 * * 1",
+        "timezone": "Europe/London"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "monday",
+      "type": "trigger.schedule",
+      "name": "Every Monday at 9:00",
+      "settings": {
+        "cron": "0 9 * * 1",
+        "timezone": "Europe/London"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "stats",
+      "type": "http.request",
+      "name": "Fetch last week",
+      "settings": {
+        "method": "GET",
+        "url": "https://api.example.com/reports/weekly",
+        "query": "week_ending={{monday.firedAt}}",
+        "auth": "connection",
+        "connection": "conn_reports",
+        "timeout": 30
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "summary",
+      "type": "ai.summarize",
+      "name": "Summarise",
+      "settings": {
+        "connection": "conn_ai",
+        "input": "{{stats.body | json}}",
+        "length": "bullets"
+      },
+      "x": 0,
+      "y": 260
+    },
+    {
+      "id": "send",
+      "type": "email.send",
+      "name": "Email the team",
+      "settings": {
+        "to": "{{env.DIGEST_TO | default:\"team@example.com\"}}",
+        "subject": "Your week in numbers",
+        "body": "Here is last week:\n\n{{summary.summary}}"
+      },
+      "x": 0,
+      "y": 390
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "monday",
+      "to": "stats"
+    },
+    {
+      "id": "e2",
+      "from": "stats",
+      "to": "summary"
+    },
+    {
+      "id": "e3",
+      "from": "summary",
+      "to": "send"
+    }
+  ]
+}

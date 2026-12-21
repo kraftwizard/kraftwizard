@@ -1,0 +1,6 @@
+/* The design kit, as both product sites load it: the tokens and base, the
+   marketing styles (site-), then the product pages' styles (kws-). Import it
+   before a site's own stylesheet. */
+@import './tokens.css';
+@import './site.css';
+@import './site-pages.css';

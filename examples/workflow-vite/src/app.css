@@ -1,0 +1,50 @@
+/* The host app's own styles. The editor's live in its stylesheet, scoped to .kw-root. */
+:root {
+  --bg: #f6f6f4;
+  --surface: #fff;
+  --line: #e3e1db;
+  --text: #17151f;
+  --muted: #6b6779;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.app-light)) {
+    --bg: #0d0c11;
+    --surface: #15141b;
+    --line: #282632;
+    --text: #f3f2f7;
+    --muted: #918da1;
+  }
+}
+:root:has(.app-dark) {
+  --bg: #0d0c11;
+  --surface: #15141b;
+  --line: #282632;
+  --text: #f3f2f7;
+  --muted: #918da1;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
+header h1 { font-size: 16px; margin: 0 auto 0 0; }
+select, input, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+button { cursor: pointer; }
+.tabs { display: flex; gap: 4px; padding: 10px 16px 0; }
+.tabs button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+main { padding: 10px 16px 16px; height: calc(100vh - 110px); }
+main[hidden] { display: none; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+.runs { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 12px; }
+.try { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow: auto; font-size: 14px; }
+.try h2 { font-size: 14px; margin: 0 0 8px; }
+.try form { display: grid; gap: 8px; }
+.try label { display: grid; gap: 2px; color: var(--muted); }
+.try ul { padding-left: 18px; margin: 0; }
+.try li { margin-bottom: 6px; }
+.muted, .loading { color: var(--muted); }
+.loading { padding: 16px; }
+
+@media (max-width: 800px) {
+  .editor, .runs { grid-template-columns: 1fr; height: auto; }
+  .editor > :first-child, .runs > * { height: 70vh; }
+}

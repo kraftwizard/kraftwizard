@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_welcome_email",
+  "name": "Welcome new sign-ups",
+  "description": "Sends a welcome email when someone signs up, then a follow-up three days later.",
+  "meta": {
+    "template": {
+      "category": "Onboarding",
+      "input": {
+        "fullName": "Ada Lovelace",
+        "email": "ada@example.com"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "signup",
+      "type": "trigger.form",
+      "name": "Sign-up form submitted",
+      "settings": {
+        "form": "signup",
+        "skipTests": true
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "welcome",
+      "type": "email.send",
+      "name": "Send welcome email",
+      "settings": {
+        "to": "{{signup.email}}",
+        "subject": "Welcome, {{signup.fullName | first}}",
+        "body": "Hi {{signup.fullName | first}},\n\nYour account is ready. Reply to this email if you need anything."
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "wait",
+      "type": "logic.delay",
+      "name": "Wait 3 days",
+      "settings": {
+        "amount": 3,
+        "unit": "days"
+      },
+      "x": 0,
+      "y": 260
+    },
+    {
+      "id": "followUp",
+      "type": "email.send",
+      "name": "Send follow-up",
+      "settings": {
+        "to": "{{signup.email}}",
+        "subject": "How is it going?",
+        "body": "Hi {{signup.fullName | first}},\n\nYou signed up three days ago. Here are the two things most people set up first."
+      },
+      "x": 0,
+      "y": 390
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "signup",
+      "to": "welcome"
+    },
+    {
+      "id": "e2",
+      "from": "welcome",
+      "to": "wait"
+    },
+    {
+      "id": "e3",
+      "from": "wait",
+      "to": "followUp"
+    }
+  ]
+}

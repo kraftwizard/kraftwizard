@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_webhook_to_slack",
+  "name": "Failed deploys to Slack",
+  "description": "Receives deploy webhooks and posts the failed ones to #deploys.",
+  "meta": {
+    "template": {
+      "category": "Engineering",
+      "input": {
+        "method": "POST",
+        "headers": {},
+        "body": {
+          "service": "api",
+          "status": "failed",
+          "commit": "a1b2c3d",
+          "url": "https://ci.example.com/runs/42"
+        }
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "hook",
+      "type": "trigger.webhook",
+      "name": "Deploy webhook",
+      "settings": {
+        "method": "POST",
+        "path": "deploys",
+        "auth": "hmac"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "failed",
+      "type": "logic.filter",
+      "name": "Only failed deploys",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{hook.body.status}}",
+            "op": "eq",
+            "right": "failed"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "post",
+      "type": "slack.message",
+      "name": "Post to #deploys",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#deploys",
+        "message": ":red_circle: Deploy of *{{hook.body.service}}* failed at {{hook.body.commit}}. {{hook.body.url}}",
+        "unfurl": false
+      },
+      "x": 0,
+      "y": 260
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "hook",
+      "to": "failed"
+    },
+    {
+      "id": "e2",
+      "from": "failed",
+      "to": "post"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "kraftwizard-example-workflow-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The KraftWizard workflow editor in a Next.js App Router app, with route handlers on the workflow runtime",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../packages/workflow-builder/scripts/build-css.mjs && next dev --port 4191",
+    "build": "node ../../packages/workflow-builder/scripts/build-css.mjs && next build",
+    "start": "next start --port 4191",
+    "webhook": "node scripts/send-webhook.mjs"
+  },
+  "dependencies": {
+    "next": "^15.5.28",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "typescript": "^5.3.3"
+  }
+}

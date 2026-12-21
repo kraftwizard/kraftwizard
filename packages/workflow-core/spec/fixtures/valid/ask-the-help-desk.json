@@ -1,0 +1,16 @@
+{
+  "id": "wf_help_desk",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "New ticket: look for similar ones with the help desk's MCP tool, then tell support",
+  "requires": ["mcpTools"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Ticket submitted", "settings": { "form": "support" }, "x": 0, "y": 0 },
+    { "id": "similar", "type": "mcp.call", "name": "Find similar tickets", "settings": { "connection": "conn_helpdesk_mcp", "tool": "search_tickets", "arguments": "{ \"query\": \"{{form.subject}}\", \"limit\": 3 }" }, "x": 0, "y": 130 },
+    { "id": "tell", "type": "slack.message", "name": "Tell support", "settings": { "connection": "conn_slack", "channel": "#support", "message": "New ticket: {{form.subject}}\nSimilar: {{similar.text}}" }, "x": 0, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "similar" },
+    { "id": "e2", "from": "similar", "to": "tell" }
+  ]
+}

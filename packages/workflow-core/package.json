@@ -1,0 +1,206 @@
+{
+  "name": "@kraftwizard/workflow-core",
+  "version": "0.1.0",
+  "description": "The KraftWizard workflow format, runtime and built-in steps — run your users' workflows in your own backend",
+  "author": "AKSHITH JOBIRIN S",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./runtime": {
+      "import": {
+        "types": "./dist/runtime.d.ts",
+        "default": "./dist/runtime.js"
+      },
+      "require": {
+        "types": "./dist/runtime.d.cts",
+        "default": "./dist/runtime.cjs"
+      }
+    },
+    "./git": {
+      "import": {
+        "types": "./dist/git.d.ts",
+        "default": "./dist/git.js"
+      },
+      "require": {
+        "types": "./dist/git.d.cts",
+        "default": "./dist/git.cjs"
+      }
+    },
+    "./ops": {
+      "import": {
+        "types": "./dist/ops.d.ts",
+        "default": "./dist/ops.js"
+      },
+      "require": {
+        "types": "./dist/ops.d.cts",
+        "default": "./dist/ops.cjs"
+      }
+    },
+    "./mcp": {
+      "import": {
+        "types": "./dist/mcp.d.ts",
+        "default": "./dist/mcp.js"
+      },
+      "require": {
+        "types": "./dist/mcp.d.cts",
+        "default": "./dist/mcp.cjs"
+      }
+    },
+    "./partners": {
+      "import": {
+        "types": "./dist/partners.d.ts",
+        "default": "./dist/partners.js"
+      },
+      "require": {
+        "types": "./dist/partners.d.cts",
+        "default": "./dist/partners.cjs"
+      }
+    },
+    "./sandbox": {
+      "import": {
+        "types": "./dist/sandbox.d.ts",
+        "default": "./dist/sandbox.js"
+      },
+      "require": {
+        "types": "./dist/sandbox.d.cts",
+        "default": "./dist/sandbox.cjs"
+      }
+    },
+    "./steps": {
+      "import": {
+        "types": "./dist/steps.d.ts",
+        "default": "./dist/steps.js"
+      },
+      "require": {
+        "types": "./dist/steps.d.cts",
+        "default": "./dist/steps.cjs"
+      }
+    },
+    "./postgres": {
+      "import": {
+        "types": "./dist/postgres.d.ts",
+        "default": "./dist/postgres.js"
+      },
+      "require": {
+        "types": "./dist/postgres.d.cts",
+        "default": "./dist/postgres.cjs"
+      }
+    },
+    "./webhooks": {
+      "import": {
+        "types": "./dist/webhooks.d.ts",
+        "default": "./dist/webhooks.js"
+      },
+      "require": {
+        "types": "./dist/webhooks.d.cts",
+        "default": "./dist/webhooks.cjs"
+      }
+    },
+    "./testing": {
+      "import": {
+        "types": "./dist/testing.d.ts",
+        "default": "./dist/testing.js"
+      },
+      "require": {
+        "types": "./dist/testing.d.cts",
+        "default": "./dist/testing.cjs"
+      }
+    },
+    "./schema.json": "./schema.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "docs",
+    "spec",
+    "schema.json",
+    "templates",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup && node ../../scripts/sbom.mjs workflow-core && node ../../scripts/llms.mjs workflow-core",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsup --watch",
+    "spec:steps": "UPDATE_SPEC=1 vitest run src/steps/steps-doc.test.ts",
+    "load-test": "node bench/load-test.mjs",
+    "spec:grammar": "UPDATE_SPEC=1 vitest run src/format/grammar-doc.test.ts",
+    "fuzz:nightly": "KW_FUZZ_RUNS=100000 vitest run src/fuzz.test.ts",
+    "test:perf": "KW_PERF=1 vitest run src/postgres/postgres.test.ts -t throughput",
+    "chaos:nightly": "KW_CHAOS_RUNS=10000 vitest run src/runtime/chaos.test.ts",
+    "nightly": "npm run fuzz:nightly && npm run chaos:nightly && npm run deps:check -- --audit",
+    "deps:check": "node scripts/dependency-check.mjs"
+  },
+  "dependencies": {
+    "@kraftwizard/expressions": "^0.1.0"
+  },
+  "peerDependencies": {
+    "pg": "^8.11.0",
+    "quickjs-emscripten-core": "0.32.0",
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0"
+  },
+  "peerDependenciesMeta": {
+    "pg": {
+      "optional": true
+    },
+    "quickjs-emscripten-core": {
+      "optional": true
+    },
+    "@jitl/quickjs-wasmfile-release-sync": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+    "@types/pg": "^8.23.1",
+    "ajv": "^8.20.0",
+    "fast-check": "^3.23.2",
+    "pg": "^8.23.1",
+    "quickjs-emscripten-core": "0.32.0",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "kraftwizard",
+    "workflow",
+    "automation",
+    "runtime",
+    "embedded"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "homepage": "https://workflow.kraftwizard.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "directory": "packages/workflow-core"
+  },
+  "bugs": {
+    "url": "https://github.com/kraftwizard/sdk/issues"
+  }
+}

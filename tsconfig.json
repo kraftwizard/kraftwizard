@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "react-jsx",
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowSyntheticDefaultImports": true,
+    "paths": {
+      "@kraftwizard/forms-core": ["./packages/core/src"],
+      "@kraftwizard/forms-core/*": ["./packages/core/src/*"],
+      "@kraftwizard/forms-components": ["./packages/components/src"],
+      "@kraftwizard/forms-components/*": ["./packages/components/src/*"],
+      "@kraftwizard/forms-builder": ["./packages/builder/src"],
+      "@kraftwizard/forms-builder/*": ["./packages/builder/src/*"],
+      "@kraftwizard/forms-themes": ["./packages/themes/src"],
+      "@kraftwizard/forms-themes/*": ["./packages/themes/src/*"],
+      "@kraftwizard/expressions": ["./packages/expressions/src"],
+      "@kraftwizard/expressions/*": ["./packages/expressions/src/*"],
+      "@kraftwizard/sanitize-dompurify": ["./packages/sanitize-dompurify/src"],
+      "@kraftwizard/sanitize-dompurify/*": ["./packages/sanitize-dompurify/src/*"],
+      "@kraftwizard/workflow-core": ["./packages/workflow-core/src"],
+      "@kraftwizard/workflow-core/*": ["./packages/workflow-core/src/*"],
+      "@kraftwizard/workflow-builder": ["./packages/workflow-builder/src"],
+      "@kraftwizard/workflow-builder/*": ["./packages/workflow-builder/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", ".next"]
+}
+

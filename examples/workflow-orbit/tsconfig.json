@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "types": ["node"],
+    "paths": {
+      "@kraftwizard/workflow-core": ["../../packages/workflow-core/src/index.ts"],
+      "@kraftwizard/workflow-core/postgres": ["../../packages/workflow-core/src/postgres/index.ts"],
+      "@kraftwizard/workflow-core/webhooks": ["../../packages/workflow-core/src/webhooks/index.ts"],
+      "@kraftwizard/expressions": ["../../packages/expressions/src/index.ts"]
+    }
+  },
+  "include": ["server"]
+}

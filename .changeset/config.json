@@ -1,0 +1,26 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": "../scripts/changelog.cjs",
+  "commit": false,
+
+  "access": "public",
+
+  "baseBranch": "main",
+
+  "updateInternalDependencies": "patch",
+
+  "fixed": [
+    [
+      "@kraftwizard/forms-core",
+      "@kraftwizard/forms-components",
+      "@kraftwizard/forms-builder",
+      "@kraftwizard/forms-themes",
+      "@kraftwizard/expressions",
+      "@kraftwizard/sanitize-dompurify"
+    ]
+  ],
+
+  "linked": [["@kraftwizard/workflow-core", "@kraftwizard/workflow-builder"]],
+
+  "ignore": ["@kraftwizard/forms-demo", "@kraftwizard/workflow-demo", "@kraftwizard/site-kit"]
+}

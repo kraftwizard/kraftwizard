@@ -1,0 +1,182 @@
+/* ============================================================================
+   Page styles, from the design prototype's per-page <style> blocks:
+   internal/prototypes/kraftwizard/workflow.html (ws-) and
+   workflow-builder.html (wbp-). The prototype drew its own stand-in editor;
+   here the real one is mounted, so its rules address the real editor's root
+   (.kw-root) and shell (.kwwb).
+   ========================================================================= */
+
+/* ---------- Home (workflow.html) ---------- */
+.ws-defcard .kw-code { max-height: 230px; }
+.ws-run { position: relative; margin: -64px -12px 0 48px; border-radius: 16px; border: 1px solid var(--kw-border); background: var(--kw-surface); box-shadow: var(--kw-shadow-lg); overflow: hidden; }
+.ws-run-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--kw-border); font-size: 13px; }
+.ws-run-head b { font-weight: 600; }
+.ws-run-head .kw-mono { color: var(--kw-text-3); margin-left: auto; font-size: 11.5px; }
+.ws-run-list { list-style: none; margin: 0; padding: 8px 8px 4px; display: grid; gap: 2px; align-content: start; min-height: 356px; }
+.ws-run-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 9px; font-size: 13px; animation: kw-fade-up 260ms var(--kw-ease) both; }
+.ws-run-row .ws-ico { width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; color: #fff; }
+.ws-run-row .ws-ico .kw-i { width: 12px; height: 12px; stroke-width: 2.4; }
+.ws-run-row .ws-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ws-run-row .ws-name small { display: block; color: var(--kw-text-3); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+.ws-run-row .ws-ms { font: 500 11.5px var(--kw-font-mono); color: var(--kw-text-3); white-space: nowrap; }
+.ws-run-row.is-running { background: var(--kw-accent-soft); }
+.ws-run-row.is-running .ws-ico { background: var(--kw-accent); }
+.ws-run-row.is-success .ws-ico { background: var(--kw-success); }
+.ws-run-row.is-warning .ws-ico { background: var(--kw-warning); }
+.ws-run-row.is-error .ws-ico { background: var(--kw-danger); }
+/* Site change: the prototype faded the whole skipped row to 0.55, which took its text under 4.5:1; the icon fades and the name goes to the secondary text colour. */
+.ws-run-row.is-skipped .ws-name { color: var(--kw-text-2); }
+.ws-run-row.is-skipped .ws-ico { background: var(--kw-border-strong); opacity: 0.55; }
+.ws-run-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--kw-border); background: var(--kw-surface-2); font-size: 12.5px; color: var(--kw-text-2); min-height: 46px; }
+/* Site change: the kit's green on this grey measured under 4.5:1; mixed toward the text colour it clears it in both themes. */
+.ws-run-foot b { color: color-mix(in srgb, var(--kw-success) 80%, var(--kw-text)); font-weight: 600; }
+.ws-steps-group { margin-top: 30px; }
+.ws-steps-group:first-child { margin-top: 0; }
+.ws-steps-group h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font: 600 12px/1 var(--kw-font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--kw-text-3); }
+.ws-steps-group h3 i { width: 8px; height: 8px; border-radius: 50%; }
+.ws-steps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.ws-step { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; border: 1px solid var(--kw-border); background: var(--kw-surface); transition: transform var(--kw-t-med) var(--kw-ease), box-shadow var(--kw-t-med) var(--kw-ease), border-color var(--kw-t-med); }
+.ws-step:hover { transform: translateY(-2px); box-shadow: var(--kw-shadow-md); border-color: var(--kw-border-strong); }
+.ws-step-ico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; flex: none; }
+.ws-step b { display: block; font-size: 14px; font-weight: 600; }
+.ws-step p { margin: 3px 0 0; font-size: 12.5px; color: var(--kw-text-2); line-height: 1.5; }
+.ws-step code { display: inline-block; margin-top: 6px; font: 400 11px var(--kw-font-mono); color: var(--kw-text-3); }
+.ws-custom { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 20px; margin-top: 48px; align-items: start; }
+.ws-inspector { border: 1px solid var(--kw-border); border-radius: 18px; background: var(--kw-surface); box-shadow: var(--kw-shadow-md); overflow: hidden; }
+.ws-inspector-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--kw-border); }
+.ws-inspector-head .ws-step-ico { width: 32px; height: 32px; }
+.ws-inspector-head b { display: block; font: 700 15px/1.2 var(--kw-font-display); letter-spacing: -0.01em; }
+.ws-inspector-head small { font: 400 11.5px var(--kw-font-mono); color: var(--kw-text-3); }
+.ws-inspector-body { padding: 16px; }
+.ws-inspector-note { padding: 10px 16px; border-top: 1px solid var(--kw-border); background: var(--kw-accent-soft); font-size: 12.5px; color: var(--kw-text); display: flex; gap: 8px; }
+.ws-inspector-note .kw-i { color: var(--kw-accent); margin-top: 2px; }
+.ws-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ws-how .site-card .site-n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--kw-accent); color: #fff; font: 600 13px var(--kw-font-mono); margin-bottom: 16px; }
+.ws-diagram { margin-top: 18px; border: 1px solid var(--kw-border); border-radius: 20px; background: var(--kw-surface-2); padding: 18px; }
+.ws-diagram svg { display: block; width: 100%; height: auto; }
+.ws-diagram .ws-tall { display: none; max-width: 380px; margin: 0 auto; }
+.ws-diagram text { font-family: var(--kw-font-ui); fill: var(--kw-text); }
+.ws-diagram .d-title { font: 700 17px var(--kw-font-display); letter-spacing: -0.01em; }
+.ws-diagram .d-sub { font-size: 12.5px; fill: var(--kw-text-3); }
+.ws-diagram .d-mono { font-family: var(--kw-font-mono); font-size: 12.5px; }
+.ws-diagram .d-small { font-size: 12px; fill: var(--kw-text-2); }
+.ws-diagram .d-label { font: 500 11.5px var(--kw-font-mono); fill: var(--kw-text-3); }
+.ws-diagram .d-box { fill: var(--kw-surface); stroke: var(--kw-border-strong); stroke-width: 1; }
+.ws-diagram .d-paid { fill: var(--kw-flow-soft); stroke: var(--kw-flow-line); }
+.ws-diagram .d-mit { fill: var(--kw-surface-2); stroke: var(--kw-border-strong); }
+.ws-diagram .d-pill { fill: var(--kw-surface); stroke: var(--kw-border-strong); }
+.ws-diagram .d-node { fill: var(--kw-surface-2); stroke: var(--kw-border-strong); }
+.ws-diagram .d-db { fill: var(--kw-surface); stroke: var(--kw-border-strong); }
+.ws-diagram .d-arrow { stroke: var(--kw-flow); stroke-width: 2; fill: none; }
+.ws-diagram .d-arrow-soft { stroke: var(--kw-border-strong); stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+.ws-diagram .d-flow { stroke-dasharray: 6 6; animation: ws-dash 1.2s linear infinite; }
+.ws-diagram .d-tag-mit { fill: var(--kw-success-soft); }
+.ws-diagram .d-tag-mit-t { font: 600 10.5px var(--kw-font-mono); fill: var(--kw-success); }
+.ws-diagram .d-tag-paid { fill: var(--kw-flow); }
+.ws-diagram .d-tag-paid-t { font: 600 10.5px var(--kw-font-mono); fill: #fff; }
+.ws-diagram .d-none { font: 600 13px var(--kw-font-ui); fill: var(--kw-text-2); }
+@keyframes ws-dash { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .ws-diagram .d-flow { animation: none; } }
+.ws-oc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.ws-oc .site-card h3 { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ws-oc ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 9px; }
+.ws-oc li { display: flex; gap: 9px; font-size: 14px; color: var(--kw-text-2); }
+.ws-oc li .kw-i { color: var(--kw-accent); margin-top: 3px; flex: none; }
+.ws-ea { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 40px; align-items: start; }
+.ws-ea-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.ws-ea-points li { display: flex; gap: 12px; align-items: flex-start; }
+.ws-ea-points .site-tile { width: 36px; height: 36px; margin: 0; border-radius: 10px; }
+.ws-ea-points .site-tile .kw-i { width: 17px; height: 17px; }
+.ws-ea-points b { display: block; font-size: 14.5px; }
+.ws-ea-points span { font-size: 13.5px; color: var(--kw-text-2); }
+.ws-out-note { margin: 0 0 14px; font-size: 13px; color: var(--kw-text-3); }
+.ws-pg-select { height: 28px; font-size: 12.5px; width: auto; }
+.ws-custom > *, .ws-ea > *, .ws-how > * { min-width: 0; }
+#playground .site-pg-group { flex-wrap: wrap; }
+.ws-pg-bar2 { border-radius: 0; border-top: 1px dashed var(--kw-border); padding-top: 10px; padding-bottom: 10px; background: var(--kw-surface-2); }
+.ws-pg-bar2 .site-pg-label { font-size: 12px; color: var(--kw-text-3); }
+.ws-runs { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 12px; height: 720px; padding: 12px; background: var(--kw-bg); }
+.ws-runs > div { min-height: 0; min-width: 0; }
+.ws-runs-empty { display: grid; place-items: center; height: 100%; border: 1px dashed var(--kw-border); border-radius: 14px; color: var(--kw-text-3); font-size: 13px; text-align: center; padding: 20px; }
+.site-host [hidden] { display: none !important; }
+@media (max-width: 900px) { .ws-runs { grid-template-columns: minmax(0, 1fr); grid-template-rows: 300px 640px; height: auto; } }
+@media (max-width: 1100px) { .ws-how { grid-template-columns: minmax(0, 1fr); } .ws-custom, .ws-ea { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .ws-diagram .ws-wide { display: none; } .ws-diagram .ws-tall { display: block; } .ws-oc { grid-template-columns: minmax(0, 1fr); } .ws-run { margin: -36px 0 0 14px; } }
+
+/* ---------- Builder (workflow-builder.html): the editor fills the window under the nav ---------- */
+.wbp-app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.wbp-app .site-nav { flex: none; }
+.wbp { flex: 1; min-height: 520px; display: flex; flex-direction: column; }
+.wbp-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding: 8px 16px; border-bottom: 1px solid var(--kw-border); background: var(--kw-surface); }
+.wbp-bar h1 { margin: 0; font: 700 15px/1.2 var(--kw-font-display); letter-spacing: -0.01em; white-space: nowrap; }
+.wbp-group { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--kw-text-2); }
+.wbp-group .site-pg-label { font-weight: 500; white-space: nowrap; }
+.wbp-space { flex: 1; }
+.wbp-stage { flex: 1; min-height: 0; position: relative; background: var(--kw-bg); }
+.wbp-slot { position: absolute; inset: 0; }
+.wbp-slot .kw-root .kwwb { border: 0; border-radius: 0; }
+/* The editor's root is the slot's height, so its `height="100%"` fills the slot. */
+.wbp-slot > .kw-root, .site-builder-slot > .kw-root, .ws-runs > div > .kw-root, .kws-example-canvas > .kw-root { height: 100%; }
+/* With the host frame: Orbit's window around the editor. */
+.wbp.is-framed .wbp-stage { padding: 18px; background: var(--kw-sunken); }
+.wbp-frame { display: flex; flex-direction: column; height: 100%; }
+.wbp-frame-body { flex: 1; min-height: 0; position: relative; }
+.wbp:not(.is-framed) .wbp-frame > .site-host { display: none; }
+.wbp.is-framed .wbp-frame { border: 1px solid var(--kw-border); border-radius: 14px; overflow: hidden; box-shadow: var(--kw-shadow-lg); background: var(--kw-bg); }
+.wbp-sel { height: 30px; font-size: 12.5px; width: auto; }
+@media (max-width: 900px) { .wbp-hide-md { display: none; } }
+@media (max-width: 640px) {
+  .wbp-bar { padding: 8px 12px; gap: 8px 12px; }
+  .wbp-bar h1 { display: none; }
+  .wbp.is-framed .wbp-stage { padding: 8px; }
+  .wbp-hide-sm { display: none; }
+}
+
+/* ---------- Examples: the read-only canvas fills its panel ---------- */
+.kws-example-canvas .kw-root .kwwb { border: 0; border-radius: 0; }
+
+/* ---------- Live forms (the custom step's settings) ----------
+   The `--kwf-*` names are the forms library's public theme contract, read by
+   @kraftwizard/forms-components; here they point at the kit's palette with the
+   Workflow accent, as the Forms site's globals.css does with its own. */
+.ws-kwf {
+  --kwf-primary: var(--kw-flow);
+  --kwf-primary-hover: var(--kw-flow-strong);
+  --kwf-primary-solid: var(--kw-flow-strong);
+  --kwf-primary-solid-hover: color-mix(in srgb, var(--kw-flow-strong) 85%, black);
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: var(--kw-flow-soft);
+  --kwf-success: var(--kw-success);
+  --kwf-success-light: var(--kw-success-soft);
+  --kwf-warning: var(--kw-warning);
+  --kwf-warning-light: var(--kw-warning-soft);
+  --kwf-error: var(--kw-danger);
+  --kwf-error-light: var(--kw-danger-soft);
+  --kwf-info: var(--kw-info);
+  --kwf-info-light: var(--kw-info-soft);
+  --kwf-success-text: var(--kw-success);
+  --kwf-warning-text: var(--kw-warning);
+  --kwf-error-text: var(--kw-danger);
+  --kwf-info-text: var(--kw-info);
+  --kwf-background: var(--kw-surface);
+  --kwf-surface: var(--kw-surface-2);
+  --kwf-canvas: var(--kw-bg);
+  --kwf-border: var(--kw-border);
+  /* Control outlines need 3:1 against the field. */
+  --kwf-control-border: #8b8794;
+  --kwf-border-hover: var(--kw-text-2);
+  --kwf-border-focus: var(--kw-flow);
+  --kwf-text: var(--kw-text);
+  --kwf-text-secondary: var(--kw-text-2);
+  --kwf-text-disabled: #a8a4b3;
+  --kwf-text-placeholder: var(--kw-text-3);
+  --kwf-disabled: var(--kw-sunken);
+  --kwf-disabled-text: #a8a4b3;
+  --kwf-font-family: var(--kw-font-ui);
+}
+@media (prefers-color-scheme: dark) {
+  /* The dark jade reads well as text but carries white at under 2:1, so filled buttons use a deeper one. */
+  :root:not([data-theme='light']) .ws-kwf { --kwf-primary-solid: color-mix(in srgb, var(--kw-flow) 55%, black); --kwf-primary-solid-hover: color-mix(in srgb, var(--kw-flow) 48%, black); --kwf-control-border: #686675; --kwf-text-disabled: #6e6a7c; --kwf-disabled-text: #6e6a7c; }
+}
+:root[data-theme='dark'] .ws-kwf { --kwf-primary-solid: color-mix(in srgb, var(--kw-flow) 55%, black); --kwf-primary-solid-hover: color-mix(in srgb, var(--kw-flow) 48%, black); --kwf-control-border: #686675; --kwf-text-disabled: #6e6a7c; --kwf-disabled-text: #6e6a7c; }
+.ws-ea-form .site-p { margin: 4px 0 18px; font-size: 14px; color: var(--kw-text-2); }

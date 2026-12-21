@@ -1,0 +1,73 @@
+{
+  "name": "@kraftwizard/forms-themes",
+  "version": "0.1.0",
+  "description": "KraftWizard Themes - Premium CSS themes for KraftWizard",
+  "author": "AKSHITH JOBIRIN S",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./default": "./dist/default.css",
+    "./material": "./dist/material.css",
+    "./bootstrap": "./dist/bootstrap.css",
+    "./dark": "./dist/dark.css",
+    "./compact": "./dist/compact.css",
+    "./*.css": "./dist/*.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SUPPORT.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "npm run build -- --watch",
+    "build": "node scripts/build.js && tsup && node ../../scripts/sbom.mjs themes",
+    "clean": "rimraf dist"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "cssnano": "^6.0.3",
+    "postcss": "^8.4.32",
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3"
+  },
+  "keywords": [
+    "kraftwizard",
+    "themes",
+    "css"
+  ],
+  "types": "./dist/index.d.ts",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "homepage": "https://forms.kraftwizard.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "directory": "packages/themes"
+  },
+  "bugs": {
+    "url": "https://github.com/kraftwizard/sdk/issues"
+  },
+  "module": "./dist/index.js"
+}

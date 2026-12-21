@@ -1,0 +1,113 @@
+{
+  "id": "wf_expense_approval",
+  "version": 7,
+  "name": "Expense approval",
+  "description": "Routes expense claims over €500 to the employee’s manager, books approved claims, and handles rejected and expired requests.",
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Form submitted",
+      "settings": {
+        "form": "expense-claim",
+        "skipTests": true
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "check",
+      "type": "logic.if",
+      "name": "Over €500?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{form.amount}}",
+            "op": "gt",
+            "right": "500"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "approve",
+      "type": "approval.request",
+      "name": "Manager approval",
+      "settings": {
+        "approver": "{{form.managerEmail}}",
+        "message": "{{form.employee}} claimed €{{form.amount}} for {{form.category}}.",
+        "timeout": 48,
+        "links": true
+      },
+      "x": -300,
+      "y": 280
+    },
+    {
+      "id": "book",
+      "type": "sheets.append",
+      "name": "Book expense",
+      "settings": {
+        "spreadsheet": "Expenses 2026",
+        "sheet": "October",
+        "row": "{{form.employee}}, {{form.amount}}, {{form.category}}, {{form.costCentre}}",
+        "connection": "conn_partner_sheets"
+      },
+      "x": 0,
+      "y": 450
+    },
+    {
+      "id": "tell",
+      "type": "email.send",
+      "name": "Tell employee",
+      "settings": {
+        "to": "{{form.employeeEmail}}",
+        "subject": "Your expense claim was processed",
+        "body": "Claim for €{{form.amount}} has been booked.",
+        "sender": "finance@acme.example"
+      },
+      "x": 0,
+      "y": 580
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "success"
+      },
+      "x": -150,
+      "y": 730
+    }
+  ],
+  "edges": [
+    {
+      "from": "form",
+      "to": "check"
+    },
+    {
+      "from": "check",
+      "to": "approve",
+      "port": "true"
+    },
+    {
+      "from": "check",
+      "to": "book",
+      "port": "false"
+    },
+    {
+      "from": "approve",
+      "to": "book"
+    },
+    {
+      "from": "book",
+      "to": "tell"
+    },
+    {
+      "from": "tell",
+      "to": "end"
+    }
+  ]
+}

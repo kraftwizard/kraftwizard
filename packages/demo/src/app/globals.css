@@ -1,0 +1,95 @@
+/* ============================================================================
+   The KraftWizard Forms site.
+
+   The site itself is drawn by the design kit's stylesheets, shared with the
+   Workflow site (@kraftwizard/site-kit/kit.css, imported before this file in
+   layout.tsx), and the pages' own (styles/pages.css). This file then hands the
+   kit's palette to the forms on the site: the `--kwf-*` names are the form
+   library's public theme contract, consumed by @kraftwizard/forms-components.
+   Values are re-pointed here, never renamed.
+
+   No `@tailwind base`: the kit carries its own base, and preflight would
+   reset it. Tailwind still compiles the components' source stylesheet,
+   imported in layout.tsx, which is scoped to `.kwf-root`.
+   ========================================================================= */
+
+@import '../styles/pages.css';
+
+/* Also on each element that scopes a theme (the playgrounds' host app, set to
+   Light or Dark apart from the site): a custom property's var() is resolved
+   where it's declared, so mapped only on :root the forms inside would keep the
+   site's colours, light text on the host's white page in a dark site. */
+:root,
+[data-kw-theme]:not(.kw-root) {
+  /* Filled primary surfaces carry white at 5.6:1. */
+  --kwf-primary: var(--kw-forms);
+  --kwf-primary-hover: var(--kw-forms-strong);
+  --kwf-primary-solid: var(--kw-forms);
+  --kwf-primary-solid-hover: var(--kw-forms-strong);
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: var(--kw-forms-soft);
+  --kwf-secondary: var(--kw-flow);
+  --kwf-secondary-hover: var(--kw-flow-strong);
+  --kwf-success: var(--kw-success);
+  --kwf-success-light: var(--kw-success-soft);
+  --kwf-warning: var(--kw-warning);
+  --kwf-warning-light: var(--kw-warning-soft);
+  --kwf-error: var(--kw-danger);
+  --kwf-error-light: var(--kw-danger-soft);
+  --kwf-info: var(--kw-info);
+  --kwf-info-light: var(--kw-info-soft);
+  /* Status text sits on its own tint (an alert, an error under a field): the
+     brand's status colours measured 4.17 to 4.41:1 there, so text takes them
+     a little deeper, 5.7 to 6.0:1. */
+  --kwf-success-text: color-mix(in srgb, var(--kw-success) 82%, black);
+  --kwf-warning-text: color-mix(in srgb, var(--kw-warning) 82%, black);
+  --kwf-error-text: color-mix(in srgb, var(--kw-danger) 82%, black);
+  --kwf-info-text: var(--kw-info);
+  --kwf-background: var(--kw-surface);
+  --kwf-surface: var(--kw-surface-2);
+  --kwf-canvas: var(--kw-bg);
+  --kwf-border: var(--kw-border);
+  /* Control outlines need 3:1 against the field. */
+  --kwf-control-border: #8b8794;
+  --kwf-border-hover: var(--kw-text-2);
+  --kwf-border-focus: var(--kw-forms);
+  --kwf-text: var(--kw-text);
+  --kwf-text-secondary: var(--kw-text-2);
+  --kwf-text-disabled: #a8a4b3;
+  --kwf-text-placeholder: var(--kw-text-3);
+  --kwf-disabled: var(--kw-sunken);
+  --kwf-disabled-text: #a8a4b3;
+  --kwf-drop-zone: var(--kw-forms-soft);
+  --kwf-selected: color-mix(in srgb, var(--kw-forms) 22%, transparent);
+  --kwf-drag-preview: color-mix(in srgb, var(--kw-forms) 10%, transparent);
+  --kwf-font-family: var(--kw-font-ui);
+  --kwfb-font-sans: var(--kw-font-ui);
+  --kwfb-font-display: var(--kw-font-display);
+  --kwfb-font-mono: var(--kw-font-mono);
+}
+
+/* The dark accent reads well as text but carries white at only 3.1:1, so
+   filled buttons use a deeper iris. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --kwf-primary-solid: color-mix(in srgb, var(--kw-forms) 70%, black);
+    --kwf-primary-solid-hover: color-mix(in srgb, var(--kw-forms) 60%, black);
+    --kwf-control-border: #686675;
+    --kwf-text-disabled: #6e6a7c;
+    --kwf-disabled-text: #6e6a7c;
+    --kwf-success-text: var(--kw-success);
+    --kwf-warning-text: var(--kw-warning);
+    --kwf-error-text: var(--kw-danger);
+  }
+}
+:root[data-theme='dark'],
+[data-kw-theme='dark']:not(.kw-root) {
+  --kwf-primary-solid: color-mix(in srgb, var(--kw-forms) 70%, black);
+  --kwf-primary-solid-hover: color-mix(in srgb, var(--kw-forms) 60%, black);
+  --kwf-control-border: #686675;
+  --kwf-text-disabled: #6e6a7c;
+  --kwf-disabled-text: #6e6a7c;
+  --kwf-success-text: var(--kw-success);
+  --kwf-warning-text: var(--kw-warning);
+  --kwf-error-text: var(--kw-danger);
+}

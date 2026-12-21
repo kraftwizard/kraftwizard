@@ -1,0 +1,131 @@
+{
+  "name": "@kraftwizard/forms-builder",
+  "version": "0.1.0",
+  "description": "KraftWizard Builder - Drag-and-drop form designer for React",
+  "author": "AKSHITH JOBIRIN S",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./pdf-export": {
+      "import": {
+        "types": "./dist/pdf-export.d.ts",
+        "default": "./dist/pdf-export.js"
+      },
+      "require": {
+        "types": "./dist/pdf-export.d.cts",
+        "default": "./dist/pdf-export.cjs"
+      }
+    },
+    "./server": {
+      "import": {
+        "types": "./dist/server.d.ts",
+        "default": "./dist/server.js"
+      },
+      "require": {
+        "types": "./dist/server.d.cts",
+        "default": "./dist/server.cjs"
+      }
+    },
+    "./locales/es": {
+      "import": {
+        "types": "./dist/locales/es.d.ts",
+        "default": "./dist/locales/es.js"
+      },
+      "require": {
+        "types": "./dist/locales/es.d.cts",
+        "default": "./dist/locales/es.cjs"
+      }
+    },
+    "./styles.css": "./dist/styles.css",
+    "./styles.layer.css": "./dist/styles.layer.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "SECURITY.md",
+    "SUPPORT.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "tsup --watch",
+    "build": "npm run build:js && npm run build:css && node ../../scripts/sbom.mjs builder",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:js": "rimraf dist && tsup",
+    "build:css": "tailwindcss -i ./src/styles/builder.css -o ./dist/styles.css --minify && node ../../scripts/layer-css.mjs dist/styles.css dist/styles.layer.css"
+  },
+  "peerDependencies": {
+    "@kraftwizard/forms-core": "^0.1.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.1.0",
+    "@dnd-kit/sortable": "^8.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@kraftwizard/expressions": "^0.1.0",
+    "@kraftwizard/forms-components": "^0.1.0",
+    "clsx": "^2.1.0",
+    "jspdf": "^4.0.0",
+    "tailwind-merge": "^2.2.0",
+    "zustand": "^4.5.0"
+  },
+  "devDependencies": {
+    "@kraftwizard/forms-core": "^0.1.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "ajv": "^6.15.0",
+    "autoprefixer": "^10.4.16",
+    "dom-accessibility-api": "^0.5.16",
+    "postcss": "^8.4.32",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0",
+    "rimraf": "^5.0.5",
+    "tailwindcss": "^3.4.0",
+    "tsup": "^8.5.1",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "react",
+    "form",
+    "form-builder",
+    "drag-drop",
+    "kraftwizard"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "homepage": "https://forms.kraftwizard.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "directory": "packages/builder"
+  },
+  "bugs": {
+    "url": "https://github.com/kraftwizard/sdk/issues"
+  }
+}

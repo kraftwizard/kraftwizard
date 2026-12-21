@@ -1,0 +1,12 @@
+/* ============================================================================
+   The KraftWizard Workflow site.
+
+   The site is drawn by the design kit's stylesheets, shared with the Forms
+   site (@kraftwizard/site-kit/kit.css, imported before this file in
+   layout.tsx), and the pages' own styles (styles/pages.css). The workflow
+   editor, run list and run inspector bring their own stylesheet, every rule
+   scoped to `.kw-root`; the pages that show them import it
+   (components/workflow/Editor.tsx).
+   ========================================================================= */
+
+@import '../styles/pages.css';

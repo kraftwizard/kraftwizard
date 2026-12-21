@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schema.json",
+  "id": "wf_goal_tasks",
+  "schemaVersion": 1,
+  "version": 2,
+  "name": "A task for each goal",
+  "description": "Creates a kickoff task for every goal a new customer picks, then posts one summary.",
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Form submitted",
+      "settings": {
+        "form": "customer-onboarding",
+        "skipTests": true
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "goals",
+      "type": "logic.loop",
+      "name": "Each goal",
+      "settings": {
+        "items": "{{form.goals}}",
+        "onItemError": "continue",
+        "cap": 50
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "task",
+      "type": "task.create",
+      "name": "Kickoff task",
+      "settings": {
+        "title": "Plan {{item}} for {{form.company}}",
+        "assignee": "Priya Nair",
+        "due": "3",
+        "connection": "conn_partner_tasks"
+      },
+      "x": -150,
+      "y": 290
+    },
+    {
+      "id": "summary",
+      "type": "slack.message",
+      "name": "Post summary",
+      "settings": {
+        "channel": "#support",
+        "message": "{{form.company}} picked {{goals.count}} goals: {{form.goals | join:\", \"}}",
+        "connection": "conn_slack"
+      },
+      "x": 150,
+      "y": 420
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "succeeded"
+      },
+      "x": 150,
+      "y": 550
+    }
+  ],
+  "edges": [
+    {
+      "id": "g1",
+      "from": "form",
+      "to": "goals"
+    },
+    {
+      "id": "g2",
+      "from": "goals",
+      "to": "task",
+      "port": "each"
+    },
+    {
+      "id": "g3",
+      "from": "goals",
+      "to": "summary",
+      "port": "done"
+    },
+    {
+      "id": "g4",
+      "from": "summary",
+      "to": "end"
+    }
+  ]
+}

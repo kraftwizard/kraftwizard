@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_record_to_task",
+  "name": "Won deal → kick-off task",
+  "description": "When a CRM deal moves to Won, creates a kick-off task due in three days.",
+  "meta": {
+    "template": {
+      "category": "Sales",
+      "input": {
+        "event": "updated",
+        "record": {
+          "id": "deal_7",
+          "title": "Acme Labs — annual",
+          "stage": "won",
+          "owner": "sam@example.com"
+        }
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "deal",
+      "type": "trigger.record",
+      "name": "Deal updated",
+      "settings": {
+        "connection": "conn_crm",
+        "source": "deals",
+        "event": "updated"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "won",
+      "type": "logic.filter",
+      "name": "Only won deals",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{deal.record.stage}}",
+            "op": "eq",
+            "right": "won"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "kickoff",
+      "type": "task.create",
+      "name": "Create kick-off task",
+      "settings": {
+        "connection": "conn_tasks",
+        "title": "Kick off {{deal.record.title}}",
+        "assignee": "{{deal.record.owner}}",
+        "due": "3",
+        "notes": "The deal was won. Book the kick-off call."
+      },
+      "x": 0,
+      "y": 260
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "deal",
+      "to": "won"
+    },
+    {
+      "id": "e2",
+      "from": "won",
+      "to": "kickoff"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "wf_quote",
+  "schemaVersion": 1,
+  "name": "Answers with a step that doesn't exist",
+  "nodes": [
+    { "id": "hook", "type": "trigger.webhook", "settings": { "method": "POST", "path": "/quote", "auth": "hmac", "respond": "step", "respondStep": "nowhere" } },
+    { "id": "price", "type": "util.set", "settings": { "name": "x", "value": "1" } }
+  ],
+  "edges": [{ "id": "e1", "from": "hook", "to": "price" }]
+}

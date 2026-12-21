@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.site.json",
+  "compilerOptions": { "incremental": false },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

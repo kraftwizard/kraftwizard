@@ -1,0 +1,33 @@
+/** The shortcuts strings, loaded with the code that shows them (see `addMessages`). */
+export const shortcutsMessages = {
+  en: {
+    "keys.title": "Keyboard shortcuts",
+    "keys.run": "Test run",
+    "keys.undo": "Undo / redo",
+    "keys.del": "Delete step or connection",
+    "keys.dup": "Duplicate step",
+    "keys.move": "Move step",
+    "keys.zoom": "Zoom",
+    "keys.fit": "Fit to screen",
+    "keys.search": "Search steps",
+    "keys.addAfter": "Add a step after it",
+    "keys.multi": "Select several",
+    "keys.copy": "Copy / paste steps",
+    "keys.click": "click",
+  },
+  es: {
+    "keys.title": "Atajos de teclado",
+    "keys.run": "Probar",
+    "keys.undo": "Deshacer / rehacer",
+    "keys.del": "Eliminar paso o conexión",
+    "keys.dup": "Duplicar paso",
+    "keys.move": "Mover paso",
+    "keys.zoom": "Zoom",
+    "keys.fit": "Ajustar a la pantalla",
+    "keys.search": "Buscar pasos",
+    "keys.addAfter": "Añadir un paso detrás",
+    "keys.multi": "Elegir varios",
+    "keys.copy": "Copiar / pegar pasos",
+    "keys.click": "clic",
+  },
+};

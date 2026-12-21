@@ -1,0 +1,82 @@
+{
+  "name": "@kraftwizard/expressions",
+  "version": "0.1.0",
+  "description": "Safe expression evaluation for KraftWizard computed fields — no eval, no Function constructor, CSP-friendly",
+  "author": "AKSHITH JOBIRIN S",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./checks": {
+      "import": {
+        "types": "./dist/checks.d.ts",
+        "default": "./dist/checks.js"
+      },
+      "require": {
+        "types": "./dist/checks.d.cts",
+        "default": "./dist/checks.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "SUPPORT.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup && node ../../scripts/sbom.mjs expressions",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "clean": "rimraf dist",
+    "test": "vitest run",
+    "test:tz": "TZ=Asia/Kolkata vitest run src/dates.test.ts && TZ=America/New_York vitest run src/dates.test.ts",
+    "test:watch": "vitest",
+    "dev": "tsup --watch"
+  },
+  "dependencies": {
+    "jsep": "^1.4.0"
+  },
+  "devDependencies": {
+    "rimraf": "^5.0.5",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
+  },
+  "keywords": [
+    "kraftwizard",
+    "expression",
+    "csp",
+    "no-eval",
+    "sandbox"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "homepage": "https://forms.kraftwizard.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kraftwizard/sdk.git",
+    "directory": "packages/expressions"
+  },
+  "bugs": {
+    "url": "https://github.com/kraftwizard/sdk/issues"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@kraftwizard/workflow-demo",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The KraftWizard Workflow site: the product pages, docs, examples and a playground on the real editor and runtime",
+  "scripts": {
+    "dev": "npm run styles && next dev --turbo",
+    "build": "npm run styles && next build",
+    "start": "next start",
+    "lint": "next lint",
+    "styles": "npm run build:css --prefix ../components && node ../workflow-builder/scripts/build-css.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test -c playwright.config.ts"
+  },
+  "dependencies": {
+    "@kraftwizard/expressions": "^0.1.0",
+    "@kraftwizard/forms-components": "^0.1.0",
+    "@kraftwizard/forms-core": "^0.1.0",
+    "@kraftwizard/site-kit": "0.0.1",
+    "@kraftwizard/workflow-builder": "^0.1.0",
+    "@kraftwizard/workflow-core": "^0.1.0",
+    "next": "^15.5.28",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45 || ^19.0.0",
+    "@types/react-dom": "^18.2.18 || ^19.0.0",
+    "axe-core": "^4.13.0",
+    "typescript": "^5.3.3",
+    "vitest": "^4.1.12"
+  }
+}

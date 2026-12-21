@@ -1,0 +1,27 @@
+{
+  "id": "wf_poll_export",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Wait for an export to be ready, checking every minute",
+  "requires": ["whileLoops"],
+  "nodes": [
+    { "id": "start", "type": "trigger.manual", "name": "Run now", "settings": { "inputs": "exportId" }, "x": 0, "y": 0 },
+    {
+      "id": "poll",
+      "type": "logic.while",
+      "name": "Until it is ready",
+      "settings": { "mode": "until", "logic": "all", "conditions": [{ "left": "{{check.body.status}}", "op": "eq", "right": "ready" }], "cap": 30, "atCap": "fail" },
+      "x": 0,
+      "y": 130
+    },
+    { "id": "check", "type": "http.request", "name": "Check the export", "settings": { "method": "GET", "url": "https://api.example.com/exports/{{start.exportId}}" }, "x": 0, "y": 260 },
+    { "id": "pause", "type": "logic.delay", "name": "Wait a minute", "settings": { "amount": 1, "unit": "minutes" }, "x": 0, "y": 390 },
+    { "id": "fetch", "type": "http.request", "name": "Download it", "settings": { "method": "GET", "url": "https://api.example.com/exports/{{start.exportId}}/file" }, "x": 260, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "poll" },
+    { "id": "e2", "from": "poll", "to": "check", "port": "each" },
+    { "id": "e3", "from": "check", "to": "pause" },
+    { "id": "e4", "from": "poll", "to": "fetch", "port": "done" }
+  ]
+}

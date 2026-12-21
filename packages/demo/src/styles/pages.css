@@ -1,0 +1,61 @@
+/* ============================================================================
+   Page styles (fs-), from the design prototype's per-page <style> blocks
+   (internal/prototypes/kraftwizard/forms*.html). The prototype renders forms
+   with its stand-in renderer; here the real forms take a card ("paper") of
+   their own.
+   ========================================================================= */
+
+/* A live form on a card. */
+.fs-paper { padding: 26px 28px; border: 1px solid var(--kw-border); border-radius: 16px; background: var(--kw-surface); box-shadow: var(--kw-shadow-sm); }
+@media (max-width: 640px) { .fs-paper { padding: 18px 16px; } }
+
+/* ---------- Home (forms.html) ---------- */
+.fs-hero-form { min-height: 172px; }
+.fs-values { margin-top: 14px; }
+.fs-values .kw-code { max-height: 180px; font-size: 12px; }
+.fs-themes { display: flex; gap: 8px; flex-wrap: wrap; }
+.fs-themes span { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 8px; border-radius: 99px; border: 1px solid var(--kw-border); background: var(--kw-surface); font-size: 12.5px; font-weight: 500; color: var(--kw-text-2); }
+.fs-themes i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+.fs-flowline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 12.5px var(--kw-font-mono); color: var(--kw-text-2); }
+.fs-flowline span { padding: 6px 9px; border-radius: 8px; border: 1px solid var(--kw-border); background: var(--kw-surface); }
+.fs-flowline .kw-i { color: var(--kw-text-3); }
+.fs-out-note { margin: 0 0 14px; font-size: 13px; color: var(--kw-text-3); }
+.site-host [hidden] { display: none !important; }
+
+/* ---------- Examples (forms-examples.html) ---------- */
+.fs-live { padding: 28px 22px; background: var(--kw-sunken); }
+.fs-live-form { max-width: 680px; margin: 0 auto; padding: 26px 28px; border: 1px solid var(--kw-border); border-radius: 16px; background: var(--kw-surface); box-shadow: var(--kw-shadow-sm); }
+.fs-live-out { max-width: 680px; margin: 14px auto 0; display: grid; gap: 10px; }
+.fs-live-out:empty { display: none; }
+.fs-live-out .kw-code { max-height: 260px; font-size: 12px; }
+.fs-http { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font: 500 12.5px var(--kw-font-mono); color: var(--kw-text-2); }
+.fs-http b { color: var(--kw-text); font-weight: 600; }
+.fs-http .kw-badge { font-family: var(--kw-font-mono); }
+@media (max-width: 640px) { .fs-live { padding: 14px 10px; } .fs-live-form { padding: 18px 16px; } }
+
+/* ---------- Builder (forms-builder.html): the designer fills the window under the nav ---------- */
+.fs-app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.fs-app .site-nav { flex: none; }
+.fs-bld { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fs-bld-bar { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; padding: 10px 24px; border-bottom: 1px solid var(--kw-border); background: var(--kw-surface); }
+.fs-bld-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; min-width: 0; }
+.fs-bld-title h1 { margin: 0; font: 600 15px/1.3 var(--kw-font-ui); letter-spacing: -0.005em; }
+.fs-bld-title p { margin: 0; font-size: 12.5px; color: var(--kw-text-3); }
+.fs-bld-tools { margin-left: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; }
+.fs-bld-switch { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; font-weight: 500; color: var(--kw-text-2); white-space: nowrap; }
+.fs-bld-draft { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--kw-text-3); white-space: nowrap; }
+.fs-bld-stage { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fs-bld-stage .site-browser { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 0; border-radius: 0; box-shadow: none; }
+.fs-bld-stage .site-host { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.fs-bld-stage .site-host-body { flex: 1; min-height: 0; }
+.fs-bld-slot { position: absolute; inset: 0; }
+.fs-bld-stage[data-frame="on"] { padding: 16px 24px 24px; background: var(--kw-sunken); }
+.fs-bld-stage[data-frame="on"] .site-browser { border: 1px solid var(--kw-border); border-radius: 14px; box-shadow: var(--kw-shadow-lg); }
+.fs-bld-stage[data-frame="off"] .site-browser-bar,
+.fs-bld-stage[data-frame="off"] .site-host-head { display: none; }
+@media (max-width: 640px) {
+  .fs-bld-bar { padding: 10px 16px; }
+  .fs-bld-title p, .fs-bld-draft { display: none; }
+  .fs-bld-tools { margin-left: 0; width: 100%; justify-content: space-between; }
+  .fs-bld-stage[data-frame="on"] { padding: 10px; }
+}

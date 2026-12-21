@@ -1,0 +1,145 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_invoice_approval",
+  "name": "Approve large invoices",
+  "description": "Asks a manager to approve invoices over 1,000 before they are paid; smaller ones are approved at once.",
+  "meta": {
+    "template": {
+      "category": "Finance",
+      "input": {
+        "type": "invoice.submitted",
+        "payload": {
+          "invoiceId": "INV-1042",
+          "amount": 2400,
+          "supplier": "Northwind",
+          "managerEmail": "manager@example.com",
+          "submitterEmail": "clerk@example.com"
+        },
+        "emittedAt": "2026-01-05T09:00:00.000Z"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "invoice",
+      "type": "trigger.event",
+      "name": "Invoice submitted",
+      "settings": {
+        "event": "invoice.submitted"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "large",
+      "type": "logic.if",
+      "name": "Over 1,000?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{invoice.payload.amount}}",
+            "op": "gt",
+            "right": "1000"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "approval",
+      "type": "approval.request",
+      "name": "Manager approval",
+      "settings": {
+        "approver": "{{invoice.payload.managerEmail}}",
+        "message": "Invoice {{invoice.payload.invoiceId}} from {{invoice.payload.supplier}} for {{invoice.payload.amount | currency:\"EUR\"}} needs your approval.",
+        "timeout": 72,
+        "links": true
+      },
+      "x": -250,
+      "y": 280
+    },
+    {
+      "id": "pay",
+      "type": "http.request",
+      "name": "Mark invoice approved",
+      "settings": {
+        "method": "POST",
+        "url": "https://billing.example.com/api/invoices/{{invoice.payload.invoiceId}}/approve",
+        "auth": "connection",
+        "connection": "conn_billing",
+        "bodyType": "json",
+        "body": "{\"approvedBy\": \"{{approval.by | default:'auto'}}\"}",
+        "sendIdempotencyKey": true,
+        "timeout": 30
+      },
+      "x": 0,
+      "y": 450
+    },
+    {
+      "id": "rejected",
+      "type": "email.send",
+      "name": "Tell submitter: rejected",
+      "settings": {
+        "to": "{{invoice.payload.submitterEmail}}",
+        "subject": "Invoice {{invoice.payload.invoiceId}} was rejected",
+        "body": "{{approval.by}} rejected the invoice: {{approval.comment | default:\"no reason given\"}}"
+      },
+      "x": -250,
+      "y": 450
+    },
+    {
+      "id": "expired",
+      "type": "slack.message",
+      "name": "Alert finance",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#finance",
+        "message": "Nobody approved invoice {{invoice.payload.invoiceId}} within 3 days — please follow up.",
+        "unfurl": false
+      },
+      "x": -500,
+      "y": 450
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "invoice",
+      "to": "large"
+    },
+    {
+      "id": "e2",
+      "from": "large",
+      "to": "approval",
+      "port": "true"
+    },
+    {
+      "id": "e3",
+      "from": "large",
+      "to": "pay",
+      "port": "false"
+    },
+    {
+      "id": "e4",
+      "from": "approval",
+      "to": "pay",
+      "port": "approved"
+    },
+    {
+      "id": "e5",
+      "from": "approval",
+      "to": "rejected",
+      "port": "rejected"
+    },
+    {
+      "id": "e6",
+      "from": "approval",
+      "to": "expired",
+      "port": "expired"
+    }
+  ]
+}

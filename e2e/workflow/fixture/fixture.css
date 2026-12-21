@@ -1,0 +1,8 @@
+/* The fixture page's own chrome, kept plain so axe findings are the editor's. */
+:root { color-scheme: light; --bg: #fff; --text: #17151f; }
+:root[data-theme='dark'] { color-scheme: dark; --bg: #0d0c11; --text: #f3f2f7; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { padding: 8px 16px 16px; }
+h1, h2 { font-size: 16px; margin: 0 0 8px; line-height: 24px; }
+h2 { font-size: 14px; }

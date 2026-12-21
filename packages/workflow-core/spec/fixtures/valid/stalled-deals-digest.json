@@ -1,0 +1,120 @@
+{
+  "$schema": "../../../schema.json",
+  "id": "wf_stalled_digest",
+  "schemaVersion": 1,
+  "version": 5,
+  "name": "Stalled deals digest",
+  "settings": {
+    "timezone": "Europe/London",
+    "retries": 3,
+    "limits": {
+      "activeSeconds": 900
+    },
+    "errorPath": {
+      "workflowId": "wf_alert_ops"
+    }
+  },
+  "meta": {
+    "owner": "sales-ops"
+  },
+  "nodes": [
+    {
+      "id": "schedule",
+      "type": "trigger.schedule",
+      "name": "Weekdays at 09:00",
+      "settings": {
+        "cron": "0 9 * * 1-5",
+        "timezone": "Europe/London"
+      }
+    },
+    {
+      "id": "stalled",
+      "type": "http.request",
+      "name": "Find stalled deals",
+      "settings": {
+        "method": "GET",
+        "url": "https://api.example.com/v1/deals?stalled=14d",
+        "auth": "connection",
+        "connection": "conn_crm_api",
+        "timeout": 30
+      },
+      "options": {
+        "retries": 5,
+        "backoff": "exponential",
+        "timeout": 45
+      }
+    },
+    {
+      "id": "any",
+      "type": "logic.filter",
+      "name": "Any stalled?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{stalled.body.count}}",
+            "op": "gt",
+            "right": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "total",
+      "type": "util.set",
+      "name": "Count",
+      "settings": {
+        "name": "stalled",
+        "value": "{{stalled.body.count}}"
+      }
+    },
+    {
+      "id": "digest",
+      "type": "slack.message",
+      "name": "Post the digest",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#sales",
+        "message": "{{vars.stalled}} deals stalled — {{run.id}}"
+      },
+      "options": {
+        "onError": "continue"
+      }
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "succeeded"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "schedule",
+      "to": "stalled"
+    },
+    {
+      "id": "e2",
+      "from": "stalled",
+      "to": "any"
+    },
+    {
+      "id": "e3",
+      "from": "any",
+      "to": "total"
+    },
+    {
+      "id": "e4",
+      "from": "total",
+      "to": "digest"
+    },
+    {
+      "id": "e5",
+      "from": "digest",
+      "to": "end"
+    }
+  ]
+}

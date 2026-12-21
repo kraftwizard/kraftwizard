@@ -1,0 +1,68 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_form_to_sheet",
+  "name": "Form answers to a spreadsheet",
+  "description": "Adds a row to a spreadsheet for every event registration, then confirms by email.",
+  "meta": {
+    "template": {
+      "category": "Operations",
+      "input": {
+        "name": "Ada Lovelace",
+        "email": "ada@example.com",
+        "ticket": "Standard"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Registration submitted",
+      "settings": {
+        "form": "event-registration",
+        "skipTests": true
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "row",
+      "type": "sheets.append",
+      "name": "Add row",
+      "settings": {
+        "connection": "conn_sheets",
+        "spreadsheet": "registrations",
+        "sheet": "Sheet1",
+        "row": "{{form.name}}, {{form.email}}, {{form.ticket}}, {{run.startedAt}}"
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "confirm",
+      "type": "email.send",
+      "name": "Confirm by email",
+      "settings": {
+        "to": "{{form.email}}",
+        "subject": "You’re registered",
+        "body": "Hi {{form.name | first}},\n\nYou’re on the list with a {{form.ticket}} ticket. See you there."
+      },
+      "x": 0,
+      "y": 260
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "form",
+      "to": "row"
+    },
+    {
+      "id": "e2",
+      "from": "row",
+      "to": "confirm"
+    }
+  ]
+}

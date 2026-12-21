@@ -1,0 +1,24 @@
+{
+  "name": "kraftwizard-example-workflow-vite",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The KraftWizard workflow editor, run list and run inspector in a Vite + React app, with an in-browser backend",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../packages/workflow-builder/scripts/build-css.mjs && vite",
+    "build": "node ../../packages/workflow-builder/scripts/build-css.mjs && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.3.3",
+    "vite": "^8.3.5"
+  }
+}

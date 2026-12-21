@@ -1,0 +1,10 @@
+{
+  "id": "wf_spend",
+  "schemaVersion": 1,
+  "name": "Three approvals needed, but only two approvers",
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "settings": { "form": "spend" } },
+    { "id": "ok", "type": "approval.request", "settings": { "approver": "ana@example.com", "approvers": "ben@example.com", "rule": "count", "required": 3 } }
+  ],
+  "edges": [{ "id": "e1", "from": "form", "to": "ok" }]
+}

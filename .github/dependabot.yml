@@ -1,0 +1,56 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+
+    # Grouped, or 12 Radix packages generate 12 PRs a week and everyone stops
+    # reading them.
+    groups:
+      radix:
+        patterns: ['@radix-ui/*']
+      dnd-kit:
+        patterns: ['@dnd-kit/*']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      tooling:
+        patterns:
+          - 'typescript'
+          - 'tsup'
+          - 'vitest'
+          - '@vitejs/*'
+          - 'eslint*'
+          - '@typescript-eslint/*'
+          - 'prettier'
+          - 'tailwindcss'
+          - 'postcss'
+          - 'autoprefixer'
+      testing:
+        patterns: ['@testing-library/*', 'jsdom', 'vitest-axe']
+      minor-and-patch:
+        update-types: ['minor', 'patch']
+
+    ignore:
+      # React majors land through the CI matrix and a deliberate peer-range
+      # change, not through an automated bump.
+      - dependency-name: react
+        update-types: ['version-update:semver-major']
+      - dependency-name: react-dom
+        update-types: ['version-update:semver-major']
+      # Their types move with them: a types major alone breaks the build.
+      - dependency-name: '@types/react'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@types/react-dom'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

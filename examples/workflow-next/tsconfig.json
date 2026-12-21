@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "paths": {
+      "@/*": ["./*"],
+      "@kraftwizard/workflow-builder": ["../../packages/workflow-builder/src/index.ts"],
+      "@kraftwizard/workflow-core": ["../../packages/workflow-core/src/index.ts"],
+      "@kraftwizard/workflow-core/runtime": ["../../packages/workflow-core/src/runtime-entry/index.ts"],
+      "@kraftwizard/workflow-core/ops": ["../../packages/workflow-core/src/ops/index.ts"],
+      "@kraftwizard/forms-core/locales": ["../../packages/core/src/locales/index.ts"],
+      "@kraftwizard/forms-core": ["../../packages/core/src/index.ts"],
+      "@kraftwizard/forms-components": ["../../packages/components/src/index.ts"],
+      "@kraftwizard/expressions": ["../../packages/expressions/src/index.ts"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

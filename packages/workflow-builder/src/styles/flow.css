@@ -1,0 +1,53 @@
+/* React Flow inside the editor: the prototype's look on React Flow's parts.
+   Loaded after builder.css, so these win where both set a property. */
+
+.kwwb-canvas { background-image: none; cursor: default; }
+/* React Flow's root is overflow: hidden, inline, and Chromium scrolls it when a step takes focus from a click; React Flow
+   scrolls it back a frame later. A click in between missed the canvas (Move's "click where it goes", EMB-26). Clip can't scroll. */
+.kwwb-canvas .react-flow { overflow: clip !important; --xy-edge-stroke: var(--kw-border-strong); --xy-edge-stroke-selected: var(--kw-accent); --xy-connectionline-stroke: var(--kw-accent); --xy-attribution-background-color: color-mix(in srgb, var(--kw-surface) 70%, transparent); --xy-background-pattern-dots-color: color-mix(in srgb, var(--kw-text-3) 32%, transparent); --xy-minimap-background-color: var(--kw-surface); --xy-minimap-mask-background-color: color-mix(in srgb, var(--kw-bg) 60%, transparent); --xy-minimap-mask-stroke-color: var(--kw-accent); --xy-minimap-mask-stroke-width: 1; }
+.kwwb-canvas .react-flow__pane { cursor: grab; }
+.kwwb-canvas .react-flow__pane.dragging { cursor: grabbing; }
+.kwwb-canvas .react-flow__node-step { width: 240px; height: 64px; }
+.kwwb-canvas .react-flow__node-step:focus-visible { outline: 2px solid var(--kw-accent-strong); outline-offset: 3px; border-radius: 12px; }
+.kwwb-canvas .react-flow__edge:focus-visible .react-flow__edge-path { stroke: var(--kw-accent-strong); stroke-width: 3; }
+.kwwb-canvas .react-flow__node-step.dragging .kwwb-node { cursor: grabbing; box-shadow: var(--kw-shadow-lg); transition: none; }
+.kwwb-canvas .kwwb-node { position: relative; left: 0; top: 0; }
+
+/* Ports: the prototype's dots, positioned by the node, not by React Flow. */
+.kwwb-canvas .react-flow__handle.kwwb-port { width: 12px; height: 12px; min-width: 0; min-height: 0; background: var(--kw-surface); border: 2px solid var(--kw-border-strong); border-radius: 50%; transform: translate(-50%, -50%); }
+.kwwb-canvas .react-flow__handle.kwwb-port-in { top: 0; left: 50%; bottom: auto; }
+.kwwb-canvas .react-flow__handle.kwwb-port-out { top: 100%; bottom: auto; cursor: crosshair; pointer-events: all; }
+.kwwb-canvas .react-flow__handle.kwwb-port-out:hover, .kwwb-canvas .react-flow__handle.kwwb-port-out.connectingfrom { border-color: var(--kw-accent); background: var(--kw-accent); transform: translate(-50%, -50%) scale(1.25); }
+.kwwb-canvas .react-flow__handle.kwwb-port-in.connectionindicator { pointer-events: all; }
+.kwwb-canvas .react-flow__handle.kwwb-port-in.valid { border-color: var(--kw-accent); background: var(--kw-accent-soft); }
+
+/* Edges. */
+.kwwb-canvas .react-flow__edge-path.kwwb-edge-line { stroke: var(--ec, var(--kw-border-strong)); stroke-width: 2; }
+.kwwb-canvas .react-flow__edge.selected .kwwb-edge { --ec: var(--kw-accent); }
+.kwwb-canvas .react-flow__edge:hover .kwwb-edge { --ec: var(--kw-text-3); }
+.kwwb-canvas .react-flow__connection-path { stroke: var(--kw-accent); stroke-width: 2; stroke-dasharray: 6 5; }
+.kwwb-edge-tools { position: absolute; pointer-events: all; }
+.kwwb-edge-tools .kwwb-edge-add, .kwwb-edge-tools .kwwb-edge-del { position: relative; margin: 0; transform: translate(-50%, -50%) scale(0.8); }
+.kwwb-canvas .react-flow__edge:hover ~ .kwwb-edge-tools .kwwb-edge-add, .kwwb-edge-tools:hover .kwwb-edge-add, .kwwb-edge-tools .kwwb-edge-add:focus-visible, .kwwb-edge-tools .kwwb-edge-del { opacity: 1; transform: translate(-50%, -50%); }
+.kwwb-canvas .react-flow__edgelabel-renderer .kwwb-edge-tools { z-index: 4; }
+
+/* Minimap, frames, attribution (kept visible, Q8). */
+.kwwb-canvas .react-flow__minimap.kwwb-minimap { margin: 12px; width: 168px; height: 112px; }
+.kwwb-canvas .react-flow__minimap svg { border-radius: 10px; }
+.kwwb-canvas .kwwb-frames { position: absolute; inset: 0; pointer-events: none; }
+.kwwb-canvas .react-flow__attribution { font-size: 10px; padding: 2px 6px; border-radius: 6px 0 0 0; }
+.kwwb-canvas .react-flow__attribution a { color: var(--kw-text-3); }
+.kwwb-canvas .react-flow__panel.bottom.right.react-flow__minimap { bottom: 18px; }
+
+/* Licence badge sits above the canvas. */
+.kwwb-stage > .kwwb-unlicensed { position: absolute; inset-inline-start: 12px; bottom: 12px; z-index: 6; }
+.kwwb-stage:has(.kwwb-run) > .kwwb-unlicensed { bottom: 56px; }
+
+/* The error output on the right of every step but a trigger (RUN-30), and its branch. */
+.kwwb-canvas .react-flow__handle.kwwb-port-err { top: 50%; left: 100%; right: auto; bottom: auto; width: 10px; height: 10px; border-color: color-mix(in srgb, var(--kw-danger) 55%, var(--kw-border-strong)); opacity: 0; transition: opacity var(--kw-t-fast) var(--kw-ease); }
+.kwwb-canvas .kwwb-node:hover .react-flow__handle.kwwb-port-err, .kwwb-canvas .kwwb-node.is-sel .react-flow__handle.kwwb-port-err, .kwwb-canvas .react-flow__handle.kwwb-port-err.is-used { opacity: 1; }
+.kwwb-canvas .react-flow__handle.kwwb-port-err:hover, .kwwb-canvas .react-flow__handle.kwwb-port-err.connectingfrom { background: var(--kw-danger); border-color: var(--kw-danger); }
+.kwwb-canvas .react-flow__handle.kwwb-port-err .kwwb-port-label { top: -24px; left: 14px; transform: none; }
+.kwwb-port-label.is-error { background: var(--kw-danger-soft); color: var(--kw-danger); border-color: color-mix(in srgb, var(--kw-danger) 30%, transparent); }
+.kwwb-canvas .kwwb-edge.is-error { --ec: color-mix(in srgb, var(--kw-danger) 70%, var(--kw-border-strong)); }
+.kwwb-canvas .kwwb-edge.is-error .kwwb-edge-line { stroke-dasharray: 6 4; }

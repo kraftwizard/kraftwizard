@@ -1,0 +1,11 @@
+{
+  "id": "wf_late",
+  "schemaVersion": 1,
+  "name": "Working hours that end before they start",
+  "settings": { "calendar": { "hours": { "start": "18:00", "end": "09:00" } } },
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "settings": { "form": "contact" } },
+    { "id": "pause", "type": "logic.delay", "settings": { "amount": 4, "unit": "workingHours" } }
+  ],
+  "edges": [{ "id": "e1", "from": "form", "to": "pause" }]
+}

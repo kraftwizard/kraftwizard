@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@kraftwizard/workflow-builder": ["../../packages/workflow-builder/src/index.ts"],
+      "@kraftwizard/workflow-core": ["../../packages/workflow-core/src/index.ts"],
+      "@kraftwizard/workflow-core/runtime": ["../../packages/workflow-core/src/runtime-entry/index.ts"],
+      "@kraftwizard/workflow-core/ops": ["../../packages/workflow-core/src/ops/index.ts"],
+      "@kraftwizard/forms-core/locales": ["../../packages/core/src/locales/index.ts"],
+      "@kraftwizard/forms-core": ["../../packages/core/src/index.ts"],
+      "@kraftwizard/forms-components": ["../../packages/components/src/index.ts"],
+      "@kraftwizard/expressions": ["../../packages/expressions/src/index.ts"]
+    }
+  },
+  "include": ["src", "vite.config.ts"]
+}

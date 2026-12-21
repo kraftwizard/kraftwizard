@@ -1,0 +1,29 @@
+{
+  "id": "wf_route_by_plan",
+  "schemaVersion": 1,
+  "name": "Route a sign-up by plan and size",
+  "requires": ["switchConditions"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "settings": { "form": "signup" } },
+    {
+      "id": "route",
+      "type": "logic.switch",
+      "settings": {
+        "mode": "conditions",
+        "rules": [
+          { "label": "Enterprise", "conditions": [{ "left": "{{form.seats}}", "op": "gte", "right": "500" }] },
+          { "label": "Priority", "logic": "any", "conditions": [{ "left": "{{form.plan}}", "op": "eq", "right": "pro" }, { "left": "{{form.seats}}", "op": "gte", "right": "100" }] }
+        ]
+      }
+    },
+    { "id": "sales", "type": "util.set", "settings": { "name": "owner", "value": "sales" } },
+    { "id": "csm", "type": "util.set", "settings": { "name": "owner", "value": "csm" } },
+    { "id": "self", "type": "util.set", "settings": { "name": "owner", "value": "self-serve" } }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "route" },
+    { "id": "e2", "from": "route", "to": "sales", "port": "case0" },
+    { "id": "e3", "from": "route", "to": "csm", "port": "case1" },
+    { "id": "e4", "from": "route", "to": "self", "port": "default" }
+  ]
+}

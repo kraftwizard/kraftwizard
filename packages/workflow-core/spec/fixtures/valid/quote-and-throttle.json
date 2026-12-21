@@ -1,0 +1,17 @@
+{
+  "id": "wf_quote",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Price a quote and answer the caller, at most 20 a minute per customer",
+  "requires": ["flowControl", "respondToCaller"],
+  "settings": { "flow": { "priority": "high", "throttle": { "limit": 20, "seconds": 60, "key": "{{hook.body.customerId}}" }, "steps": [{ "provider": "http", "limit": 100, "seconds": 60 }] } },
+  "nodes": [
+    { "id": "hook", "type": "trigger.webhook", "name": "Quote requested", "settings": { "method": "POST", "path": "/quote", "auth": "hmac", "respond": "step", "respondStep": "price", "respondTimeout": 10 }, "x": 0, "y": 0 },
+    { "id": "rates", "type": "http.request", "name": "Get rates", "settings": { "method": "GET", "url": "https://rates.example.com/today" }, "x": 0, "y": 130 },
+    { "id": "price", "type": "util.transform", "name": "Price it", "settings": { "mapping": "total: {{hook.body.qty * rates.body.unit}}\ncurrency: EUR" }, "x": 0, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "hook", "to": "rates" },
+    { "id": "e2", "from": "rates", "to": "price" }
+  ]
+}

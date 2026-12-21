@@ -1,0 +1,18 @@
+{
+  "id": "wf_goal_tasks",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "A task and an email for each goal, at once",
+  "requires": ["parallelBranches"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Form submitted", "settings": { "form": "goals" }, "x": 0, "y": 0 },
+    { "id": "each", "type": "logic.loop", "name": "For each goal", "settings": { "items": "{{form.goals}}" }, "x": 0, "y": 130 },
+    { "id": "task", "type": "task.create", "name": "Create task", "settings": { "title": "{{item}}" }, "x": -150, "y": 260 },
+    { "id": "mail", "type": "email.send", "name": "Email the owner", "settings": { "to": "{{form.email}}", "subject": "New goal", "body": "{{item}}" }, "x": 150, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "each" },
+    { "id": "e2", "from": "each", "to": "task", "port": "each" },
+    { "id": "e3", "from": "each", "to": "mail", "port": "each" }
+  ]
+}

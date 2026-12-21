@@ -1,0 +1,256 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KraftWizard form schema",
+  "description": "A form for <KraftForm schema={…}>. Point an editor at this file (\"$schema\": \"./node_modules/@kraftwizard/forms-core/schema.json\") to check a form as it is written. It covers the structure; validateSchema() also checks what JSON Schema cannot, such as duplicate ids and references to fields that do not exist.",
+  "type": "object",
+  "required": ["id", "version", "fields"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "minLength": 1, "description": "Identifies the form." },
+    "version": { "type": "string", "description": "The author's own version of this form." },
+    "formatVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Version of the schema format, written by migrateSchema(). Leave it out in a hand-written form."
+    },
+    "title": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "document": {
+      "type": "object",
+      "description": "A controlled document's details, shown above and below the form.",
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "string" },
+        "revision": { "type": "string" },
+        "issued": { "type": "string" },
+        "header": { "type": "string" },
+        "footer": { "type": "string" }
+      }
+    },
+    "fields": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/field" }
+    },
+    "settings": { "$ref": "#/definitions/settings" }
+  },
+  "definitions": {
+    "fieldTranslation": {
+      "type": "object",
+      "description": "A field's text in one language: its text props by name (label, placeholder, helperText, …), option labels by value, and rule messages by rule type or validator.",
+      "properties": {
+        "options": { "type": "object", "additionalProperties": { "type": "string" } },
+        "messages": { "type": "object", "additionalProperties": { "type": "string" } }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "field": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "description": "Unique within the form." },
+        "name": {
+          "type": "string",
+          "description": "The key the value is submitted under; defaults to the id."
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A registered field type: text, email, select, date, repeater, …"
+        },
+        "label": {
+          "type": "string",
+          "description": "Not read by the components — put the label in props.label."
+        },
+        "props": {
+          "type": "object",
+          "description": "The field type's own properties: label, placeholder, options, required, columnSpan, …"
+        },
+        "translations": {
+          "type": "object",
+          "description": "The field's text in other languages, by locale tag (es, es-MX): the form reads its locale's entry, by exact tag, else language.",
+          "additionalProperties": { "$ref": "#/definitions/fieldTranslation" }
+        },
+        "defaultValue": {},
+        "validation": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/rule" }
+        },
+        "conditions": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/condition" }
+        },
+        "computed": { "$ref": "#/definitions/computed" },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "actions": { "$ref": "#/definitions/actions" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/field" }
+        },
+        "className": { "type": "string" },
+        "sensitive": { "type": "boolean", "description": "Personal or secret data, never kept in an unfinished response." },
+        "style": { "type": "object" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "required, minLength, maxLength, min, max, pattern, email, url, phone, minDate, maxDate — or any name with a validator."
+        },
+        "value": {
+          "description": "The rule's parameter: a length (on a list, a number of items), a bound, a pattern the whole value must match."
+        },
+        "flags": {
+          "type": "string",
+          "pattern": "^(?!.*(.).*\\1)[imsu]*$",
+          "description": "For pattern: regular-expression flags, any of i, m, s, u."
+        },
+        "message": { "type": "string" },
+        "validator": {
+          "type": "string",
+          "description": "A validator registered with registerValidator()."
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["when", "then"],
+      "properties": {
+        "when": { "$ref": "#/definitions/when" },
+        "then": { "$ref": "#/definitions/conditionAction" },
+        "else": { "$ref": "#/definitions/conditionAction" }
+      }
+    },
+    "when": {
+      "type": "object",
+      "required": ["field", "operator"],
+      "properties": {
+        "field": { "type": "string", "description": "The id or name of the field tested." },
+        "operator": {
+          "enum": [
+            "equals",
+            "notEquals",
+            "contains",
+            "notContains",
+            "startsWith",
+            "endsWith",
+            "gt",
+            "gte",
+            "lt",
+            "lte",
+            "isEmpty",
+            "isNotEmpty",
+            "matches",
+            "greaterThan",
+            "lessThan",
+            "greaterThanOrEquals",
+            "lessThanOrEquals"
+          ]
+        },
+        "value": {},
+        "and": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/when" }
+        },
+        "or": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/when" }
+        }
+      }
+    },
+    "conditionAction": {
+      "type": "object",
+      "required": ["action"],
+      "properties": {
+        "action": { "enum": ["show", "hide", "enable", "disable", "setValue", "setProps"] },
+        "target": {
+          "type": "string",
+          "description": "Another field to act on; without it, the field the rule is on."
+        },
+        "value": {},
+        "props": { "type": "object" }
+      }
+    },
+    "computed": {
+      "type": "object",
+      "required": ["expression"],
+      "properties": {
+        "expression": { "type": "string" },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "blankWhen": {
+          "type": "array",
+          "description": "Fields the result can't be worked out without, or list.column: while any is blank the field is blank too.",
+          "items": { "type": "string" }
+        },
+        "onError": { "enum": ["default", "null", "throw"] },
+        "defaultValue": {}
+      }
+    },
+    "actions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "onChange": { "$ref": "#/definitions/actionList" },
+        "onBlur": { "$ref": "#/definitions/actionList" },
+        "onFocus": { "$ref": "#/definitions/actionList" },
+        "onClick": { "$ref": "#/definitions/actionList" }
+      }
+    },
+    "actionList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "A built-in action (submit, reset, setFieldValue, clearField, callApi, …) or one registered with registerAction()."
+          },
+          "params": { "type": "object" },
+          "debounce": { "type": "number", "minimum": 0 }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "theme": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "object", "additionalProperties": { "type": "string" } }
+          ]
+        },
+        "locale": { "type": "string" },
+        "translations": {
+          "type": "object",
+          "description": "The form's title and description in other languages, by locale tag.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "header": { "type": "string" },
+              "footer": { "type": "string" }
+            }
+          }
+        },
+        "direction": { "enum": ["ltr", "rtl"] },
+        "validateOnBlur": { "type": "boolean" },
+        "validateOnChange": { "type": "boolean" },
+        "validateOnSubmit": { "type": "boolean" },
+        "submitHiddenFields": { "type": "boolean" },
+        "expressionPipes": { "type": "boolean" },
+        "partialSubmissions": { "type": "boolean" }
+      }
+    }
+  }
+}

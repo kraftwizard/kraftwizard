@@ -1,0 +1,11 @@
+{
+  "id": "wf_digest",
+  "schemaVersion": 1,
+  "name": "Batching and debounce at once",
+  "settings": { "flow": { "batch": { "size": 50, "seconds": 300 }, "debounce": { "seconds": 30 } } },
+  "nodes": [
+    { "id": "evt", "type": "trigger.event", "settings": { "event": "deal.updated" } },
+    { "id": "note", "type": "util.set", "settings": { "name": "n", "value": "{{evt.payload.items | count}}" } }
+  ],
+  "edges": [{ "id": "e1", "from": "evt", "to": "note" }]
+}

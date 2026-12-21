@@ -1,0 +1,248 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # The release workflow runs the whole suite before it may publish.
+  workflow_call:
+
+# Reading the code is all CI does.
+permissions:
+  contents: read
+
+# A newer push to a branch cancels its older run — but never on main, where
+# every commit's run is the record of whether it passed.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  # Fast signal. Runs on every push and blocks the slower jobs from wasting
+  # runner minutes on a branch that does not compile.
+  check:
+    name: Typecheck, lint, test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    # The Node versions the packages declare in `engines`. Node 20 reached
+    # end of life on 30 April 2026.
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - run: npm ci
+
+      # A runtime dependency with a known high or critical advisory fails the
+      # build: what the packages install for their users, and what the public
+      # demo site runs on. Dev tooling is left to `npm audit`; it ships nowhere.
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      # Packages resolve each other through tsconfig paths, so this needs no
+      # build — but the demo's Next types do.
+      - name: Typecheck
+        run: npm run typecheck
+
+      # Required, not advisory: the backlog that made it advisory (159 problems
+      # before 0.1.0) is cleared, and a lint job nobody has to fix is decoration.
+      - name: Lint
+        run: npm run lint
+
+      # The stylesheet tests read the *built* CSS — jsdom applies no styles, so
+      # that file is the only place a cascade or preflight regression is
+      # visible. Building first is what makes them run.
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test
+
+      # Calendar dates must not shift with the time zone. CI runs in UTC,
+      # where the old off-by-one-day bugs were invisible.
+      - name: Test dates in other time zones
+        run: npm run test:tz
+
+      - name: Coverage (core only)
+        run: npm run test:coverage -w @kraftwizard/forms-core
+
+  # Every package declares react ^18 || ^19, so both majors are run, not just
+  # compiled: the unit tests and the smoke apps on 19 too (18 has them in the
+  # `check` and `package` jobs). A build-only job passed while nothing had
+  # ever run on 19 — and it built against the React 18 copies npm left nested
+  # in the workspaces, which the check below now rules out.
+  build:
+    name: React ${{ matrix.react }}
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        react: [18, 19]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Install React ${{ matrix.react }}
+        if: matrix.react != 18
+        run: |
+          npm install --no-save \
+            react@^${{ matrix.react }} \
+            react-dom@^${{ matrix.react }} \
+            @types/react@^${{ matrix.react }} \
+            @types/react-dom@^${{ matrix.react }}
+
+      - name: Every workspace on React ${{ matrix.react }}
+        run: node scripts/check-react.mjs ${{ matrix.react }}
+
+      - name: Build packages
+        run: npm run build
+
+      - name: Typecheck
+        if: matrix.react != 18
+        run: npm run typecheck
+
+      - name: Test
+        if: matrix.react != 18
+        run: npm test
+
+      - name: Build demo
+        run: npm run build:demo
+
+      - name: Build the Workflow site
+        run: npm run build:workflow-demo
+
+      # The smoke test opens the Vite build in Chromium.
+      - name: Install Chromium
+        if: matrix.react != 18
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke test
+        if: matrix.react != 18
+        run: npm run smoke
+        env:
+          SMOKE_REACT: ${{ matrix.react }}
+
+  # The one thing jsdom cannot test honestly. @dnd-kit activates on a pointer
+  # delta and resolves collisions against live bounding boxes, so a simulated
+  # drag passes while the feature is broken.
+  e2e:
+    name: Browser tests (Playwright, ${{ matrix.project }})
+    needs: check
+    runs-on: ubuntu-latest
+    # Every engine and two phones (QA-01), a job each.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, browser: chromium }
+          - { project: firefox, browser: firefox }
+          - { project: webkit, browser: webkit }
+          - { project: mobile-pixel, browser: chromium }
+          - { project: mobile-iphone, browser: webkit }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Install ${{ matrix.browser }}
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+
+      - run: npm run e2e -- --project=${{ matrix.project }}
+
+      # The report and the traces, screenshots and videos behind it.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # The checks that catch what nothing else can: a tarball missing dist/, an
+  # exports path that resolves in the repo but not in the published artifact,
+  # and types that resolve for `import` but not `require`.
+  package:
+    name: Packaging
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - name: Tarball contents
+        run: npm run pack:check
+
+      - name: Type resolution
+        run: npm run attw
+
+      # The release the pending changesets make: no major for a 0.x package, and a
+      # summary for every minor or major one (release-summaries/).
+      - name: Release plan
+        run: npm run release:check
+
+      # The forms packages' published types, in a consumer with skipLibCheck: false.
+      - name: Types in a strict consumer
+        run: npm run types:check
+
+      # Every export is a semver commitment: a change to what a package
+      # exports must come with its reviewed api-report.md.
+      - name: Public API
+        run: npm run api:report
+
+      # The API reference, generated from the built declarations: current, or the build fails.
+      - name: API reference
+        run: npm run api:docs
+
+      # Gzipped size of every entry point against its budget, and of one
+      # small import: what a consumer's bundle pays.
+      - name: Bundle size
+        run: npm run size
+
+      # Installs the real tarballs into a scratch Vite app and a scratch
+      # Next.js App Router app and builds both, loads every entry point with
+      # require and import, and opens the Vite build in Chromium. This is the
+      # only check that exercises what a consumer actually receives.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Smoke test
+        run: npm run smoke

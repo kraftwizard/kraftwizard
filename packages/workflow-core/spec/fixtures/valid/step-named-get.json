@@ -1,0 +1,14 @@
+{
+  "id": "wf_lookup",
+  "schemaVersion": 1,
+  "name": "A step named after a newer function",
+  "nodes": [
+    { "id": "start", "type": "trigger.manual", "settings": {} },
+    { "id": "get", "type": "util.set", "settings": { "name": "plan", "value": "{{start.plan}}" } },
+    { "id": "use", "type": "util.set", "settings": { "name": "copy", "value": "{{get.value}}" } }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "get" },
+    { "id": "e2", "from": "get", "to": "use" }
+  ]
+}

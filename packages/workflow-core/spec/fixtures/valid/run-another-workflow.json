@@ -1,0 +1,16 @@
+{
+  "id": "wf_new_customer",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "New customer: enrich them with the shared workflow, then welcome them",
+  "requires": ["subworkflows"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Signed up", "settings": { "form": "signup" }, "x": 0, "y": 0 },
+    { "id": "enrich", "type": "flow.subworkflow", "name": "Enrich the lead", "settings": { "workflow": "wf_enrich", "version": "active", "input": "email: {{form.email}}\ncompany: {{form.company}}", "timeout": 2, "wait": true }, "x": 0, "y": 130 },
+    { "id": "welcome", "type": "email.send", "name": "Welcome email", "settings": { "to": "{{form.email}}", "subject": "Welcome", "body": "Hello from {{enrich.output.industry}}" }, "x": 0, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "enrich" },
+    { "id": "e2", "from": "enrich", "to": "welcome" }
+  ]
+}

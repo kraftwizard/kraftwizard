@@ -1,0 +1,174 @@
+{
+  "$schema": "../../../schema.json",
+  "id": "wf_lead_route",
+  "version": 14,
+  "name": "New lead → qualify → route",
+  "description": "Scores every Customer onboarding submission, creates a deal for qualified leads and sends the rest a nurture email.",
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Form submitted",
+      "settings": {
+        "form": "customer-onboarding"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "enrich",
+      "type": "http.request",
+      "name": "Enrich company",
+      "settings": {
+        "method": "GET",
+        "url": "https://api.enrich.example/v1/company?domain={{form.workEmail | domain}}",
+        "headers": "Authorization: Bearer {{secrets.ENRICH_KEY}}",
+        "timeout": 10
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "score",
+      "type": "ai.classify",
+      "name": "Score lead",
+      "settings": {
+        "input": "{{enrich.body}}",
+        "instructions": "Score this lead from 0 to 100 for fit with our ideal customer: B2B SaaS, 50–1,000 employees, EU or North America.",
+        "output": "score",
+        "connection": "conn_ai"
+      },
+      "x": 0,
+      "y": 260
+    },
+    {
+      "id": "route",
+      "type": "logic.if",
+      "name": "Score ≥ 70",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{score.value}}",
+            "op": "gte",
+            "right": "70"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 390
+    },
+    {
+      "id": "deal",
+      "type": "crm.create",
+      "name": "Create deal",
+      "settings": {
+        "object": "deal",
+        "pipeline": "Inbound",
+        "stage": "Qualified",
+        "title": "{{form.company}} — onboarding",
+        "owner": "Round robin · Sales EMEA",
+        "connection": "conn_partner_crm"
+      },
+      "x": -190,
+      "y": 540
+    },
+    {
+      "id": "notify",
+      "type": "slack.message",
+      "name": "Notify #sales",
+      "settings": {
+        "channel": "#sales",
+        "message": "New qualified lead: *{{form.company}}* ({{form.teamSize}}) — score {{score.value}}. Owner: {{deal.owner}}",
+        "connection": "conn_slack"
+      },
+      "x": -190,
+      "y": 670
+    },
+    {
+      "id": "nurture",
+      "type": "email.send",
+      "name": "Add to nurture",
+      "settings": {
+        "to": "{{form.workEmail}}",
+        "subject": "Welcome to Acme, {{form.fullName | first}}",
+        "body": "Hi {{form.fullName | first}},\n\nThanks for signing up. Here are three guides to get {{form.company}} started…"
+      },
+      "x": 190,
+      "y": 540
+    },
+    {
+      "id": "log",
+      "type": "sheets.append",
+      "name": "Append row",
+      "settings": {
+        "spreadsheet": "Leads 2026",
+        "sheet": "Inbound",
+        "row": "{{form.company}}, {{form.workEmail}}, {{form.teamSize}}, {{score.value}}",
+        "connection": "conn_partner_sheets"
+      },
+      "x": 0,
+      "y": 820
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "succeeded"
+      },
+      "x": 0,
+      "y": 950
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "form",
+      "to": "enrich"
+    },
+    {
+      "id": "e2",
+      "from": "enrich",
+      "to": "score"
+    },
+    {
+      "id": "e3",
+      "from": "score",
+      "to": "route"
+    },
+    {
+      "id": "e4",
+      "from": "route",
+      "to": "deal",
+      "port": "true"
+    },
+    {
+      "id": "e5",
+      "from": "route",
+      "to": "nurture",
+      "port": "false"
+    },
+    {
+      "id": "e6",
+      "from": "deal",
+      "to": "notify"
+    },
+    {
+      "id": "e7",
+      "from": "notify",
+      "to": "log"
+    },
+    {
+      "id": "e8",
+      "from": "nurture",
+      "to": "log"
+    },
+    {
+      "id": "e9",
+      "from": "log",
+      "to": "end"
+    }
+  ],
+  "schemaVersion": 1
+}

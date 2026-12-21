@@ -1,0 +1,72 @@
+{
+  "name": "kraftwizard-sdk",
+  "version": "0.0.1",
+  "private": true,
+  "description": "KraftWizard — A modern React form builder with drag-and-drop, conditional logic, and premium themes",
+  "author": "AKSHITH JOBIRIN S",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @kraftwizard/forms-demo",
+    "build": "npm run build -w @kraftwizard/forms-themes && npm run build -w @kraftwizard/expressions && npm run build -w @kraftwizard/workflow-core && npm run build -w @kraftwizard/sanitize-dompurify && npm run build -w @kraftwizard/forms-core && npm run build -w @kraftwizard/forms-components && npm run build -w @kraftwizard/forms-builder && npm run build -w @kraftwizard/workflow-builder",
+    "lint": "eslint packages e2e scripts examples playwright.config.ts --ext .ts,.tsx,.mjs",
+    "lint:fix": "eslint packages e2e scripts examples playwright.config.ts --ext .ts,.tsx,.mjs --fix",
+    "format": "prettier --write \"packages/**/*.{ts,tsx,js,jsx,json,css}\"",
+    "clean": "npm run clean --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc -p e2e/tsconfig.json",
+    "build:demo": "npm run build -w @kraftwizard/forms-demo",
+    "build:workflow-demo": "npm run build -w @kraftwizard/workflow-demo",
+    "pack:check": "node scripts/pack-check.mjs",
+    "consumer:smoke": "node scripts/consumer-smoke.mjs",
+    "release:check": "node scripts/release-plan.mjs --check",
+    "attw": "node scripts/attw.mjs",
+    "types:check": "node scripts/types-check.mjs",
+    "api:report": "node scripts/api-report.mjs",
+    "api:docs": "node scripts/api-docs.mjs",
+    "size": "node scripts/size-check.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "changeset": "changeset",
+    "version": "node scripts/release-plan.mjs --version && npm install --package-lock-only",
+    "release": "npm run build && node scripts/release-tarballs.mjs pack release-tarballs && node scripts/release-tarballs.mjs publish release-tarballs",
+    "e2e": "playwright test",
+    "e2e:ui": "playwright test --ui",
+    "e2e:workflow": "playwright test -c e2e/workflow/playwright.config.ts",
+    "e2e:workflow-demo": "playwright test -c packages/workflow-demo/playwright.config.ts",
+    "test:tz": "npm run test:tz --workspaces --if-present",
+    "example:vite": "npm run dev --prefix examples/workflow-vite",
+    "example:next": "npm run dev --prefix examples/workflow-next",
+    "example:orbit": "npm run dev --prefix examples/workflow-orbit",
+    "example:inbox": "npm run dev --prefix examples/workflow-inbox"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@changesets/cli": "^2.27.12",
+    "@playwright/test": "^1.61.1",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "esbuild": "^0.27.7",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "rollup": "^4.62.4",
+    "tsup": "^8.5.1",
+    "typescript": "^5.3.3"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "^8.5.23"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

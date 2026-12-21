@@ -1,0 +1,26 @@
+{
+  "id": "wf_sync_crm",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Sync a lead to the CRM, and flag it when the CRM is down",
+  "requires": ["errorOutputs"],
+  "nodes": [
+    { "id": "start", "type": "trigger.manual", "name": "Run now", "settings": { "inputs": "email\ncompany" }, "x": 0, "y": 0 },
+    {
+      "id": "post",
+      "type": "http.request",
+      "name": "Send to the CRM",
+      "settings": { "method": "POST", "url": "https://crm.example.com/leads", "bodyType": "json", "body": "{\"email\": \"{{start.email}}\"}" },
+      "options": { "retries": 2 },
+      "x": 0,
+      "y": 130
+    },
+    { "id": "done", "type": "util.set", "name": "Mark synced", "settings": { "name": "synced", "value": "yes" }, "x": -150, "y": 260 },
+    { "id": "flag", "type": "util.set", "name": "Flag for a retry", "settings": { "name": "syncError", "value": "{{post.error.code}}: {{post.error.message}}" }, "x": 150, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "post" },
+    { "id": "e2", "from": "post", "to": "done" },
+    { "id": "e3", "from": "post", "to": "flag", "port": "error" }
+  ]
+}

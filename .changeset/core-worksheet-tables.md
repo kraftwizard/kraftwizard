@@ -1,0 +1,5 @@
+---
+'@kraftwizard/forms-core': minor
+---
+
+Forms hold technical worksheets. A `table`'s columns gain `kind` (`entry`, `readOnly`, `computed`), `expression`, `required`, `unit`, `decimals` and `total`, and the table `fixedRows`, `columnGroups` and `totalLabel`: its rows now go through what a repeater's do, so a computed column is worked out per row in the store and again by `validateValues`. A plain table is untouched. `computed.blankWhen` keeps a result blank until what it needs is filled in, instead of the 0 that arithmetic on nothing gives. `validateValues` puts back a read-only field's preset and a fixed table's rows and read-only cells, whatever a request sends, and fetches Spanish and French for the first check that asks, 3 kB out of `./server/validate`. `document` carries a controlled document's number, revision, issue, header and footer, and `validateSchema` takes an `expressions` option for checking them with `schemaExpressionIssues` from `@kraftwizard/expressions/checks`. New exports: `tableRows`, `tableTotal`, `blankTableRow`, `tableItemFields`, `TableColumn`, `TableColumnGroup`, `FormDocument`. All additive, with no format version bump.

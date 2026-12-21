@@ -1,0 +1,27 @@
+{
+  "id": "wf_spend",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Large spend: two of three directors approve within two working days",
+  "requires": ["approvalRules", "businessCalendars"],
+  "settings": { "timezone": "Europe/London", "calendar": { "days": [1, 2, 3, 4, 5], "hours": { "start": "09:00", "end": "17:30" }, "holidays": ["2026-12-25", "2026-12-28"] } },
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Spend requested", "settings": { "form": "spend" }, "x": 0, "y": 0 },
+    {
+      "id": "ok",
+      "type": "approval.request",
+      "name": "Directors approve",
+      "settings": { "approver": "ana@example.com", "approvers": "ben@example.com\ncho@example.com", "rule": "count", "required": 2, "message": "Approve €{{form.amount}}?", "timeout": 2, "timeoutUnit": "workingDays", "remindEvery": 8, "escalateAfter": 24, "escalateTo": "cfo@example.com" },
+      "x": 0,
+      "y": 130
+    },
+    { "id": "pay", "type": "util.set", "name": "Mark approved", "settings": { "name": "approved", "value": "yes" }, "x": -150, "y": 260 },
+    { "id": "stop", "type": "util.set", "name": "Mark declined", "settings": { "name": "approved", "value": "no" }, "x": 150, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "ok" },
+    { "id": "e2", "from": "ok", "to": "pay", "port": "approved" },
+    { "id": "e3", "from": "ok", "to": "stop", "port": "rejected" },
+    { "id": "e4", "from": "ok", "to": "stop", "port": "expired" }
+  ]
+}

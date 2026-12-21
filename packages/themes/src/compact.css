@@ -1,0 +1,64 @@
+/**
+ * KraftWizard Compact Theme
+ * Space-efficient layout for dense forms
+ */
+[data-kwf-theme='compact'] {
+  /* Inherit default colors but reduce spacing */
+  --kwf-primary: #6844e6;
+  --kwf-primary-hover: #5634bf;
+  /* Filled surfaces follow the primary. */
+  --kwf-primary-solid: var(--kwf-primary);
+  --kwf-primary-solid-hover: var(--kwf-primary-hover);
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: #e3f2fd;
+
+  /* Reduced Typography */
+  --kwf-font-size-xs: 0.625rem;
+  --kwf-font-size-sm: 0.75rem;
+  --kwf-font-size-base: 0.875rem;
+  --kwf-font-size-lg: 1rem;
+  --kwf-font-size-xl: 1.125rem;
+  --kwf-line-height: 1.4;
+
+  /* Reduced Spacing */
+  --kwf-spacing: 4px;
+  --kwf-spacing-xs: 2px;
+  --kwf-spacing-sm: 4px;
+  --kwf-spacing-md: 8px;
+  --kwf-spacing-lg: 12px;
+  --kwf-spacing-xl: 16px;
+
+  /* Smaller Border Radius */
+  --kwf-radius: 3px;
+  --kwf-radius-sm: 2px;
+  --kwf-radius-lg: 4px;
+
+  /* Builder widths reduced */
+  --kwf-palette-width: 160px;
+  --kwf-properties-width: 240px;
+}
+
+/* Compact field margins */
+[data-kwf-theme='compact'] .kwf-field {
+  margin-bottom: var(--kwf-spacing-sm);
+}
+
+/* Compact input padding */
+[data-kwf-theme='compact'] .kwf-input {
+  padding: var(--kwf-spacing-xs) var(--kwf-spacing-sm);
+  font-size: var(--kwf-font-size-sm);
+}
+
+/* Compact button */
+[data-kwf-theme='compact'] .kwf-button {
+  padding: var(--kwf-spacing-xs) var(--kwf-spacing-md);
+  font-size: var(--kwf-font-size-sm);
+}
+
+/* Compact labels */
+[data-kwf-theme='compact'] .kwf-label {
+  margin-bottom: 2px;
+  font-size: var(--kwf-font-size-xs);
+}
+
+

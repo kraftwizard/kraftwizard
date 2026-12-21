@@ -1,0 +1,83 @@
+/**
+ * KraftWizard Bootstrap Theme
+ * Bootstrap 5 inspired styling
+ */
+[data-kwf-theme='bootstrap'] {
+  /* Primary Colors - Bootstrap Blue */
+  --kwf-primary: #0d6efd;
+  --kwf-primary-hover: #0b5ed7;
+  --kwf-primary-light: #cfe2ff;
+  --kwf-secondary: #6c757d;
+  --kwf-secondary-hover: #5c636a;
+
+  /* Status Colors */
+  --kwf-success: #198754;
+  --kwf-success-light: #d1e7dd;
+  --kwf-warning: #ffc107;
+  --kwf-warning-light: #fff3cd;
+  --kwf-error: #dc3545;
+  --kwf-error-light: #f8d7da;
+  --kwf-info: #0dcaf0;
+  --kwf-info-light: #cff4fc;
+
+  /* Status text, 4.5:1 on the page and on the status tint. */
+  --kwf-success-text: #177b4c;
+  --kwf-warning-text: #8f6c04;
+  --kwf-error-text: #c8303f;
+  --kwf-info-text: #087990;
+
+  /* Background Colors */
+  --kwf-background: #ffffff;
+  --kwf-surface: #f8f9fa;
+  --kwf-canvas: #e9ecef;
+
+  /* Border Colors */
+  --kwf-border: #dee2e6;
+  --kwf-control-border: #878d93;
+  --kwf-border-hover: #6c757d;
+  /* The focused border is the indicator (3:1); the glow around it is not. */
+  --kwf-border-focus: #0d6efd;
+
+  /* Text Colors */
+  --kwf-text: #212529;
+  --kwf-text-secondary: #697179;
+  --kwf-text-disabled: #adb5bd;
+  --kwf-text-placeholder: #697179;
+
+  /* Typography - System fonts like Bootstrap */
+  --kwf-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --kwf-font-size-base: 1rem;
+
+  /* Border Radius - Bootstrap style */
+  --kwf-radius: 0.375rem;
+  --kwf-radius-sm: 0.25rem;
+  --kwf-radius-lg: 0.5rem;
+
+  /* Shadows - Bootstrap shadows */
+  --kwf-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  --kwf-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  --kwf-shadow-lg: 0 1rem 3rem rgba(0, 0, 0, 0.175);
+}
+
+/* Bootstrap-style focus ring */
+[data-kwf-theme='bootstrap'] .kwf-input:focus {
+  border-color: var(--kwf-border-focus);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+[data-kwf-theme='bootstrap'] .kwf-input-error:focus {
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+/* Bootstrap button style */
+[data-kwf-theme='bootstrap'] .kwf-button {
+  border-radius: var(--kwf-radius);
+  padding: 0.375rem 0.75rem;
+}
+
+/* Bootstrap's half-transparent ring was 2:1 against the page. This one is
+   the solid primary, set off from the button by a gap in the page colour. */
+[data-kwf-theme='bootstrap'] .kwf-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--kwf-background), 0 0 0 0.25rem var(--kwf-primary);
+}
+

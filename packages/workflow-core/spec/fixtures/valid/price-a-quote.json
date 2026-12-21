@@ -1,0 +1,57 @@
+{
+  "id": "wf_quote",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Quote requested: work out the price with the team's own rules, then email it",
+  "requires": [
+    "customCode"
+  ],
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Quote requested",
+      "settings": {
+        "form": "quote"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "price",
+      "type": "code.run",
+      "name": "Work out the price",
+      "settings": {
+        "input": "{ \"seats\": \"{{form.seats}}\", \"plan\": \"{{form.plan}}\" }",
+        "code": "const per = input.plan === 'team' ? 12 : 20;\nconst seats = Number(input.seats) || 1;\nreturn { total: seats * per * (seats >= 50 ? 0.9 : 1) };",
+        "timeout": 2
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "send",
+      "type": "email.send",
+      "name": "Send the quote",
+      "settings": {
+        "to": "{{form.email}}",
+        "subject": "Your quote",
+        "body": "Your price is {{price.result.total}} a month."
+      },
+      "x": 0,
+      "y": 260
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "form",
+      "to": "price"
+    },
+    {
+      "id": "e2",
+      "from": "price",
+      "to": "send"
+    }
+  ]
+}

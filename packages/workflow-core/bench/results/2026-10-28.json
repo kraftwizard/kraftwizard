@@ -1,0 +1,120 @@
+{
+  "date": "2026-10-28T04:26:38.400Z",
+  "quick": false,
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memoryGb": 16,
+    "os": "darwin 25.6.0",
+    "node": "v22.23.2",
+    "postgres": "16.11 (Homebrew)",
+    "postgresSettings": "stock, fsync on, max_connections 100, same machine over a unix socket",
+    "pool": 40
+  },
+  "fairQueuing": {
+    "bigBacklog": 100000,
+    "enqueueMs": 8544.8,
+    "enqueuePerSecond": 11703,
+    "workers": 8,
+    "batch": 20,
+    "bigJobsLeasedBeforeSmallFinished": 60,
+    "smallAllLeasedAfterMs": 4.6
+  },
+  "dequeueVsBacklog": [
+    {
+      "backlog": 1000,
+      "tenants": 50,
+      "dequeueOf10": {
+        "p50": 0.4,
+        "p95": 0.78,
+        "max": 1.18
+      }
+    },
+    {
+      "backlog": 10000,
+      "tenants": 50,
+      "dequeueOf10": {
+        "p50": 0.38,
+        "p95": 0.55,
+        "max": 0.96
+      }
+    },
+    {
+      "backlog": 100000,
+      "tenants": 50,
+      "dequeueOf10": {
+        "p50": 0.36,
+        "p95": 0.51,
+        "max": 0.97
+      }
+    }
+  ],
+  "throughput": [
+    {
+      "runs": 5000,
+      "tenants": 20,
+      "concurrency": 8,
+      "stepsPerRun": 4,
+      "startRunsPerSecond": 3310,
+      "runsPerSecond": 1228,
+      "stepsPerSecond": 4913,
+      "statuses": {
+        "succeeded": 5000
+      },
+      "lostRuns": 0,
+      "runTimeMs": {
+        "p50": 2784.5,
+        "p95": 3341
+      }
+    },
+    {
+      "runs": 5000,
+      "tenants": 20,
+      "concurrency": 32,
+      "stepsPerRun": 4,
+      "startRunsPerSecond": 3448,
+      "runsPerSecond": 2268,
+      "stepsPerSecond": 9073,
+      "statuses": {
+        "succeeded": 5000
+      },
+      "lostRuns": 0,
+      "runTimeMs": {
+        "p50": 1397,
+        "p95": 1773
+      }
+    }
+  ],
+  "limits": {
+    "payloadAtCap": {
+      "bytes": 1000000,
+      "status": "succeeded",
+      "ms": 32.5
+    },
+    "payloadOverCap": "limit.payload",
+    "output_inline": {
+      "bytes": 204800,
+      "status": "succeeded",
+      "storedByReference": false,
+      "ms": 18.8
+    },
+    "output_byReference": {
+      "bytes": 614400,
+      "status": "succeeded",
+      "storedByReference": true,
+      "ms": 35.5
+    },
+    "forEach_400": {
+      "items": 400,
+      "status": "succeeded",
+      "error": null,
+      "ms": 674.9
+    },
+    "forEach_1000": {
+      "items": 1000,
+      "status": "failed",
+      "error": "limit.steps",
+      "ms": 1412.7
+    }
+  }
+}

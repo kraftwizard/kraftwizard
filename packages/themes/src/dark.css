@@ -1,0 +1,147 @@
+/**
+ * KraftWizard Dark Theme
+ * Dark mode theme with blue accents
+ */
+/*
+ * In dark themes the accent is light (it must read on a dark page), too light
+ * to carry white text. Filled surfaces use it darkened, derived rather than
+ * fixed so a custom primary from the theme editor still reaches them.
+ */
+[data-kwf-theme='dark'] {
+  /* Primary Colors */
+  --kwf-primary: #977dff;
+  --kwf-primary-hover: #b6a8ff;
+  --kwf-primary-solid: color-mix(in srgb, var(--kwf-primary) 70%, black);
+  --kwf-primary-solid-hover: color-mix(in srgb, var(--kwf-primary) 60%, black);
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: rgba(124, 90, 255, 0.16);
+  --kwf-secondary: #ce93d8;
+  /* Fills under white text, darkened like --kwf-primary-solid: the light
+     secondary and error colours were 2.4:1 and 3.7:1 there. */
+  --kwf-secondary-solid: color-mix(in srgb, var(--kwf-secondary) 65%, black);
+  --kwf-error-solid: color-mix(in srgb, var(--kwf-error) 70%, black);
+  --kwf-secondary-hover: #ba68c8;
+
+  /* Status Colors */
+  --kwf-success: #81c784;
+  --kwf-success-light: rgba(129, 199, 132, 0.15);
+  --kwf-warning: #ffb74d;
+  --kwf-warning-light: rgba(255, 183, 77, 0.15);
+  --kwf-error: #f44336;
+  --kwf-error-light: rgba(244, 67, 54, 0.15);
+  --kwf-info: #4fc3f7;
+  --kwf-info-light: rgba(79, 195, 247, 0.15);
+
+  /* Status text, 4.5:1 on the page and on the status tint. */
+  --kwf-success-text: #81c784;
+  --kwf-warning-text: #ffb74d;
+  --kwf-error-text: #f4473a;
+  --kwf-info-text: #4fc3f7;
+
+  /* Background Colors */
+  --kwf-background: #121212;
+  --kwf-surface: #1e1e1e;
+  --kwf-canvas: #252525;
+
+  /* Border Colors */
+  --kwf-border: #424242;
+  --kwf-control-border: #6c6c6c;
+  --kwf-border-hover: #9e9e9e;
+  --kwf-border-focus: #90caf9;
+
+  /* Text Colors */
+  --kwf-text: #ffffff;
+  --kwf-text-secondary: #b0b0b0;
+  --kwf-text-disabled: #757575;
+  --kwf-text-placeholder: #878787;
+
+  /* Disabled State */
+  --kwf-disabled: #2a2a2a;
+  --kwf-disabled-text: #757575;
+
+  /* Builder-specific */
+  --kwf-drop-zone: rgba(144, 202, 249, 0.1);
+  --kwf-selected: rgba(144, 202, 249, 0.2);
+  --kwf-drag-preview: rgba(144, 202, 249, 0.1);
+
+  /* Shadows (darker for dark theme) */
+  --kwf-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --kwf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --kwf-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --kwf-shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* Inputs on the surface colour, wherever the dark palette applies: the
+   dark theme, an explicit dark scheme, and (below) the OS's dark mode.
+   Unscoped, these greyed every input on a page that imported dark.css, in
+   light mode too. */
+[data-kwf-theme='dark']:not([data-kwf-color-scheme='light']) .kwf-input,
+[data-kwf-theme][data-kwf-color-scheme='dark'] .kwf-input {
+  background-color: var(--kwf-surface);
+}
+
+[data-kwf-theme='dark']:not([data-kwf-color-scheme='light']) .kwf-input:disabled,
+[data-kwf-theme][data-kwf-color-scheme='dark'] .kwf-input:disabled {
+  background-color: var(--kwf-disabled);
+}
+
+
+/* ========================================
+   Automatic dark mode
+   ========================================
+   Applies the dark palette when the OS asks for it, unless the host has
+   explicitly opted into light via `data-kwf-color-scheme="light"`. An explicit
+   `data-kwf-color-scheme="dark"` wins in the other direction, below. */
+@media (prefers-color-scheme: dark) {
+  [data-kwf-theme]:not([data-kwf-color-scheme='light']) {
+    --kwf-primary: #977dff;
+    --kwf-primary-hover: #b6a8ff;
+  --kwf-primary-solid: color-mix(in srgb, var(--kwf-primary) 70%, black);
+  --kwf-primary-solid-hover: color-mix(in srgb, var(--kwf-primary) 60%, black);
+  --kwf-on-primary: #ffffff;
+    --kwf-background: #121212;
+    --kwf-surface: #1e1e1e;
+    --kwf-border: #333333;
+    --kwf-text: #ffffff;
+    --kwf-text-secondary: #b0b0b0;
+    --kwf-disabled: #555555;
+    --kwf-canvas: #0f0f0f;
+    --kwf-text-placeholder: #878787;
+    --kwf-control-border: #6c6c6c;
+    --kwf-border-hover: #9e9e9e;
+    --kwf-success-text: #81c784;
+    --kwf-warning-text: #ffb74d;
+    --kwf-error-text: #f66d63;
+    --kwf-info-text: #4fc3f7;
+  }
+
+  [data-kwf-theme]:not([data-kwf-color-scheme='light']) .kwf-input {
+    background-color: var(--kwf-surface);
+  }
+
+  [data-kwf-theme]:not([data-kwf-color-scheme='light']) .kwf-input:disabled {
+    background-color: var(--kwf-disabled);
+  }
+}
+
+[data-kwf-theme][data-kwf-color-scheme='dark'] {
+  --kwf-primary: #977dff;
+  --kwf-primary-hover: #b6a8ff;
+  --kwf-primary-solid: color-mix(in srgb, var(--kwf-primary) 70%, black);
+  --kwf-primary-solid-hover: color-mix(in srgb, var(--kwf-primary) 60%, black);
+  --kwf-on-primary: #ffffff;
+  --kwf-background: #121212;
+  --kwf-surface: #1e1e1e;
+  --kwf-border: #333333;
+  --kwf-text: #ffffff;
+  --kwf-text-secondary: #b0b0b0;
+  --kwf-disabled: #555555;
+  --kwf-canvas: #0f0f0f;
+  --kwf-text-placeholder: #878787;
+  --kwf-control-border: #6c6c6c;
+  --kwf-border-hover: #9e9e9e;
+  --kwf-success-text: #81c784;
+  --kwf-warning-text: #ffb74d;
+  --kwf-error-text: #f66d63;
+  --kwf-info-text: #4fc3f7;
+}

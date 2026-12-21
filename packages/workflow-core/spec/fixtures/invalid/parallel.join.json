@@ -1,0 +1,19 @@
+{
+  "id": "wf_two_branches_one_receipt",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "A task and a note in parallel, then one receipt — without a Merge",
+  "requires": ["parallelBranches"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Form submitted", "settings": { "form": "orders" }, "x": 0, "y": 0 },
+    { "id": "task", "type": "task.create", "name": "Create task", "settings": { "title": "{{form.name}}" }, "x": -150, "y": 130 },
+    { "id": "note", "type": "util.set", "name": "Note", "settings": { "name": "note", "value": "{{form.name}}" }, "x": 150, "y": 130 },
+    { "id": "receipt", "type": "email.send", "name": "Send the receipt", "settings": { "to": "{{form.email}}", "subject": "Thanks", "body": "Got it" }, "x": 0, "y": 260 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "task" },
+    { "id": "e2", "from": "form", "to": "note" },
+    { "id": "e3", "from": "task", "to": "receipt" },
+    { "id": "e4", "from": "note", "to": "receipt" }
+  ]
+}

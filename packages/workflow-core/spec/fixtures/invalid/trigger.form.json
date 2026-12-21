@@ -1,0 +1,11 @@
+{
+  "id": "wf_start_form",
+  "schemaVersion": 1,
+  "name": "A start form with a choice and nothing to choose",
+  "requires": ["startForms"],
+  "nodes": [
+    { "id": "start", "type": "trigger.manual", "settings": { "form": { "fields": [{ "name": "plan", "type": "select", "props": { "label": "Plan" } }] } } },
+    { "id": "who", "type": "util.set", "settings": { "name": "plan", "value": "{{start.plan}}" } }
+  ],
+  "edges": [{ "id": "e1", "from": "start", "to": "who" }]
+}

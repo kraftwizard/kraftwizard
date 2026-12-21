@@ -1,0 +1,143 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_ai_triage",
+  "name": "Triage support email with AI",
+  "description": "Classifies each support email as billing, bug or question, then creates a task, alerts engineering or sends a reply.",
+  "meta": {
+    "template": {
+      "category": "Support",
+      "input": {
+        "from": "customer@example.com",
+        "subject": "I was charged twice",
+        "text": "Hello, my card was charged twice this month.",
+        "receivedAt": "2026-01-05T09:00:00.000Z"
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "mail",
+      "type": "trigger.email",
+      "name": "Support email received",
+      "settings": {
+        "address": "support@inbound.example.com"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "classify",
+      "type": "ai.classify",
+      "name": "Classify",
+      "settings": {
+        "connection": "conn_ai",
+        "input": "Subject: {{mail.subject}}\n\n{{mail.text}}",
+        "instructions": "Which team should handle this support email?",
+        "output": "label",
+        "labels": "billing, bug, question"
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "route",
+      "type": "logic.switch",
+      "name": "Route by label",
+      "settings": {
+        "value": "{{classify.value}}",
+        "cases": "billing\nbug\nquestion"
+      },
+      "x": 0,
+      "y": 260
+    },
+    {
+      "id": "billingTask",
+      "type": "task.create",
+      "name": "Task for billing",
+      "settings": {
+        "connection": "conn_tasks",
+        "title": "Billing: {{mail.subject}}",
+        "assignee": "billing@example.com",
+        "due": "1",
+        "notes": "From {{mail.from}}:\n\n{{mail.text}}"
+      },
+      "x": -450,
+      "y": 410
+    },
+    {
+      "id": "bugAlert",
+      "type": "slack.message",
+      "name": "Alert #support-eng",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#support-eng",
+        "message": "Possible bug from {{mail.from}}: *{{mail.subject}}* — {{classify.reasoning}}",
+        "unfurl": false
+      },
+      "x": -150,
+      "y": 410
+    },
+    {
+      "id": "answer",
+      "type": "email.send",
+      "name": "Send help-centre reply",
+      "settings": {
+        "to": "{{mail.from}}",
+        "subject": "Re: {{mail.subject}}",
+        "body": "Hi,\n\nThanks for your question. Our help centre answers most questions: https://help.example.com\n\nIf it doesn’t, reply to this email and a person will pick it up."
+      },
+      "x": 150,
+      "y": 410
+    },
+    {
+      "id": "triage",
+      "type": "task.create",
+      "name": "Task for a person",
+      "settings": {
+        "connection": "conn_tasks",
+        "title": "Triage: {{mail.subject}}",
+        "notes": "The classifier wasn’t sure. From {{mail.from}}:\n\n{{mail.text}}"
+      },
+      "x": 450,
+      "y": 410
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "mail",
+      "to": "classify"
+    },
+    {
+      "id": "e2",
+      "from": "classify",
+      "to": "route"
+    },
+    {
+      "id": "e3",
+      "from": "route",
+      "to": "billingTask",
+      "port": "case0"
+    },
+    {
+      "id": "e4",
+      "from": "route",
+      "to": "bugAlert",
+      "port": "case1"
+    },
+    {
+      "id": "e5",
+      "from": "route",
+      "to": "answer",
+      "port": "case2"
+    },
+    {
+      "id": "e6",
+      "from": "route",
+      "to": "triage",
+      "port": "default"
+    }
+  ]
+}

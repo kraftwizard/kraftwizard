@@ -1,0 +1,24 @@
+/* The host app's own styles. The editor's live in its stylesheet, scoped to .kw-root. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f6f6f4; color: #17151f; }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #e3e1db; background: #fff; }
+header h1 { font-size: 16px; margin: 0 auto 0 0; }
+header nav { display: flex; gap: 4px; }
+header label { font-size: 13px; }
+header select { font: inherit; padding: 4px 6px; border: 1px solid #d5d1c7; border-radius: 6px; background: #fff; color: inherit; }
+header button { font: inherit; padding: 6px 12px; border: 1px solid #d5d1c7; border-radius: 6px; background: #fff; cursor: pointer; }
+header button[aria-pressed='true'] { background: #17151f; color: #fff; border-color: #17151f; }
+main { padding: 12px 16px; }
+main[hidden] { display: none; }
+.runs { display: grid; grid-template-columns: minmax(280px, 380px) minmax(0, 1fr); gap: 12px; height: calc(100vh - 80px); }
+.hint { color: #6b6779; font-size: 13px; margin: 0 0 8px; }
+.hint code { background: #ece9e2; padding: 1px 4px; border-radius: 4px; }
+
+@media (prefers-color-scheme: dark) {
+  body { background: #0d0c11; color: #f3f2f7; }
+  header { background: #15141b; border-color: #282632; }
+  header button { background: #15141b; color: inherit; border-color: #383543; }
+  header button[aria-pressed='true'] { background: #f3f2f7; color: #15141b; }
+  header select { background: #15141b; border-color: #383543; }
+  .hint code { background: #1f1e27; }
+}

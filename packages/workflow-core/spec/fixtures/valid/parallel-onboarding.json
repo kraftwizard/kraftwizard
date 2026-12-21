@@ -1,0 +1,21 @@
+{
+  "id": "wf_onboard",
+  "schemaVersion": 1,
+  "version": 1,
+  "name": "Set up a new customer: CRM and a manager's approval at once, then welcome them",
+  "requires": ["parallelBranches"],
+  "nodes": [
+    { "id": "form", "type": "trigger.form", "name": "Signed up", "settings": { "form": "signup" }, "x": 0, "y": 0 },
+    { "id": "crm", "type": "http.request", "name": "Create the account", "settings": { "method": "POST", "url": "https://crm.example.com/accounts", "bodyType": "json", "body": "{\"email\": \"{{form.email}}\"}" }, "x": -150, "y": 130 },
+    { "id": "ok", "type": "approval.request", "name": "Manager approves", "settings": { "approver": "{{form.managerEmail}}", "message": "Onboard {{form.company}}?" }, "x": 150, "y": 130 },
+    { "id": "both", "type": "logic.merge", "name": "Both done", "settings": { "mode": "all" }, "x": 0, "y": 260 },
+    { "id": "welcome", "type": "email.send", "name": "Welcome email", "settings": { "to": "{{form.email}}", "subject": "Welcome", "body": "You're all set." }, "x": 0, "y": 390 }
+  ],
+  "edges": [
+    { "id": "e1", "from": "form", "to": "crm" },
+    { "id": "e2", "from": "form", "to": "ok" },
+    { "id": "e3", "from": "crm", "to": "both" },
+    { "id": "e4", "from": "ok", "to": "both", "port": "approved" },
+    { "id": "e5", "from": "both", "to": "welcome" }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "name": "smoke-sandbox",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "smoke-sandbox",
+      "dependencies": {
+        "@kraftwizard/expressions": "file:tarballs/expressions.tgz",
+        "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+        "@kraftwizard/workflow-core": "file:tarballs/workflow-core.tgz",
+        "quickjs-emscripten-core": "0.32.0"
+      }
+    },
+    "node_modules/@kraftwizard/expressions": {
+      "version": "0.1.0",
+      "resolved": "file:tarballs/expressions.tgz",
+      "license": "MIT",
+      "dependencies": {
+        "jsep": "^1.4.0"
+      },
+      "engines": {
+        "node": ">=22"
+      }
+    },
+    "node_modules/@jitl/quickjs-ffi-types": {
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/@jitl/quickjs-ffi-types/-/quickjs-ffi-types-0.32.0.tgz",
+      "integrity": "sha512-v9T+GQpmk43VDJ7d72sf0Nexhk+ArvtUihW27dy7lqAl0zBObFKtSBBIm5RBjwIhE8VwsPPm9PNuvPvNqLWUEg==",
+      "license": "MIT"
+    },
+    "node_modules/@jitl/quickjs-wasmfile-release-sync": {
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/@jitl/quickjs-wasmfile-release-sync/-/quickjs-wasmfile-release-sync-0.32.0.tgz",
+      "integrity": "sha512-BKNDI/TPBfGlLNGYpLrhcDGXmIk4xHm4MRAisOBnOzpXVn9HZWsfmMAc9WMBrAHjvvds6HOikKeaOBKdPdpVrg==",
+      "license": "MIT",
+      "dependencies": {
+        "@jitl/quickjs-ffi-types": "0.32.0"
+      }
+    },
+    "node_modules/@kraftwizard/workflow-core": {
+      "version": "0.1.0",
+      "resolved": "file:tarballs/workflow-core.tgz",
+      "license": "MIT",
+      "dependencies": {
+        "@kraftwizard/expressions": "^0.1.0"
+      },
+      "engines": {
+        "node": ">=22"
+      },
+      "peerDependencies": {
+        "@jitl/quickjs-wasmfile-release-sync": "0.32.0",
+        "pg": "^8.11.0",
+        "quickjs-emscripten-core": "0.32.0"
+      },
+      "peerDependenciesMeta": {
+        "@jitl/quickjs-wasmfile-release-sync": {
+          "optional": true
+        },
+        "pg": {
+          "optional": true
+        },
+        "quickjs-emscripten-core": {
+          "optional": true
+        }
+      }
+    },
+    "node_modules/jsep": {
+      "version": "1.6.0",
+      "resolved": "https://registry.npmjs.org/jsep/-/jsep-1.6.0.tgz",
+      "integrity": "sha512-Y8Tr54CX7B5YGAwo7/n8eumidEX3Opx98RyyQVnlHqUaZcPA8uUzL2v1rshr9ypW9Q6hNjfJtg3sL+8kaNE7TA==",
+      "license": "MIT",
+      "engines": {
+        "node": ">= 20.16.0"
+      }
+    },
+    "node_modules/quickjs-emscripten-core": {
+      "version": "0.32.0",
+      "resolved": "https://registry.npmjs.org/quickjs-emscripten-core/-/quickjs-emscripten-core-0.32.0.tgz",
+      "integrity": "sha512-QFnPfjFey8EqknSrSxe1hZrf1/8z7/6s1QzGOmKo6++02r7QRRX7ZoyNaZh7JuVjWsVW87KnQrbZqnHkOAzUyg==",
+      "license": "MIT",
+      "dependencies": {
+        "@jitl/quickjs-ffi-types": "0.32.0"
+      }
+    }
+  }
+}

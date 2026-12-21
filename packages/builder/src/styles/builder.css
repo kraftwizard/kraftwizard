@@ -1,0 +1,2346 @@
+/**
+ * KraftWizard Builder — "Ink & Iris"
+ *
+ * The design surface of the KraftWizard site's own builder: warm paper and
+ * white panels in light, violet-cast ink in dark, one iris accent, and the
+ * canvas reading as a page on a dotted grid.
+ *
+ * Every token is declared here, so the designer looks right in a host page
+ * that defines none of the site's `--kw-*` tokens. Fonts are consumed, never
+ * bundled: the stacks name Geist and Geist Mono first, so a host that loads
+ * them gets them, and fall back to the system UI fonts otherwise. A host can
+ * set `--kwfb-font-family`, or `--kwfb-font-sans` / `--kwfb-font-mono` (the
+ * demo bridges them to its own webfonts).
+ */
+
+:root {
+  /* ---- surfaces ---- */
+  --kwfb-bg-canvas: #0d0c11;
+  --kwfb-bg-panel: #15141b;
+  --kwfb-bg-raised: #1a1921;
+  --kwfb-bg-sunken: #111016;
+  --kwfb-bg-hover: #1f1e27;
+  --kwfb-overlay: rgba(5, 4, 8, 0.64);
+  --kwfb-overlay-strong: rgba(5, 4, 8, 0.82);
+
+  /* ---- text ---- */
+  --kwfb-text-primary: #f3f2f7;
+  --kwfb-text-secondary: #bab7c7;
+  --kwfb-text-muted: #918da1; /* 5.7:1 on the panel */
+
+  /* ---- ink: the primary action, the inverse of the page ---- */
+  --kwfb-ink: #f3f2f7;
+  --kwfb-ink-hover: #dcd8ff;
+  --kwfb-on-ink: #15141b;
+
+  /* ---- accent (iris) ---- */
+  --kwfb-accent: #8d82ff;
+  --kwfb-accent-hover: #a59cff;
+  --kwfb-accent-strong: #a59cff;
+  --kwfb-accent-soft: rgba(141, 130, 255, 0.14);
+  --kwfb-accent-line: rgba(141, 130, 255, 0.42);
+  /* Filled accent. #8D82FF under white is 3.1:1; this is 5.4:1. */
+  --kwfb-accent-solid: #6153e6;
+  --kwfb-accent-solid-hover: #5546d6;
+  --kwfb-on-accent: #ffffff;
+
+  /* ---- borders ---- */
+  --kwfb-border: #282632;
+  --kwfb-border-light: #383543;
+  /* The edge of a control a user types in or picks from, which must be seen
+     to find it (WCAG 1.4.11): 3.3:1 or more on every surface. #282632 was
+     1.2:1 on the panel. */
+  --kwfb-border-control: #706c80;
+
+  /* ---- status ---- */
+  --kwfb-success: #3fca8f;
+  --kwfb-success-soft: rgba(63, 202, 143, 0.13);
+  --kwfb-warning: #f2b445;
+  --kwfb-warning-soft: rgba(242, 180, 69, 0.13);
+  --kwfb-error: #f27373;
+  --kwfb-error-soft: rgba(242, 115, 115, 0.13);
+  /* Filled destructive buttons: white on #F27373 would be 2.8:1. */
+  --kwfb-error-solid: #c43434;
+  --kwfb-info: #6aa2ff;
+  --kwfb-info-soft: rgba(106, 162, 255, 0.13);
+
+  /* ---- structure ---- */
+  --kwfb-radius-xs: 4px;
+  --kwfb-radius-sm: 6px;
+  --kwfb-radius-md: 8px;
+  --kwfb-radius-lg: 12px;
+  --kwfb-radius-xl: 16px;
+  --kwfb-shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --kwfb-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --kwfb-shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  --kwfb-shadow-lg: 0 28px 56px -16px rgba(0, 0, 0, 0.75);
+  --kwfb-font-sans: var(--kwfb-font-family, 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif);
+  --kwfb-font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace;
+  --kwfb-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kwfb-dur-fast: 120ms;
+  --kwfb-dur-med: 200ms;
+  --kwfb-space-1: 4px;
+  --kwfb-space-2: 8px;
+  --kwfb-space-3: 12px;
+  --kwfb-space-4: 16px;
+
+  /* ---- sizes ---- */
+  --kwfb-palette-width: 264px;
+  --kwfb-properties-width: 340px;
+  --kwfb-header-height: 52px;
+  --kwfb-toolbar-height: 44px;
+}
+
+/* Light theme. A complete override: every colour token, the shadows and the
+   overlays. */
+[data-kwfb-theme="light"] {
+  --kwfb-bg-canvas: #f6f5f2;
+  --kwfb-bg-panel: #ffffff;
+  --kwfb-bg-raised: #fbfaf8;
+  --kwfb-bg-sunken: #f0eee9;
+  --kwfb-bg-hover: #f3f1ec;
+  --kwfb-overlay: rgba(23, 21, 31, 0.4);
+  --kwfb-overlay-strong: rgba(23, 21, 31, 0.62);
+
+  --kwfb-text-primary: #17151f;
+  --kwfb-text-secondary: #4a4757;
+  --kwfb-text-muted: #6b6779; /* 5.0:1 on the canvas, 4.7:1 on sunken */
+
+  --kwfb-ink: #17151f;
+  --kwfb-ink-hover: #2c2745;
+  --kwfb-on-ink: #ffffff;
+
+  --kwfb-accent: #5b4cf0;
+  --kwfb-accent-hover: #4a3ad9;
+  --kwfb-accent-strong: #4a3ad9;
+  --kwfb-accent-soft: #efedfe;
+  --kwfb-accent-line: #c9c3fb;
+  --kwfb-accent-solid: #5b4cf0;
+  --kwfb-accent-solid-hover: #4a3ad9;
+  --kwfb-on-accent: #ffffff;
+
+  --kwfb-border: #e7e4dd;
+  --kwfb-border-light: #d5d1c7;
+  --kwfb-border-control: #858090; /* 3.3:1 on sunken, 3.8:1 on the panel */
+
+  --kwfb-success: #13805b;
+  --kwfb-success-soft: #e3f4ec;
+  --kwfb-warning: #a86200;
+  --kwfb-warning-soft: #fdf1dc;
+  --kwfb-error: #cc3434; /* 4.7:1 on the canvas */
+  --kwfb-error-soft: #fde8e8;
+  --kwfb-error-solid: #cc3434;
+  --kwfb-info: #2160d8;
+  --kwfb-info-soft: #e4ecfc;
+
+  --kwfb-shadow-xs: 0 1px 0 rgba(23, 21, 31, 0.04);
+  --kwfb-shadow-sm: 0 1px 2px rgba(23, 21, 31, 0.06), 0 1px 1px rgba(23, 21, 31, 0.04);
+  --kwfb-shadow-md: 0 6px 16px -6px rgba(23, 21, 31, 0.14), 0 2px 4px rgba(23, 21, 31, 0.05);
+  --kwfb-shadow-lg: 0 24px 48px -16px rgba(23, 21, 31, 0.24), 0 4px 10px rgba(23, 21, 31, 0.06);
+}
+
+/* Tokens built from other tokens. A `var()` in a custom property resolves
+   where it is declared, so declared on `:root` alone these kept the dark
+   values inside a light designer — its focus ring and the Preview's header,
+   which reads `--kwfb-bg-primary`, stayed dark. Declared again on each themed
+   element, they follow the theme there. */
+:root,
+[data-kwfb-theme] {
+  /* A 2px ring in the accent itself: 5.9:1 on the dark panel, 5.6:1 on the
+     light one. The design's soft 3px halo measured about 1.3:1 — invisible to
+     many — so it never stands in for a ring. */
+  --kwfb-focus-ring: 0 0 0 2px var(--kwfb-accent);
+  /* Inputs: their border turns accent, and this halo goes round it. */
+  --kwfb-focus-halo: 0 0 0 3px color-mix(in srgb, var(--kwfb-accent) 28%, transparent);
+
+  /* Aliases for the older names, still referenced from inline Tailwind in a
+     few components. Removed once those are migrated. */
+  --kwfb-bg-primary: var(--kwfb-bg-canvas);
+  --kwfb-bg-secondary: var(--kwfb-bg-panel);
+  --kwfb-bg-surface: var(--kwfb-bg-raised);
+}
+
+/* Tailwind's per-element defaults for the variables its transform, ring,
+   shadow and filter utilities read; one read with no value set makes the
+   whole declaration invalid. `@tailwind base` would put them on every element
+   of the host page, so they are declared here, for the designer's own roots
+   only — the same list as `SCOPE` in tailwind.config.js. Zero specificity, so
+   any utility still overrides them. */
+:where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) *,
+:where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) ::before,
+:where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/* The `before:` and `after:` variants read `--tw-content`; preflight is
+   where Tailwind normally sets it. */
+:where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) ::before,
+:where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) ::after {
+  --tw-content: '';
+}
+
+/* Preflight's reset for the designer's own buttons. `border` sets a width
+   and no style, and a button with no background of its own kept the
+   browser's: the preview's device buttons, a column's remove button and Add
+   Column were grey and raised. The form on the canvas is left alone, and so
+   is a host's button inside it. Zero specificity, so every rule and utility
+   still sets its own. */
+:where(:is(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) button:not(.kwf-root button)) {
+  border-width: 0;
+  border-style: solid;
+  background-color: transparent;
+  background-image: none;
+  color: inherit;
+  font-family: inherit;
+}
+
+/* Main Builder Container */
+.kwf-builder {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--kwfb-bg-canvas);
+  color: var(--kwfb-text-primary);
+  font-family: var(--kwfb-font-sans);
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: var(--kwfb-border-light) transparent;
+}
+
+/* Fixed-size controls are sized border-box whatever the host's reset, so a
+   30px button is 30px in a page without one too. */
+.kwf-builder-nav-item,
+.kwf-builder-toolbar-btn,
+.kwf-toolbar-segment,
+.kwf-toolbar-select,
+.kwf-properties-tab,
+.kwf-properties-color-swatch,
+.kwf-option-btn,
+.kwf-canvas-field-controls button,
+.kwf-dialog-btn {
+  box-sizing: border-box;
+}
+
+/* Builder Header */
+.kwf-builder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--kwfb-header-height);
+  padding: 0 14px;
+  background: var(--kwfb-bg-panel);
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-builder-logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.02em;
+}
+
+/* The brand mark: iris in the accent, the spark in the brand's orange. */
+.kwf-builder-logo-mark {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--kwfb-accent);
+  fill: currentColor;
+}
+
+.kwf-builder-logo-spark {
+  fill: var(--kwfb-brand-spark, #ff7a45);
+}
+
+[data-kwfb-theme='light'] .kwf-builder-logo-spark {
+  fill: var(--kwfb-brand-spark, #ea5a24);
+}
+
+.kwf-builder-logo-word {
+  font: 700 16px/1 var(--kwfb-font-display, var(--kwfb-font-sans));
+  color: var(--kwfb-text-primary);
+  white-space: nowrap;
+}
+
+.kwf-builder-logo-product {
+  margin-inline-start: 2px;
+  font: 600 12px/1 var(--kwfb-font-sans);
+  letter-spacing: 0;
+  color: var(--kwfb-accent);
+}
+
+.kwf-builder-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Segmented control rather than four loose buttons: these four switch one
+   panel, so they read as a single control with a position. */
+.kwf-builder-nav {
+  padding: 2px;
+  background: var(--kwfb-bg-sunken);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-md);
+  gap: 2px;
+}
+
+.kwf-builder-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--kwfb-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--kwfb-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-builder-nav-item:hover {
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-builder-nav-item.active {
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-panel);
+  box-shadow: var(--kwfb-shadow-sm);
+}
+
+.kwf-builder-nav-item.active svg {
+  color: var(--kwfb-accent);
+}
+
+.kwf-builder-nav-item:focus-visible {
+  outline: none;
+  box-shadow: var(--kwfb-focus-ring);
+}
+
+.kwf-builder-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Narrow builder: icons only. At 375px the header needed 629px and the
+   Settings and Forms tabs were pushed off-screen. The labels stay available to
+   assistive tech. */
+.kwf-builder--narrow .kwf-builder-header {
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.kwf-builder--narrow .kwf-builder-logo span,
+.kwf-builder--narrow .kwf-builder-actions span,
+.kwf-builder--narrow .kwf-builder-nav-item span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.kwf-builder--narrow .kwf-builder-nav-item {
+  padding: 0 9px;
+}
+
+/* Toolbar */
+/* A shade between the canvas and the panels, as the design's step bar is. Two
+   bars in the same shade read as one confused band; this makes the toolbar
+   belong to the work surface below it rather than to the app chrome above. */
+.kwf-builder-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kwfb-space-2);
+  height: var(--kwfb-toolbar-height);
+  padding: 0 var(--kwfb-space-2);
+  background: color-mix(in srgb, var(--kwfb-bg-canvas) 75%, var(--kwfb-bg-panel));
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-builder-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Ghost buttons: no chrome at rest, a tint on hover. */
+.kwf-builder-toolbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--kwfb-text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--kwfb-radius-md);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease),
+    transform var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+/* Toolbar accents, tokenised.
+   These were hardcoded Tailwind (`text-blue-400`, `text-orange-400`, …) in the
+   JSX, which bypassed the theme entirely and only worked because the demo's
+   Tailwind content globs happen to scan this package's source. */
+.kwf-toolbar-accent { color: var(--kwfb-accent); border-color: var(--kwfb-accent-line); }
+.kwf-toolbar-accent:hover { background: var(--kwfb-accent-soft); color: var(--kwfb-accent-hover); }
+.kwf-toolbar-warning { color: var(--kwfb-warning); border-color: color-mix(in srgb, var(--kwfb-warning) 45%, transparent); }
+.kwf-toolbar-warning:hover { background: var(--kwfb-warning-soft); }
+.kwf-toolbar-success { color: var(--kwfb-success); border-color: color-mix(in srgb, var(--kwfb-success) 45%, transparent); }
+.kwf-toolbar-success:hover { background: var(--kwfb-success-soft); }
+.kwf-toolbar-danger { color: var(--kwfb-error); }
+.kwf-toolbar-danger:hover { background: var(--kwfb-error-soft); }
+
+.kwf-builder-toolbar-btn:hover {
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-hover);
+}
+
+.kwf-builder-toolbar-btn.kwf-toolbar-danger:hover {
+  color: var(--kwfb-error);
+  background: var(--kwfb-error-soft);
+}
+
+/* The one primary action, in ink: the inverse of the page, as the design's
+   primary buttons are. */
+.kwf-builder-toolbar-btn.primary {
+  color: var(--kwfb-on-ink);
+  background: var(--kwfb-ink);
+  border-color: var(--kwfb-ink);
+  padding-inline: 12px;
+  box-shadow: var(--kwfb-shadow-xs);
+}
+
+.kwf-builder-toolbar-btn.primary:hover {
+  color: var(--kwfb-on-ink);
+  background: var(--kwfb-ink-hover);
+  border-color: var(--kwfb-ink-hover);
+}
+
+.kwf-builder-toolbar-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.kwf-builder-toolbar-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kwf-builder-toolbar-btn:focus-visible,
+.kwf-toolbar-segment:focus-visible,
+.kwf-toolbar-menu-item:focus-visible,
+.kwf-toolbar-select:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 1px;
+}
+
+/* Labels never wrap inside the bar — at 768px they wrapped to three lines and
+   spilled out of it. Narrower layouts drop labels instead. */
+.kwf-builder-toolbar-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kwf-toolbar-icon-btn {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.kwf-toolbar-status {
+  min-width: 0;
+  margin-inline-start: 6px;
+  font-family: var(--kwfb-font-mono);
+  font-size: 11.5px;
+  color: var(--kwfb-text-muted);
+  white-space: nowrap;
+}
+
+.kwf-toolbar-segmented {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 4px;
+  padding: 2px;
+  background: var(--kwfb-bg-sunken);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-md);
+}
+
+.kwf-toolbar-segment {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border: none;
+  border-radius: var(--kwfb-radius-sm);
+  background: transparent;
+  color: var(--kwfb-text-secondary);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-toolbar-segment:hover {
+  color: var(--kwfb-text-primary);
+}
+
+/* The chosen width sits raised on the track, its icon in the accent. */
+.kwf-toolbar-segment.active {
+  color: var(--kwfb-accent);
+  background: var(--kwfb-bg-panel);
+  box-shadow: var(--kwfb-shadow-sm), 0 0 0 1px var(--kwfb-border);
+}
+
+.kwf-toolbar-select {
+  margin-inline-start: 4px;
+  height: 30px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--kwfb-text-secondary);
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border-control);
+  border-radius: var(--kwfb-radius-md);
+  cursor: pointer;
+  transition: border-color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-toolbar-select:hover {
+  color: var(--kwfb-text-primary);
+  border-color: var(--kwfb-text-muted);
+}
+
+.kwf-toolbar-more {
+  position: relative;
+}
+
+.kwf-toolbar-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline-end: 0;
+  z-index: 60;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-lg);
+  box-shadow: var(--kwfb-shadow-lg);
+}
+
+.kwf-toolbar-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 13px;
+  color: var(--kwfb-text-primary);
+  background: transparent;
+  border: none;
+  border-radius: var(--kwfb-radius-md);
+  cursor: pointer;
+}
+
+.kwf-toolbar-menu-item svg {
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-toolbar-menu-item.kwf-toolbar-danger,
+.kwf-toolbar-menu-item.kwf-toolbar-danger svg {
+  color: var(--kwfb-error);
+}
+
+.kwf-toolbar-menu-item:hover,
+.kwf-toolbar-menu-item:focus-visible {
+  background: var(--kwfb-bg-hover);
+}
+
+.kwf-toolbar-menu-item.kwf-toolbar-danger:hover {
+  background: var(--kwfb-error-soft);
+}
+
+/* Main Content Area */
+.kwf-builder-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Palette (Left Panel) */
+.kwf-builder-palette {
+  width: var(--kwfb-palette-width);
+  background: var(--kwfb-bg-panel);
+  border-inline-end: 1px solid var(--kwfb-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.kwf-palette-search {
+  padding: 12px;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-palette-search-field {
+  position: relative;
+}
+
+.kwf-palette-search-icon {
+  position: absolute;
+  inset-inline-start: 10px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: var(--kwfb-text-muted);
+  pointer-events: none;
+}
+
+/* Text starts clear of the icon (16px icon at 10px + 6px gap). */
+.kwf-palette-search input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 32px;
+  padding-block: 0;
+  padding-inline: 32px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border-control);
+  border-radius: var(--kwfb-radius-md);
+  color: var(--kwfb-text-primary);
+  outline: none;
+  transition: border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-palette-search input::placeholder {
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-palette-search input:hover {
+  border-color: var(--kwfb-text-muted);
+}
+
+.kwf-palette-search input:focus {
+  border-color: var(--kwfb-accent);
+  box-shadow: var(--kwfb-focus-halo);
+}
+
+.kwf-palette-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0 12px;
+  scrollbar-width: thin;
+}
+
+.kwf-palette-category {
+  margin-bottom: 2px;
+}
+
+/* A button: reset here, since a host without a CSS reset draws it with the
+   browser's own border and grey fill. */
+.kwf-palette-category-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px 8px;
+  font-family: inherit;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kwfb-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.kwf-palette-category-header:hover {
+  color: var(--kwfb-text-secondary);
+}
+
+.kwf-palette-category-header:focus-visible {
+  outline: none;
+  border-radius: var(--kwfb-radius-sm);
+  box-shadow: inset 0 0 0 2px var(--kwfb-accent);
+}
+
+.kwf-palette-category-header svg {
+  transition: transform var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-palette-category.collapsed .kwf-palette-category-header svg {
+  transform: rotate(-90deg);
+}
+
+.kwf-palette-category.collapsed .kwf-palette-items {
+  display: none;
+}
+
+/* Two columns of tiles, each an icon chip and a one-line label. Labels that
+   do not fit end in an ellipsis; the row's title carries the full name. */
+.kwf-palette-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 12px 4px;
+}
+
+.kwf-palette-item {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding-block: 6px;
+  padding-inline: 6px 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-raised);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-md);
+  cursor: grab;
+  user-select: none;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease),
+    transform var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-palette-item:hover {
+  background: var(--kwfb-bg-panel);
+  border-color: var(--kwfb-accent-line);
+  box-shadow: var(--kwfb-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.kwf-palette-item:focus-visible {
+  outline: none;
+  border-color: var(--kwfb-accent);
+  box-shadow: var(--kwfb-focus-ring);
+}
+
+/* Icon chip. Gives each type a consistent silhouette so the tiles scan as a
+   set rather than a field of differently-shaped glyphs. */
+.kwf-palette-item-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--kwfb-bg-sunken);
+  color: var(--kwfb-text-secondary);
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-palette-item:hover .kwf-palette-item-icon,
+.kwf-palette-item:focus-visible .kwf-palette-item-icon {
+  background: var(--kwfb-accent-soft);
+  color: var(--kwfb-accent);
+}
+
+.kwf-palette-item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A decorative grip (aria-hidden). Half a 264px panel has no room for it, and
+   the tile's grab cursor and lift on hover already say it can be dragged. */
+.kwf-palette-item-grip {
+  display: none;
+}
+
+.kwf-palette-item:active {
+  cursor: grabbing;
+  transform: scale(0.98);
+}
+
+.kwf-palette-item-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwf-palette-item,
+  .kwf-palette-item:hover,
+  .kwf-palette-item:active {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Canvas (Center) */
+.kwf-builder-canvas {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--kwfb-bg-canvas);
+  overflow: hidden;
+}
+
+/* Dot grid: says "design surface" the moment you look at it, and gives the
+   floating page card something to sit on. */
+.kwf-canvas-wrapper {
+  flex: 1;
+  overflow: auto;
+  /* Reserve the scrollbar's width up front, so the page card does not jump
+     8px sideways the moment the form grows long enough to scroll. */
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 28px 24px 84px;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in srgb, var(--kwfb-text-muted) 22%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 20px 20px;
+}
+
+.kwf-canvas-form {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 32px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-xl);
+  box-shadow: var(--kwfb-shadow-md);
+  min-height: 420px;
+}
+
+/* A phone's width with a phone's margins: 32px each side left 311px. */
+.kwf-canvas-form[data-device='mobile'] {
+  padding: 16px;
+}
+
+.kwf-canvas-form:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 2px;
+}
+
+.kwf-canvas-header {
+  margin-bottom: 22px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+/* Title and description are inset by a field card's padding and border
+   (12px + 1px), so they line up with the field labels beneath them instead of
+   sitting 13px to their left. The divider keeps the full width. */
+.kwf-canvas-title,
+.kwf-canvas-description {
+  padding-inline: 13px;
+}
+
+.kwf-canvas-title {
+  margin: 0 0 6px;
+  font-family: var(--kwfb-font-display, var(--kwfb-font-sans));
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-canvas-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--kwfb-text-secondary);
+}
+
+/* Canvas Row Layout */
+.kwf-canvas-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.kwf-canvas-row-explicit {
+  /* Explicit row - fields side by side */
+}
+
+.kwf-canvas-row .kwf-canvas-field {
+  margin-bottom: 0;
+}
+
+.kwf-canvas-row-actions {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity var(--kwfb-dur-fast) var(--kwfb-ease);
+  z-index: 10;
+}
+
+.kwf-canvas-row:hover .kwf-canvas-row-actions {
+  opacity: 1;
+}
+
+.kwf-canvas-row-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-sm);
+  box-shadow: var(--kwfb-shadow-sm);
+  color: var(--kwfb-text-secondary);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease),
+    border-color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-canvas-row-action-btn:hover {
+  background: var(--kwfb-bg-hover);
+  border-color: var(--kwfb-accent-line);
+  color: var(--kwfb-accent);
+}
+
+/* The canvas's field container is the `<form>` FormRenderer produces.
+   It must NOT impose a layout: the renderer already groups fields into rows
+   (`.kwf-form-row` / `.kwf-form-row-auto`) using the shared layout helpers, and
+   those rows are full-width blocks that stack.
+
+   This used to be `display: flex; flex-wrap: wrap`, left over from the
+   hand-written canvas that held bare field cards. After the canvas was routed
+   through the real renderer, that turned every *row* into a shrink-to-fit flex
+   item, so unrelated fields sat side by side in a ragged grid and each one
+   collapsed to the width of its longest word. */
+.kwf-canvas-fields {
+  display: block;
+  width: 100%;
+}
+
+.kwf-canvas-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  color: var(--kwfb-text-muted);
+  text-align: center;
+  border: 1.5px dashed var(--kwfb-border-light);
+  border-radius: 14px;
+  transition: border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    background var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-canvas-empty svg {
+  color: var(--kwfb-accent);
+}
+
+.kwf-canvas-empty p:first-of-type {
+  color: var(--kwfb-text-primary);
+  font-weight: 500;
+}
+
+/* Transparent at rest so the canvas reads as a form, not a list of cards;
+   the chrome only appears when you interact with it. */
+.kwf-canvas-field {
+  position: relative;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--kwfb-radius-lg);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+/* Hover draws a dashed accent outline, as the design does; selection makes
+   it solid. */
+.kwf-canvas-field:hover {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--kwfb-accent) 45%, transparent);
+}
+
+/* The card owns the spacing around a field. The field's own bottom margin —
+   correct on a real form, where fields stack directly — adds dead space inside
+   the card here, so each one looked loosely packed. The gap *between* cards is
+   provided by the row below, not by this margin. */
+.kwf-canvas-field-content > .kwf-field,
+.kwf-canvas-field-content > .kwf-field:last-child {
+  margin-bottom: 0;
+}
+
+/* Space between fields on the canvas.
+   Removing the inner margin above also removed the only thing separating one
+   card from the next, so they sat flush against each other. The gap belongs on
+   the row, which is the element that actually stacks. */
+.kwf-canvas-fields > .kwf-form-row-auto,
+.kwf-canvas-fields > .kwf-form-row {
+  margin-bottom: 12px;
+}
+
+.kwf-canvas-fields > .kwf-form-row-auto:last-child,
+.kwf-canvas-fields > .kwf-form-row:last-child {
+  margin-bottom: 0;
+}
+
+/* A container's body is its drop zone. Giving it a minimum height means an
+   empty panel is still a target you can hit, and the dashed outline says so
+   before you try. */
+.kwf-canvas-container-body {
+  min-height: 48px;
+  border-radius: var(--kwfb-radius-md);
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-canvas-container-body-over {
+  background: var(--kwfb-accent-soft);
+  box-shadow: inset 0 0 0 2px var(--kwfb-accent-line);
+}
+
+.kwf-canvas-container-empty {
+  border: 1.5px dashed var(--kwfb-border-light);
+  border-radius: var(--kwfb-radius-md);
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-canvas-field.selected {
+  border-style: solid;
+  border-color: var(--kwfb-accent);
+  background: color-mix(in srgb, var(--kwfb-accent) 5%, transparent);
+  box-shadow: 0 0 0 1px var(--kwfb-accent);
+}
+
+/* Drop indicator.
+   A drop lands *before* the field being hovered, so the line sits on its top
+   edge. Rendered inside the field and pulled out with a negative offset so it
+   needs no layout space and cannot shift the canvas while dragging. A dot caps
+   each end. */
+.kwf-canvas-drop-line {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
+  top: -5px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--kwfb-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--kwfb-accent) 20%, transparent);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.kwf-canvas-drop-line::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--kwfb-accent);
+}
+
+.kwf-canvas-drop-line--after {
+  top: auto;
+  bottom: -5px;
+}
+
+.kwf-canvas-drop-line-dot {
+  position: absolute;
+  inset-inline-start: -4px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--kwfb-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwf-canvas-field {
+    transition: none;
+  }
+}
+
+.kwf-canvas-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-canvas-field-required::after {
+  content: ' *';
+  color: var(--kwfb-error);
+}
+
+/* The field's tools: one floating pill, as in the design, rather than a row
+   of separately bordered buttons. */
+.kwf-canvas-field-controls {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  z-index: 4;
+  display: flex;
+  gap: 1px;
+  padding: 2px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-md);
+  box-shadow: var(--kwfb-shadow-md);
+  opacity: 0;
+  transition: opacity var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+/* Only the innermost hovered card shows its controls. This was a descendant
+   selector, so hovering a panel also lit up the Duplicate/Delete buttons of
+   every field inside it — three delete buttons, no telling which was which.
+   `:has()` excludes a card that contains a hovered card. */
+.kwf-canvas-field:hover:not(:has(.kwf-canvas-field:hover)) > .kwf-canvas-field-controls,
+.kwf-canvas-field.selected > .kwf-canvas-field-controls,
+.kwf-canvas-field:focus-within:not(:has(.kwf-canvas-field:focus-within)) > .kwf-canvas-field-controls {
+  opacity: 1;
+}
+
+.kwf-canvas-field-controls button.kwf-canvas-field-delete:hover:not(:disabled) {
+  color: var(--kwfb-error);
+  background: var(--kwfb-error-soft);
+}
+
+/* Section titles inside containers get the same inset as the form title: the
+   fields below them sit inside 13px of card chrome on the canvas, so the
+   titles read 13px to their left otherwise. Specific enough to beat the
+   component's own `px-4` whatever order the stylesheets load in. */
+.kwf-builder .kwf-design-mode :is(.kwf-panel-header, .kwf-card-header) {
+  padding-inline-start: calc(1rem + 13px);
+}
+
+/* The field's type, top-left, on the same terms as its controls. Filled with
+   the solid accent so its white text stays legible in both themes. */
+.kwf-canvas-field-type {
+  position: absolute;
+  top: -11px;
+  inset-inline-start: 8px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  font-family: var(--kwfb-font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--kwfb-on-accent);
+  background: var(--kwfb-accent-solid);
+  border-radius: var(--kwfb-radius-sm);
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity var(--kwfb-dur-fast) var(--kwfb-ease),
+    transform var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-canvas-field:hover:not(:has(.kwf-canvas-field:hover)) > .kwf-canvas-field-type,
+.kwf-canvas-field.selected > .kwf-canvas-field-type {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwf-canvas-field-type {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Containers that draw no frame of their own were invisible on the canvas —
+   just unexplained indentation, with nothing to aim a drop at. */
+.kwf-canvas-field:is(
+    [data-field-type='container'],
+    [data-field-type='columnGroup'],
+    [data-field-type='column'],
+    [data-field-type='cell'],
+    [data-field-type='slot']
+  )
+  > .kwf-canvas-container-body {
+  outline: 1px dashed color-mix(in srgb, var(--kwfb-text-muted) 55%, transparent);
+  outline-offset: -1px;
+  border-radius: var(--kwfb-radius-md);
+  min-height: 56px;
+}
+
+.kwf-canvas-field-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--kwfb-radius-sm);
+  color: var(--kwfb-text-secondary);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-canvas-field-controls button:hover:not(:disabled) {
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-hover);
+}
+
+.kwf-canvas-field-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.kwf-canvas-field-controls .kwf-canvas-field-handle {
+  cursor: grab;
+}
+
+/* Keyboard focus on a card or one of its controls. The outline sits outside
+   the card's selection border, so a focused selected card still shows both. */
+.kwf-canvas-field:focus-visible,
+.kwf-canvas-field-controls button:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 2px;
+}
+
+/* Properties Panel (Right) */
+.kwf-builder-properties {
+  width: var(--kwfb-properties-width);
+  background: var(--kwfb-bg-panel);
+  border-inline-start: 1px solid var(--kwfb-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* No chrome of its own: the host's content draws its width, border and
+   background, so a panel hidden by the host, and kept mounted, takes no room. */
+.kwf-builder-host-panel {
+  flex: none;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.kwf-properties-header {
+  padding: 14px 16px 12px;
+  font-family: var(--kwfb-font-display, var(--kwfb-font-sans));
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-properties-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  color: var(--kwfb-text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Tabs underlined in the accent, as the design's inspector is. */
+.kwf-properties-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px 10px 0;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-properties-tab {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--kwfb-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--kwfb-radius-sm) var(--kwfb-radius-sm) 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-properties-tab svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.kwf-properties-tab:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--kwfb-accent);
+}
+
+.kwf-properties-tab:hover {
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-properties-tab.active {
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-properties-tab.active::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 8px;
+  inset-inline-end: 8px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--kwfb-accent);
+}
+
+.kwf-properties-tab.active svg {
+  color: var(--kwfb-accent);
+}
+
+.kwf-properties-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.kwf-properties-section {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-properties-section:last-child {
+  border-bottom: 0;
+}
+
+.kwf-properties-section-header {
+  padding: 14px 16px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-properties-field {
+  padding: 6px 16px;
+}
+
+/* An inline hint inside a properties section. */
+.kwf-properties-tip {
+  display: block;
+  margin: 8px 16px;
+  padding: 9px 10px;
+  border-radius: var(--kwfb-radius-md);
+  background: var(--kwfb-accent-soft);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-properties-tip code {
+  font-family: var(--kwfb-font-mono);
+  font-size: 0.92em;
+  color: var(--kwfb-accent);
+}
+
+.kwf-properties-subheading {
+  padding: 8px 16px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-properties-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--kwfb-text-secondary);
+}
+
+/* One height for every single-line control. Inputs, selects and the option
+   editor's inputs were 38px, 35px and 34px in the same column. */
+.kwf-properties-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border-control);
+  border-radius: var(--kwfb-radius-md);
+  color: var(--kwfb-text-primary);
+  outline: none;
+  transition: border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-properties-input::placeholder {
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-properties-input:hover:not(:focus):not(:disabled) {
+  border-color: var(--kwfb-text-muted);
+}
+
+input.kwf-properties-input,
+select.kwf-properties-input {
+  height: 34px;
+}
+
+textarea.kwf-properties-input {
+  line-height: 1.5;
+}
+
+.kwf-option-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  color: var(--kwfb-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: var(--kwfb-radius-sm);
+  cursor: pointer;
+}
+
+.kwf-option-btn:hover:not(:disabled) {
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-hover);
+}
+
+.kwf-option-btn:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 1px;
+}
+
+.kwf-option-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.kwf-option-btn--remove:hover:not(:disabled) {
+  color: var(--kwfb-error);
+  background: var(--kwfb-error-soft);
+}
+
+fieldset.kwf-properties-field {
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+/* Lists of sub-items (table columns, matrix rows, tabs, steps) are fieldsets
+   so their heading names the group for assistive tech. :where() keeps this
+   reset at zero specificity, so the utility padding on each list still wins. */
+:where(fieldset.kwf-properties-list) {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+:where(fieldset.kwf-properties-list) > legend {
+  padding: 0;
+}
+
+fieldset.kwf-properties-field .kwf-properties-checkbox {
+  padding: 3px 0;
+}
+
+.kwf-properties-color-swatch {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border-control);
+  border-radius: var(--kwfb-radius-md);
+  cursor: pointer;
+}
+
+.kwf-properties-input:focus {
+  border-color: var(--kwfb-accent);
+  box-shadow: var(--kwfb-focus-halo);
+}
+
+.kwf-properties-color-swatch:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 1px;
+}
+
+.kwf-properties-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.kwf-properties-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--kwfb-accent-solid);
+}
+
+/* Tree View */
+.kwf-builder-tree {
+  width: var(--kwfb-palette-width);
+  background: var(--kwfb-bg-panel);
+  border-inline-end: 1px solid var(--kwfb-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The tree's rows scroll inside the panel; the list holds them. */
+.kwf-tree-list {
+  flex: 1;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.kwf-tree-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kwf-tree-header {
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--kwfb-border);
+}
+
+.kwf-tree-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.kwf-tree-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: var(--kwfb-text-secondary);
+  border-radius: var(--kwfb-radius-sm);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-tree-item:hover {
+  background: var(--kwfb-bg-hover);
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-tree-item:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: -2px;
+}
+
+/* The selected row: the tree marks it with `aria-selected`. */
+.kwf-tree-item.selected,
+.kwf-tree-item[aria-selected='true'] {
+  background: var(--kwfb-accent-soft);
+  color: var(--kwfb-accent);
+}
+
+/* Reset, as the palette's headers are: without a host reset these drew the
+   browser's bordered grey buttons. */
+.kwf-tree-item-actions button,
+.kwf-tree-item > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--kwfb-radius-xs);
+  cursor: pointer;
+}
+
+.kwf-tree-item-actions button:hover {
+  background: var(--kwfb-bg-hover);
+}
+
+.kwf-tree-item-actions button:focus-visible {
+  opacity: 1;
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 0;
+}
+
+/* Drag Overlay */
+/* A floating tile that mirrors the palette tile it came from. */
+.kwf-drag-overlay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 6px;
+  padding-inline: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-family: var(--kwfb-font-sans);
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-accent-line);
+  border-radius: var(--kwfb-radius-md);
+  box-shadow: var(--kwfb-shadow-lg);
+  cursor: grabbing;
+  transform: rotate(-1.5deg);
+}
+
+.kwf-drag-overlay .kwf-palette-item-icon {
+  background: var(--kwfb-accent-soft);
+  color: var(--kwfb-accent);
+}
+
+/* Scrollbar Styling */
+.kwf-builder ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.kwf-builder ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kwf-builder ::-webkit-scrollbar-thumb {
+  background: var(--kwfb-border-light);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: 99px;
+}
+
+.kwf-builder ::-webkit-scrollbar-thumb:hover {
+  background: var(--kwfb-text-muted);
+  background-clip: padding-box;
+}
+
+/* Evaluation watermark.
+   Visible enough that shipping it to production is a decision, mild enough
+   that it never obstructs evaluation. `pointer-events: none` so it can never
+   swallow a click on the designer underneath. */
+.kwf-license-watermark {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 40;
+  padding: 6px 13px;
+  border: 1px solid var(--kwfb-accent-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kwfb-bg-panel) 72%, transparent);
+  backdrop-filter: blur(10px);
+  color: var(--kwfb-text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  box-shadow: var(--kwfb-shadow-md);
+  opacity: 0.92;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A designer composed from the exported blocks has no `.kwf-builder` box to
+   sit in, so its watermark takes the corner of the viewport. */
+.kwf-license-watermark--page {
+  position: fixed;
+  z-index: 2147483000;
+}
+
+.kwf-builder {
+  position: relative;
+  /* Its panels', drawers' and menus' z-indexes are its own business, not
+     the host page's: they stack inside the designer. */
+  isolation: isolate;
+}
+
+/* Where the dialogs, the Code panel, the Preview and the drag overlay open:
+   a box at the end of <body> (components/Layer.tsx). They were fixed in
+   place inside the designer, under a host header with a higher z-index.
+   The z-index is set on it from <FormBuilder zIndex>. A host dialog may
+   make <body> ignore the pointer while it is open; the layer does not. */
+.kwf-builder-layer {
+  position: relative;
+  isolation: isolate;
+  pointer-events: auto;
+  color: var(--kwfb-text-primary);
+  font-family: var(--kwfb-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================================
+   Narrow viewports (< 900px)
+   ============================================================================
+   The palette (264px) and inspector (340px) are fixed-width and the canvas is
+   the only flexible column, so below ~900px the canvas was squeezed to zero
+   and the builder could not be used at all. Here the side panels lift out of
+   the row and become overlay drawers. */
+
+.kwf-builder-main--left-drawer,
+.kwf-builder-main--right-drawer {
+  position: relative;
+}
+
+.kwf-builder-main--left-drawer > :is(.kwf-builder-palette, .kwf-builder-tree),
+.kwf-builder-main--right-drawer > .kwf-builder-properties {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 30;
+  box-shadow: var(--kwfb-shadow-lg);
+  transition: transform var(--kwfb-dur-med) var(--kwfb-ease);
+}
+
+.kwf-builder-main--right-drawer > .kwf-builder-host-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  z-index: 25;
+}
+
+.kwf-builder-main--left-drawer > :is(.kwf-builder-palette, .kwf-builder-tree) {
+  inset-inline-start: 0;
+}
+
+.kwf-builder-main--right-drawer > .kwf-builder-properties {
+  inset-inline-end: 0;
+}
+
+/* Closed state is scoped with `:not()` rather than being overridden by a more
+   specific "open" rule, so exactly one rule ever matches. */
+.kwf-builder-main--left-drawer:not(.kwf-drawer-left-open) > :is(.kwf-builder-palette, .kwf-builder-tree) {
+  transform: translateX(-100%);
+}
+
+.kwf-builder-main--right-drawer:not(.kwf-drawer-right-open) > .kwf-builder-properties {
+  transform: translateX(100%);
+}
+
+/* Right to left, the drawers sit on the other sides and slide out that way. */
+.kwf-builder[dir='rtl'] .kwf-builder-main--left-drawer:not(.kwf-drawer-left-open) > :is(.kwf-builder-palette, .kwf-builder-tree) {
+  transform: translateX(100%);
+}
+
+.kwf-builder[dir='rtl'] .kwf-builder-main--right-drawer:not(.kwf-drawer-right-open) > .kwf-builder-properties {
+  transform: translateX(-100%);
+}
+
+/* A docked inspector gives up some width in the compact layout. */
+.kwf-builder--compact {
+  --kwfb-properties-width: 300px;
+}
+
+.kwf-drawer-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--kwfb-overlay);
+  border: none;
+  cursor: pointer;
+}
+
+/* Mid-drag, an open drawer must not intercept the drop. Fading it rather than
+   unmounting it matters: removing the element a drag started from cancels the
+   drag in dnd-kit. */
+.kwf-builder--dragging > :is(.kwf-builder-palette, .kwf-builder-tree),
+.kwf-builder-main--right-drawer.kwf-builder--dragging > .kwf-builder-host-panel,
+.kwf-builder--dragging > .kwf-drawer-scrim {
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* For a frame after the layout changes, so a panel that becomes a drawer
+   starts closed instead of sliding out of view (FormBuilder.tsx). */
+.kwf-builder-main--settling > :is(.kwf-builder-palette, .kwf-builder-tree, .kwf-builder-properties) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kwf-builder-main--left-drawer > :is(.kwf-builder-palette, .kwf-builder-tree),
+  .kwf-builder-main--right-drawer > .kwf-builder-properties {
+    transition: none;
+  }
+}
+
+/* ============================================================================
+   Dialogs — see components/Dialog.tsx
+   ============================================================================ */
+
+.kwf-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--kwfb-overlay);
+  backdrop-filter: blur(3px);
+}
+
+.kwf-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-xl);
+  box-shadow: var(--kwfb-shadow-lg);
+  color: var(--kwfb-text-primary);
+  font-family: var(--kwfb-font-sans);
+}
+
+.kwf-dialog.max-w-sm {
+  max-width: 24rem;
+}
+
+.kwf-dialog.max-w-2xl {
+  max-width: 42rem;
+}
+
+.kwf-dialog-title {
+  margin: 0;
+  font-family: var(--kwfb-font-display, var(--kwfb-font-sans));
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.kwf-dialog-body {
+  min-height: 0;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--kwfb-text-secondary);
+}
+
+.kwf-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin: 4px -20px -20px;
+  padding: 14px 20px;
+  background: var(--kwfb-bg-raised);
+  border-top: 1px solid var(--kwfb-border);
+  border-radius: 0 0 var(--kwfb-radius-xl) var(--kwfb-radius-xl);
+}
+
+.kwf-dialog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-md);
+  box-shadow: var(--kwfb-shadow-xs);
+  cursor: pointer;
+  transition: background var(--kwfb-dur-fast) var(--kwfb-ease),
+    border-color var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-dialog-btn:hover {
+  background: var(--kwfb-bg-hover);
+  border-color: var(--kwfb-border-light);
+}
+
+.kwf-dialog-btn:focus-visible {
+  outline: 2px solid var(--kwfb-accent);
+  outline-offset: 2px;
+}
+
+.kwf-dialog-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary in ink, the design's primary button. */
+.kwf-dialog-btn--primary {
+  color: var(--kwfb-on-ink);
+  background: var(--kwfb-ink);
+  border-color: var(--kwfb-ink);
+}
+
+.kwf-dialog-btn--primary:hover {
+  background: var(--kwfb-ink-hover);
+  border-color: var(--kwfb-ink-hover);
+}
+
+.kwf-dialog-btn--danger {
+  color: #ffffff;
+  /* White on the dark theme's error colour (#f27373) would be 2.8:1; the
+     error colour stays for text, and filled buttons take a deeper red. */
+  background: var(--kwfb-error-solid, #b91c1c);
+  border-color: transparent;
+}
+
+.kwf-dialog-btn--danger:hover {
+  background: color-mix(in srgb, var(--kwfb-error-solid, #b91c1c) 88%, black);
+  border-color: transparent;
+}
+
+.kwf-dialog-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 300px;
+  padding: 10px 12px;
+  font-family: var(--kwfb-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-sunken);
+  border: 1px solid var(--kwfb-border-control);
+  border-radius: var(--kwfb-radius-md);
+  resize: vertical;
+  transition: border-color var(--kwfb-dur-fast) var(--kwfb-ease),
+    box-shadow var(--kwfb-dur-fast) var(--kwfb-ease);
+}
+
+.kwf-dialog-textarea:focus {
+  outline: none;
+  border-color: var(--kwfb-accent);
+  box-shadow: var(--kwfb-focus-halo);
+}
+
+.kwf-dialog-error {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--kwfb-error);
+}
+
+/* ============================================================================
+   Preview overlay — see components/PreviewPanel.tsx
+   ============================================================================
+   Its own rule, not utilities on the element: the overlay renders beside
+   `.kwf-builder` rather than inside it, and it is itself the root its
+   descendants' utilities are scoped to. */
+
+.kwf-builder-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--kwfb-overlay-strong);
+  backdrop-filter: blur(4px);
+  font-family: var(--kwfb-font-sans);
+}
+
+/* Utilities last, so a utility on an element always wins over the rules
+   above — the same order as the component stylesheet. Without this directive
+   the shipped file had none of the utilities the designer's markup uses: the
+   Preview rendered inline below the designer with no backdrop, and the Code
+   panel pushed the canvas down. They are scoped to the designer's roots; see
+   `important` in tailwind.config.js. */
+@tailwind utilities;
+
+/* The way back when a change takes the designer down. */
+.kwf-builder-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--kwfb-text-secondary);
+}
+
+.kwf-builder-failed h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--kwfb-text-primary);
+}
+
+.kwf-builder-failed-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* The autosaved draft on offer over the host's form. */
+.kwf-builder-draft-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-block-end: 1px solid var(--kwfb-border);
+  background: var(--kwfb-info-soft);
+  color: var(--kwfb-text-primary);
+  font-size: 13px;
+}
+
+.kwf-builder-draft-offer p {
+  flex: 1 1 16rem;
+  margin: 0;
+}
+
+/* Windows High Contrast and other forced colours drop box-shadow, which is
+   how every focus ring here is drawn, and focus was not shown at all. A
+   system-coloured outline takes its place. */
+@media (forced-colors: active) {
+  :where(.kwf-builder, .kwf-builder-layer, .kwf-builder-preview, .kwf-builder-palette, .kwf-builder-canvas, .kwf-builder-properties, .kwf-builder-toolbar, .kwf-builder-tree) :focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 1px;
+  }
+}
+
+/* Before the designer has measured itself — its server-rendered HTML,
+   painted before hydration — it cannot know its own width, so the
+   viewport's stands in: a designer is never wider than the window. Panels
+   that will be drawers are not drawn docked only to snap away. */
+@media (max-width: 1179px) {
+  .kwf-builder--unmeasured .kwf-builder-main > :is(.kwf-builder-palette, .kwf-builder-tree) {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .kwf-builder--unmeasured .kwf-builder-main > .kwf-builder-properties {
+    display: none;
+  }
+}
+
+/* Conditional logic: a condition's "and" and "or" conditions, set in under it
+   (components/ConditionsEditor.tsx). */
+.kwf-cond-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--kwfb-border-light);
+}
+
+.kwf-cond-nested {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kwf-cond-add,
+.kwf-cond-remove {
+  font-size: 12px;
+  color: var(--kwfb-text-secondary);
+  background: none;
+  border: 0;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.kwf-cond-add:hover,
+.kwf-cond-remove:hover {
+  color: var(--kwfb-accent);
+}
+
+.kwf-cond-add:focus-visible,
+.kwf-cond-remove:focus-visible {
+  outline: none;
+  border-radius: var(--kwfb-radius-xs);
+  box-shadow: var(--kwfb-focus-ring);
+}
+
+/* The template gallery's headings, when the host's templates sit above the
+   built-in ones. */
+.kwf-tpl-heading {
+  margin: 4px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kwfb-text-muted);
+}
+
+/* The JSON editor (components/JsonEditor.tsx): the form as text with line
+   numbers, its problems under it. */
+.kwf-json-editor {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  padding: 16px;
+  background: var(--kwfb-overlay);
+}
+
+.kwf-json-editor-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 960px;
+  margin: auto;
+  max-height: 100%;
+  min-height: 0;
+  height: 100%;
+  background: var(--kwfb-bg-panel);
+  border: 1px solid var(--kwfb-border);
+  border-radius: var(--kwfb-radius-lg);
+  box-shadow: var(--kwfb-shadow-lg);
+  overflow: hidden;
+}
+
+.kwf-json-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-block-end: 1px solid var(--kwfb-border);
+}
+
+.kwf-json-editor-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.kwf-json-editor-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  font-family: var(--kwfb-font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.kwf-json-gutter {
+  padding: 10px 8px;
+  overflow: hidden;
+  white-space: pre;
+  text-align: end;
+  color: var(--kwfb-text-muted);
+  background: var(--kwfb-bg-sunken);
+  border-inline-end: 1px solid var(--kwfb-border);
+  user-select: none;
+}
+
+.kwf-json-text {
+  flex: 1;
+  margin: 0;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--kwfb-text-primary);
+  background: var(--kwfb-bg-panel);
+  border: 0;
+  outline: none;
+  resize: none;
+}
+
+.kwf-json-text:focus-visible {
+  box-shadow: inset var(--kwfb-focus-ring);
+}
+
+.kwf-json-problems {
+  max-height: 30%;
+  overflow: auto;
+  padding: 8px 16px;
+  font-size: 12px;
+  color: var(--kwfb-text-secondary);
+  border-block-start: 1px solid var(--kwfb-border);
+}
+
+.kwf-json-problems ul {
+  margin: 4px 0 0;
+  padding-inline-start: 18px;
+}
+
+.kwf-json-error {
+  color: var(--kwfb-error);
+}
+
+/* The host's own panels (`slots`): at the end of the toolbar, and at the
+   foot of the inspector. */
+.kwf-toolbar-slot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kwf-inspector-slot {
+  padding: 12px 16px;
+  border-block-start: 1px solid var(--kwfb-border);
+}
+
+/* Translations (components/TranslationsEditor.tsx): a string not yet in the
+   language being translated into is marked, with its text as written. */
+.kwf-tr-missing .kwf-properties-input {
+  border-style: dashed;
+}
+
+.kwf-tr-flag {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--kwfb-warning);
+}
+
+/* A table's fixed rows in the inspector (components/TableEditors.tsx): a grid
+   that scrolls inside the panel when the columns don't fit. */
+.kwf-table-grid {
+  overflow-x: auto;
+}
+
+.kwf-table-grid table {
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.kwf-table-grid th {
+  padding: 2px 4px;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--kwfb-text-secondary);
+}
+
+.kwf-table-grid th small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--kwfb-text-muted);
+}
+
+.kwf-table-grid td {
+  padding: 1px 2px;
+  min-width: 72px;
+}
+
+.kwf-expression-input {
+  height: auto;
+  font-family: var(--kwfb-font-mono);
+}
+
+.kwf-expression-notes {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--kwfb-text-muted);
+}

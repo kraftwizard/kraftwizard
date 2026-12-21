@@ -1,0 +1,233 @@
+/**
+ * KraftWizard Default Theme
+ * Clean, minimal design with blue accents
+ */
+:where(:root), [data-kwf-theme='default'] {
+  /* Primary Colors */
+  --kwf-primary: #6844e6;
+  --kwf-primary-hover: #5634bf;
+  /* Filled surfaces follow the primary. */
+  --kwf-primary-solid: var(--kwf-primary);
+  --kwf-primary-solid-hover: var(--kwf-primary-hover);
+  --kwf-on-primary: #ffffff;
+  --kwf-primary-light: #e3f2fd;
+  --kwf-secondary: #9c27b0;
+  --kwf-secondary-hover: #7b1fa2;
+
+  /* Status Colors */
+  --kwf-success: #2e7d32;
+  --kwf-success-light: #e8f5e9;
+  --kwf-warning: #ed6c02;
+  --kwf-warning-light: #fff3e0;
+  --kwf-error: #d32f2f;
+  --kwf-error-light: #ffebee;
+  --kwf-info: #0288d1;
+  --kwf-info-light: #e1f5fe;
+
+  /* Status text — alerts, error messages — 4.5:1 on the page and on the
+     status colour's tint. The colours above are for borders and fills. */
+  --kwf-success-text: #2d7b31;
+  --kwf-warning-text: #b25102;
+  --kwf-error-text: #c82d2d;
+  --kwf-info-text: #0272b0;
+
+  /* Background Colors */
+  --kwf-background: #ffffff;
+  --kwf-surface: #f5f5f5;
+  --kwf-canvas: #fafafa;
+
+  /* Border Colors */
+  --kwf-border: #e0e0e0;
+  /* Inputs, selects, checkboxes: 3:1 against the page (WCAG 1.4.11). */
+  --kwf-control-border: #8a8a8a;
+  --kwf-border-hover: #616161;
+  --kwf-border-focus: #6844e6;
+
+  /* Text Colors */
+  --kwf-text: #212121;
+  --kwf-text-secondary: #6f6f6f;
+  --kwf-text-disabled: #9e9e9e;
+  --kwf-text-placeholder: #6f6f6f;
+
+  /* Disabled State */
+  --kwf-disabled: #f5f5f5;
+  --kwf-disabled-text: #9e9e9e;
+
+  /* Builder-specific */
+  --kwf-drop-zone: #e3f2fd;
+  --kwf-selected: #bbdefb;
+  --kwf-drag-preview: rgba(25, 118, 210, 0.1);
+  --kwf-palette-width: 200px;
+  --kwf-properties-width: 300px;
+
+  /* Typography */
+  --kwf-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --kwf-font-size-xs: 0.75rem;
+  --kwf-font-size-sm: 0.875rem;
+  --kwf-font-size-base: 1rem;
+  --kwf-font-size-lg: 1.125rem;
+  --kwf-font-size-xl: 1.25rem;
+  --kwf-font-weight-normal: 400;
+  --kwf-font-weight-medium: 500;
+  --kwf-font-weight-semibold: 600;
+  --kwf-font-weight-bold: 700;
+  --kwf-line-height: 1.5;
+
+  /* Spacing */
+  --kwf-spacing: 8px;
+  --kwf-spacing-xs: 4px;
+  --kwf-spacing-sm: 8px;
+  --kwf-spacing-md: 16px;
+  --kwf-spacing-lg: 24px;
+  --kwf-spacing-xl: 32px;
+
+  /* Border Radius */
+  --kwf-radius: 4px;
+  --kwf-radius-sm: 2px;
+  --kwf-radius-lg: 8px;
+  --kwf-radius-full: 9999px;
+
+  /* Shadows */
+  --kwf-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --kwf-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --kwf-shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --kwf-shadow-xl: 0 8px 16px rgba(0, 0, 0, 0.2);
+
+  /* Transitions */
+  --kwf-transition-fast: 100ms ease-in-out;
+  --kwf-transition-normal: 200ms ease-in-out;
+  --kwf-transition-slow: 300ms ease-in-out;
+
+  /* Z-Index Scale */
+  --kwf-z-dropdown: 100;
+  --kwf-z-modal: 200;
+  --kwf-z-tooltip: 300;
+  --kwf-z-drag: 400;
+}
+
+/* Base Form Styles */
+.kwf-form {
+  font-family: var(--kwf-font-family);
+  font-size: var(--kwf-font-size-base);
+  line-height: var(--kwf-line-height);
+  color: var(--kwf-text);
+}
+
+.kwf-field {
+  margin-bottom: var(--kwf-spacing-md);
+}
+
+.kwf-label {
+  display: block;
+  margin-bottom: var(--kwf-spacing-xs);
+  font-size: var(--kwf-font-size-sm);
+  font-weight: var(--kwf-font-weight-medium);
+  color: var(--kwf-text);
+}
+
+.kwf-label-required::after {
+  content: ' *';
+  color: var(--kwf-error-text);
+}
+
+.kwf-input {
+  width: 100%;
+  padding: var(--kwf-spacing-sm) var(--kwf-spacing-md);
+  font-family: inherit;
+  font-size: var(--kwf-font-size-base);
+  line-height: var(--kwf-line-height);
+  color: var(--kwf-text);
+  background-color: var(--kwf-background);
+  border: 1px solid var(--kwf-control-border);
+  border-radius: var(--kwf-radius);
+  outline: none;
+  transition: border-color var(--kwf-transition-fast), box-shadow var(--kwf-transition-fast);
+}
+
+.kwf-input::placeholder {
+  color: var(--kwf-text-placeholder);
+}
+
+.kwf-input:hover {
+  border-color: var(--kwf-border-hover);
+}
+
+.kwf-input:focus {
+  border-color: var(--kwf-border-focus);
+  box-shadow: 0 0 0 3px var(--kwf-primary-light);
+}
+
+.kwf-input:disabled {
+  background-color: var(--kwf-disabled);
+  color: var(--kwf-disabled-text);
+  cursor: not-allowed;
+}
+
+.kwf-input-error {
+  border-color: var(--kwf-error);
+}
+
+.kwf-input-error:focus {
+  box-shadow: 0 0 0 3px var(--kwf-error-light);
+}
+
+.kwf-error-message {
+  margin-top: var(--kwf-spacing-xs);
+  font-size: var(--kwf-font-size-sm);
+  color: var(--kwf-error-text);
+}
+
+.kwf-helper-text {
+  margin-top: var(--kwf-spacing-xs);
+  font-size: var(--kwf-font-size-sm);
+  color: var(--kwf-text-secondary);
+}
+
+/* Button Styles */
+.kwf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kwf-spacing-sm);
+  padding: var(--kwf-spacing-sm) var(--kwf-spacing-md);
+  font-family: inherit;
+  font-size: var(--kwf-font-size-base);
+  font-weight: var(--kwf-font-weight-medium);
+  line-height: var(--kwf-line-height);
+  color: var(--kwf-background);
+  background-color: var(--kwf-primary);
+  border: none;
+  border-radius: var(--kwf-radius);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--kwf-transition-fast), box-shadow var(--kwf-transition-fast);
+}
+
+.kwf-button:hover {
+  background-color: var(--kwf-primary-hover);
+}
+
+/* A solid ring: the pale glow this used (--kwf-primary-light) was 1.1:1
+   against the page, so a focused button looked like any other. */
+.kwf-button:focus-visible {
+  outline: 2px solid var(--kwf-primary);
+  outline-offset: 2px;
+}
+
+.kwf-button:disabled {
+  background-color: var(--kwf-disabled);
+  color: var(--kwf-disabled-text);
+  cursor: not-allowed;
+}
+
+.kwf-button-secondary {
+  color: var(--kwf-primary);
+  background-color: transparent;
+  border: 1px solid var(--kwf-border);
+}
+
+.kwf-button-secondary:hover {
+  background-color: var(--kwf-surface);
+}
+
+

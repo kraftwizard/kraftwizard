@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema.json",
+  "schemaVersion": 1,
+  "version": 1,
+  "id": "tpl_lead_routing",
+  "name": "Route new leads",
+  "description": "Creates a CRM deal and tells sales about larger companies from the contact form, and sends smaller ones a nurture email.",
+  "meta": {
+    "template": {
+      "category": "Sales",
+      "input": {
+        "company": "Acme Labs",
+        "fullName": "Ada Lovelace",
+        "workEmail": "ada@acme.example",
+        "employees": 120
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Contact form submitted",
+      "settings": {
+        "form": "contact-sales",
+        "skipTests": true
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "size",
+      "type": "logic.if",
+      "name": "50 or more employees?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{form.employees}}",
+            "op": "gte",
+            "right": "50"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "deal",
+      "type": "crm.create",
+      "name": "Create deal",
+      "settings": {
+        "connection": "conn_crm",
+        "object": "deal",
+        "pipeline": "Inbound",
+        "stage": "New",
+        "title": "{{form.company}} — inbound",
+        "fields": "email: {{form.workEmail}}\nemployees: {{form.employees}}"
+      },
+      "x": -200,
+      "y": 280
+    },
+    {
+      "id": "notify",
+      "type": "slack.message",
+      "name": "Tell #sales",
+      "settings": {
+        "connection": "conn_slack",
+        "channel": "#sales",
+        "message": "New lead: *{{form.company}}* ({{form.employees}} people), {{form.workEmail}}. Deal: {{deal.url}}",
+        "unfurl": false
+      },
+      "x": -200,
+      "y": 410
+    },
+    {
+      "id": "nurture",
+      "type": "email.send",
+      "name": "Send nurture email",
+      "settings": {
+        "to": "{{form.workEmail}}",
+        "subject": "Thanks for getting in touch, {{form.fullName | first}}",
+        "body": "Hi {{form.fullName | first}},\n\nThanks for your interest. Here are three guides to help {{form.company}} get started."
+      },
+      "x": 200,
+      "y": 280
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "form",
+      "to": "size"
+    },
+    {
+      "id": "e2",
+      "from": "size",
+      "to": "deal",
+      "port": "true"
+    },
+    {
+      "id": "e3",
+      "from": "size",
+      "to": "nurture",
+      "port": "false"
+    },
+    {
+      "id": "e4",
+      "from": "deal",
+      "to": "notify"
+    }
+  ]
+}

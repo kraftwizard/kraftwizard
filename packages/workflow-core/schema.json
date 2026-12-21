@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workflow.kraftwizard.com/schema/workflow-1.json",
+  "title": "KraftWizard workflow definition, format version 1",
+  "description": "The shape of a workflow. validate() checks everything this schema can't: step types and settings, the graph, and {{ }} references. See spec/format.md.",
+  "type": "object",
+  "required": ["id", "schemaVersion", "name", "nodes", "edges"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "schemaVersion": { "const": 1 },
+    "version": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "maxLength": 200 },
+    "description": { "type": "string", "maxLength": 2000 },
+    "settings": { "$ref": "#/$defs/settings" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" }, "maxItems": 500 },
+    "edges": { "type": "array", "items": { "$ref": "#/$defs/edge" } },
+    "requires": {
+      "description": "Features added after v1 that this definition uses; a runtime that doesn't know one refuses it. migrate() keeps it up to date. See spec/format.md.",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+      "uniqueItems": true
+    },
+    "layout": {
+      "description": "Sticky notes and groups on the canvas. The runtime ignores them.",
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "text", "x", "y"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "maxLength": 5000 },
+              "x": { "type": "number" },
+              "y": { "type": "number" },
+              "width": { "type": "number", "minimum": 0 },
+              "height": { "type": "number", "minimum": 0 },
+              "color": { "enum": ["yellow", "blue", "green", "pink", "gray"] }
+            }
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "nodes"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": { "type": "string", "maxLength": 200 },
+              "nodes": { "type": "array", "items": { "$ref": "#/$defs/stepId" } },
+              "color": { "enum": ["yellow", "blue", "green", "pink", "gray"] }
+            }
+          }
+        }
+      }
+    },
+    "tests": {
+      "description": "Saved test cases. Runs never read them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "input", "expect"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name": { "type": "string" },
+          "input": {},
+          "outcomes": { "type": "object", "additionalProperties": { "type": "string" } },
+          "pins": { "type": "object" },
+          "expect": {
+            "type": "object",
+            "properties": {
+              "status": { "enum": ["succeeded", "failed", "filtered"] },
+              "ran": { "type": "array", "items": { "$ref": "#/$defs/stepId" } },
+              "skipped": { "type": "array", "items": { "$ref": "#/$defs/stepId" } },
+              "outputs": { "type": "object" }
+            }
+          }
+        }
+      }
+    },
+    "meta": { "$ref": "#/$defs/meta" }
+  },
+  "$defs": {
+    "meta": {
+      "description": "Host metadata, kept as-is through every load and save.",
+      "type": "object"
+    },
+    "stepId": {
+      "description": "Readable, unique within the workflow, never reused; also the step's output namespace in {{ }}.",
+      "type": "string",
+      "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$",
+      "not": { "enum": ["vars", "run", "env", "secrets", "item", "index"] }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "timezone": { "type": "string", "description": "IANA time zone." },
+        "retries": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "activeSeconds": { "type": "number", "exclusiveMinimum": 0 },
+            "totalSeconds": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "errorPath": {
+          "type": "object",
+          "required": ["workflowId"],
+          "properties": { "workflowId": { "type": "string", "minLength": 1 } }
+        },
+        "calendar": {
+          "description": "The business calendar delays and timeouts in working hours or days count in: working days, hours and days off, or the name of a calendar the host keeps.",
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            {
+              "type": "object",
+              "properties": {
+                "timezone": { "type": "string", "description": "IANA time zone; defaults to the workflow's." },
+                "days": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1, "maximum": 7 }, "description": "1 (Monday) to 7 (Sunday); defaults to Monday to Friday." },
+                "hours": {
+                  "type": "object",
+                  "required": ["start", "end"],
+                  "properties": { "start": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" }, "end": { "type": "string", "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$" } }
+                },
+                "holidays": { "type": "array", "items": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" } }
+              }
+            }
+          ]
+        },
+        "flow": {
+          "description": "Flow control for production runs: priority, a throttle, debounce, batching and step limits. A key is a template over the trigger's output.",
+          "type": "object",
+          "properties": {
+            "priority": { "enum": ["low", "normal", "high"] },
+            "throttle": {
+              "type": "object",
+              "required": ["limit", "seconds"],
+              "properties": { "limit": { "type": "integer", "minimum": 1, "maximum": 100000 }, "seconds": { "type": "integer", "minimum": 1, "maximum": 86400 }, "key": { "type": "string" } }
+            },
+            "debounce": {
+              "type": "object",
+              "required": ["seconds"],
+              "properties": { "seconds": { "type": "integer", "minimum": 1, "maximum": 86400 }, "key": { "type": "string" } }
+            },
+            "batch": {
+              "type": "object",
+              "required": ["size", "seconds"],
+              "properties": { "size": { "type": "integer", "minimum": 2, "maximum": 1000 }, "seconds": { "type": "integer", "minimum": 1, "maximum": 86400 }, "key": { "type": "string" } }
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["limit", "seconds"],
+                "oneOf": [{ "required": ["connection"] }, { "required": ["provider"] }],
+                "properties": {
+                  "connection": { "type": "string", "minLength": 1 },
+                  "provider": { "type": "string", "minLength": 1 },
+                  "limit": { "type": "integer", "minimum": 1, "maximum": 100000 },
+                  "seconds": { "type": "integer", "minimum": 1, "maximum": 86400 }
+                }
+              }
+            }
+          }
+        },
+        "host": { "type": "object" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "settings"],
+      "properties": {
+        "id": { "$ref": "#/$defs/stepId" },
+        "type": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*(\\.[a-z][a-zA-Z0-9]*)+$" },
+        "name": { "type": "string", "maxLength": 200 },
+        "typeVersion": { "type": "integer", "minimum": 1 },
+        "settings": { "type": "object" },
+        "options": {
+          "type": "object",
+          "properties": {
+            "retries": { "type": "integer", "minimum": 0, "maximum": 10 },
+            "backoff": { "enum": ["exponential", "fixed"] },
+            "timeout": { "type": "number", "exclusiveMinimum": 0 },
+            "onError": { "enum": ["stop", "continue"] },
+            "notes": { "type": "string" }
+          }
+        },
+        "disabled": { "type": "boolean" },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "meta": { "$ref": "#/$defs/meta" }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "from", "to"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "from": { "$ref": "#/$defs/stepId" },
+        "to": { "$ref": "#/$defs/stepId" },
+        "port": {
+          "description": "The output on steps with more than one; omitted for the single 'out'. 'error', on any step but a trigger or one with no outputs such as End, is taken when the step fails for good.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "extends": "../site-kit/tsconfig.site.json",
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "@kraftwizard/site-kit": ["../site-kit/src/index.ts"],
+      "@kraftwizard/site-kit/routes": ["../site-kit/src/routes.ts"],
+      "@kraftwizard/site-kit/kit.css": ["../site-kit/src/styles/kit.css"],
+      "@kraftwizard/workflow-core": ["../workflow-core/src/index.ts"],
+      "@kraftwizard/workflow-core/runtime": ["../workflow-core/src/runtime-entry/index.ts"],
+      "@kraftwizard/workflow-core/ops": ["../workflow-core/src/ops/index.ts"],
+      "@kraftwizard/workflow-core/schema.json": ["../workflow-core/schema.json"],
+      "@kraftwizard/workflow-builder": ["../workflow-builder/src/index.ts"],
+      "@kraftwizard/forms-core": ["../core/src/index.ts"],
+      "@kraftwizard/forms-core/*": ["../core/src/*"],
+      "@kraftwizard/forms-components": ["../components/src/index.ts"],
+      "@kraftwizard/expressions": ["../expressions/src/index.ts"],
+      "@kraftwizard/sanitize-dompurify": ["../sanitize-dompurify/src/index.ts"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts", ".next/verify/types/**/*.ts"],
+  "exclude": ["node_modules", "__docs_samples__"]
+}

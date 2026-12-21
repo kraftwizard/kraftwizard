@@ -1,0 +1,117 @@
+{
+  "id": "wf_welcome",
+  "version": 3,
+  "name": "Send welcome email",
+  "description": "Greets every new signup and adds them to the newsletter if they opted in.",
+  "nodes": [
+    {
+      "id": "form",
+      "type": "trigger.form",
+      "name": "Form submitted",
+      "settings": {
+        "form": "signup"
+      },
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "wait",
+      "type": "logic.delay",
+      "name": "Wait 10 minutes",
+      "settings": {
+        "amount": 10,
+        "unit": "minutes"
+      },
+      "x": 0,
+      "y": 130
+    },
+    {
+      "id": "mail",
+      "type": "email.send",
+      "name": "Welcome email",
+      "settings": {
+        "to": "{{form.email}}",
+        "subject": "Welcome aboard, {{form.fullName | first}}",
+        "body": "Your account is ready. Here is how to get started…"
+      },
+      "x": 0,
+      "y": 260
+    },
+    {
+      "id": "optin",
+      "type": "logic.if",
+      "name": "Opted in?",
+      "settings": {
+        "logic": "all",
+        "conditions": [
+          {
+            "left": "{{form.newsletter}}",
+            "op": "eq",
+            "right": "true"
+          }
+        ]
+      },
+      "x": 0,
+      "y": 390
+    },
+    {
+      "id": "list",
+      "type": "http.request",
+      "name": "Add to newsletter",
+      "settings": {
+        "method": "POST",
+        "url": "https://api.mail.example/lists/news/members",
+        "headers": "Authorization: Bearer {{secrets.MAIL_KEY}}",
+        "body": "{\"email\":\"{{form.email}}\"}",
+        "timeout": 10
+      },
+      "x": -190,
+      "y": 540
+    },
+    {
+      "id": "end",
+      "type": "flow.end",
+      "name": "Done",
+      "settings": {
+        "status": "succeeded"
+      },
+      "x": 0,
+      "y": 690
+    }
+  ],
+  "edges": [
+    {
+      "id": "w1",
+      "from": "form",
+      "to": "wait"
+    },
+    {
+      "id": "w2",
+      "from": "wait",
+      "to": "mail"
+    },
+    {
+      "id": "w3",
+      "from": "mail",
+      "to": "optin"
+    },
+    {
+      "id": "w4",
+      "from": "optin",
+      "to": "list",
+      "port": "true"
+    },
+    {
+      "id": "w5",
+      "from": "optin",
+      "to": "end",
+      "port": "false"
+    },
+    {
+      "id": "w6",
+      "from": "list",
+      "to": "end"
+    }
+  ],
+  "schemaVersion": 2
+}

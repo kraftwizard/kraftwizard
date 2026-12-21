@@ -1,0 +1,456 @@
+{
+  "schema": {
+    "/": "type=\"object\" required=[\"id\",\"schemaVersion\",\"name\",\"nodes\",\"edges\"]",
+    "/properties/$schema": "type=\"string\"",
+    "/properties/id": "type=\"string\" minLength=1 maxLength=128",
+    "/properties/schemaVersion": "const=1",
+    "/properties/version": "type=\"integer\" minimum=1",
+    "/properties/name": "type=\"string\" maxLength=200",
+    "/properties/description": "type=\"string\" maxLength=2000",
+    "/properties/settings": "",
+    "/properties/nodes": "type=\"array\"",
+    "/properties/nodes/items": "",
+    "/properties/edges": "type=\"array\"",
+    "/properties/edges/items": "",
+    "/properties/requires": "type=\"array\"",
+    "/properties/requires/items": "type=\"string\" pattern=\"^[A-Za-z][A-Za-z0-9]*$\"",
+    "/properties/layout": "type=\"object\"",
+    "/properties/layout/properties/notes": "type=\"array\"",
+    "/properties/layout/properties/notes/items": "type=\"object\" required=[\"id\",\"text\",\"x\",\"y\"]",
+    "/properties/layout/properties/notes/items/properties/id": "type=\"string\" minLength=1",
+    "/properties/layout/properties/notes/items/properties/text": "type=\"string\" maxLength=5000",
+    "/properties/layout/properties/notes/items/properties/x": "type=\"number\"",
+    "/properties/layout/properties/notes/items/properties/y": "type=\"number\"",
+    "/properties/layout/properties/notes/items/properties/width": "type=\"number\" minimum=0",
+    "/properties/layout/properties/notes/items/properties/height": "type=\"number\" minimum=0",
+    "/properties/layout/properties/notes/items/properties/color": "enum=[\"yellow\",\"blue\",\"green\",\"pink\",\"gray\"]",
+    "/properties/layout/properties/groups": "type=\"array\"",
+    "/properties/layout/properties/groups/items": "type=\"object\" required=[\"id\",\"label\",\"nodes\"]",
+    "/properties/layout/properties/groups/items/properties/id": "type=\"string\" minLength=1",
+    "/properties/layout/properties/groups/items/properties/label": "type=\"string\" maxLength=200",
+    "/properties/layout/properties/groups/items/properties/nodes": "type=\"array\"",
+    "/properties/layout/properties/groups/items/properties/nodes/items": "",
+    "/properties/layout/properties/groups/items/properties/color": "enum=[\"yellow\",\"blue\",\"green\",\"pink\",\"gray\"]",
+    "/properties/tests": "type=\"array\"",
+    "/properties/tests/items": "type=\"object\" required=[\"id\",\"name\",\"input\",\"expect\"]",
+    "/properties/tests/items/properties/id": "type=\"string\" minLength=1",
+    "/properties/tests/items/properties/name": "type=\"string\"",
+    "/properties/tests/items/properties/input": "",
+    "/properties/tests/items/properties/outcomes": "type=\"object\" additionalProperties={\"type\":\"string\"}",
+    "/properties/tests/items/properties/outcomes/additionalProperties": "type=\"string\"",
+    "/properties/tests/items/properties/pins": "type=\"object\"",
+    "/properties/tests/items/properties/expect": "type=\"object\"",
+    "/properties/tests/items/properties/expect/properties/status": "enum=[\"succeeded\",\"failed\",\"filtered\"]",
+    "/properties/tests/items/properties/expect/properties/ran": "type=\"array\"",
+    "/properties/tests/items/properties/expect/properties/ran/items": "",
+    "/properties/tests/items/properties/expect/properties/skipped": "type=\"array\"",
+    "/properties/tests/items/properties/expect/properties/skipped/items": "",
+    "/properties/tests/items/properties/expect/properties/outputs": "type=\"object\"",
+    "/properties/meta": "",
+    "/$defs/meta": "type=\"object\"",
+    "/$defs/stepId": "type=\"string\" pattern=\"^[A-Za-z_][A-Za-z0-9_]{0,63}$\"",
+    "/$defs/stepId/not": "enum=[\"vars\",\"run\",\"env\",\"secrets\",\"item\",\"index\"]",
+    "/$defs/settings": "type=\"object\"",
+    "/$defs/settings/properties/timezone": "type=\"string\"",
+    "/$defs/settings/properties/retries": "type=\"integer\" minimum=0 maximum=10",
+    "/$defs/settings/properties/limits": "type=\"object\"",
+    "/$defs/settings/properties/limits/properties/activeSeconds": "type=\"number\"",
+    "/$defs/settings/properties/limits/properties/totalSeconds": "type=\"number\"",
+    "/$defs/settings/properties/errorPath": "type=\"object\" required=[\"workflowId\"]",
+    "/$defs/settings/properties/errorPath/properties/workflowId": "type=\"string\" minLength=1",
+    "/$defs/settings/properties/calendar": "",
+    "/$defs/settings/properties/calendar/oneOf/0": "type=\"string\" minLength=1",
+    "/$defs/settings/properties/calendar/oneOf/1": "type=\"object\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/timezone": "type=\"string\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/days": "type=\"array\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/days/items": "type=\"integer\" minimum=1 maximum=7",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/hours": "type=\"object\" required=[\"start\",\"end\"]",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/hours/properties/start": "type=\"string\" pattern=\"^([01]\\\\d|2[0-3]):[0-5]\\\\d$\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/hours/properties/end": "type=\"string\" pattern=\"^([01]\\\\d|2[0-3]):[0-5]\\\\d$\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/holidays": "type=\"array\"",
+    "/$defs/settings/properties/calendar/oneOf/1/properties/holidays/items": "type=\"string\" pattern=\"^\\\\d{4}-\\\\d{2}-\\\\d{2}$\"",
+    "/$defs/settings/properties/flow": "type=\"object\"",
+    "/$defs/settings/properties/flow/properties/priority": "enum=[\"low\",\"normal\",\"high\"]",
+    "/$defs/settings/properties/flow/properties/throttle": "type=\"object\" required=[\"limit\",\"seconds\"]",
+    "/$defs/settings/properties/flow/properties/throttle/properties/limit": "type=\"integer\" minimum=1 maximum=100000",
+    "/$defs/settings/properties/flow/properties/throttle/properties/seconds": "type=\"integer\" minimum=1 maximum=86400",
+    "/$defs/settings/properties/flow/properties/throttle/properties/key": "type=\"string\"",
+    "/$defs/settings/properties/flow/properties/debounce": "type=\"object\" required=[\"seconds\"]",
+    "/$defs/settings/properties/flow/properties/debounce/properties/seconds": "type=\"integer\" minimum=1 maximum=86400",
+    "/$defs/settings/properties/flow/properties/debounce/properties/key": "type=\"string\"",
+    "/$defs/settings/properties/flow/properties/batch": "type=\"object\" required=[\"size\",\"seconds\"]",
+    "/$defs/settings/properties/flow/properties/batch/properties/size": "type=\"integer\" minimum=2 maximum=1000",
+    "/$defs/settings/properties/flow/properties/batch/properties/seconds": "type=\"integer\" minimum=1 maximum=86400",
+    "/$defs/settings/properties/flow/properties/batch/properties/key": "type=\"string\"",
+    "/$defs/settings/properties/flow/properties/steps": "type=\"array\"",
+    "/$defs/settings/properties/flow/properties/steps/items": "type=\"object\" required=[\"limit\",\"seconds\"]",
+    "/$defs/settings/properties/flow/properties/steps/items/properties/connection": "type=\"string\" minLength=1",
+    "/$defs/settings/properties/flow/properties/steps/items/properties/provider": "type=\"string\" minLength=1",
+    "/$defs/settings/properties/flow/properties/steps/items/properties/limit": "type=\"integer\" minimum=1 maximum=100000",
+    "/$defs/settings/properties/flow/properties/steps/items/properties/seconds": "type=\"integer\" minimum=1 maximum=86400",
+    "/$defs/settings/properties/flow/properties/steps/items/oneOf/0": "required=[\"connection\"]",
+    "/$defs/settings/properties/flow/properties/steps/items/oneOf/1": "required=[\"provider\"]",
+    "/$defs/settings/properties/host": "type=\"object\"",
+    "/$defs/node": "type=\"object\" required=[\"id\",\"type\",\"settings\"]",
+    "/$defs/node/properties/id": "",
+    "/$defs/node/properties/type": "type=\"string\" pattern=\"^[a-z][a-zA-Z0-9]*(\\\\.[a-z][a-zA-Z0-9]*)+$\"",
+    "/$defs/node/properties/name": "type=\"string\" maxLength=200",
+    "/$defs/node/properties/typeVersion": "type=\"integer\" minimum=1",
+    "/$defs/node/properties/settings": "type=\"object\"",
+    "/$defs/node/properties/options": "type=\"object\"",
+    "/$defs/node/properties/options/properties/retries": "type=\"integer\" minimum=0 maximum=10",
+    "/$defs/node/properties/options/properties/backoff": "enum=[\"exponential\",\"fixed\"]",
+    "/$defs/node/properties/options/properties/timeout": "type=\"number\"",
+    "/$defs/node/properties/options/properties/onError": "enum=[\"stop\",\"continue\"]",
+    "/$defs/node/properties/options/properties/notes": "type=\"string\"",
+    "/$defs/node/properties/disabled": "type=\"boolean\"",
+    "/$defs/node/properties/x": "type=\"number\"",
+    "/$defs/node/properties/y": "type=\"number\"",
+    "/$defs/node/properties/meta": "",
+    "/$defs/edge": "type=\"object\" required=[\"id\",\"from\",\"to\"]",
+    "/$defs/edge/properties/id": "type=\"string\" minLength=1",
+    "/$defs/edge/properties/from": "",
+    "/$defs/edge/properties/to": "",
+    "/$defs/edge/properties/port": "type=\"string\" pattern=\"^[A-Za-z][A-Za-z0-9_]*$\""
+  },
+  "features": [
+    "approvalForms",
+    "approvalRules",
+    "businessCalendars",
+    "customCode",
+    "errorOutputs",
+    "flowControl",
+    "httpErrorChecks",
+    "mcpTools",
+    "parallelBranches",
+    "respondToCaller",
+    "startForms",
+    "subworkflows",
+    "switchConditions",
+    "whileLoops"
+  ],
+  "issueCodes": [
+    "approval.form",
+    "approval.rule",
+    "branch.none",
+    "branch.open",
+    "calendar.invalid",
+    "edge.dangling",
+    "edge.duplicate",
+    "edge.fanout",
+    "edge.fromEnd",
+    "edge.port",
+    "edge.self",
+    "edge.toTrigger",
+    "feature.unsupported",
+    "field.cron",
+    "field.option",
+    "field.range",
+    "field.required",
+    "field.type",
+    "flow.invalid",
+    "format.shape",
+    "format.version",
+    "graph.cycle",
+    "graph.unreachable",
+    "id.duplicate",
+    "id.invalid",
+    "id.reserved",
+    "id.shadowsFunction",
+    "layout.invalid",
+    "loop.body",
+    "loop.nested",
+    "parallel.join",
+    "parallel.loop",
+    "ref.loop",
+    "ref.order",
+    "ref.unknown",
+    "respond.step",
+    "secret.use",
+    "step.notAllowed",
+    "step.unknown",
+    "step.version",
+    "template.empty",
+    "template.function",
+    "template.pipe",
+    "template.syntax",
+    "template.unclosed",
+    "tests.invalid",
+    "trigger.form",
+    "trigger.many",
+    "trigger.none"
+  ],
+  "steps": {
+    "ai.classify": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "input:textarea",
+        "instructions:textarea",
+        "labels:text",
+        "output:select"
+      ]
+    },
+    "ai.extract": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "fields:textarea",
+        "input:textarea"
+      ]
+    },
+    "ai.summarize": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "input:textarea",
+        "length:select"
+      ]
+    },
+    "approval.request": {
+      "version": 1,
+      "settings": [
+        "approver:text",
+        "approvers:textarea",
+        "escalateAfter:number",
+        "escalateTo:text",
+        "form:decisionForm",
+        "links:switch",
+        "message:textarea",
+        "remindEvery:number",
+        "required:number",
+        "rule:select",
+        "timeout:number",
+        "timeoutUnit:select"
+      ]
+    },
+    "crm.create": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "fields:code",
+        "object:select",
+        "owner:text",
+        "pipeline:select",
+        "stage:select",
+        "title:text"
+      ]
+    },
+    "email.send": {
+      "version": 1,
+      "settings": [
+        "body:textarea",
+        "cc:text",
+        "replyTo:text",
+        "subject:text",
+        "to:text"
+      ]
+    },
+    "flow.end": {
+      "version": 1,
+      "settings": [
+        "message:text",
+        "status:select"
+      ]
+    },
+    "flow.subworkflow": {
+      "version": 1,
+      "settings": [
+        "input:textarea",
+        "timeout:number",
+        "version:text",
+        "wait:switch",
+        "workflow:select"
+      ]
+    },
+    "http.request": {
+      "version": 1,
+      "settings": [
+        "allowErrors:switch",
+        "auth:select",
+        "body:code",
+        "bodyType:select",
+        "connection:connection",
+        "errorWhen:text",
+        "headers:code",
+        "method:select",
+        "query:code",
+        "sendIdempotencyKey:switch",
+        "timeout:number",
+        "url:text"
+      ]
+    },
+    "logic.delay": {
+      "version": 1,
+      "settings": [
+        "amount:number",
+        "unit:select"
+      ]
+    },
+    "logic.filter": {
+      "version": 1,
+      "settings": [
+        "conditions:conditions",
+        "logic:select"
+      ]
+    },
+    "logic.if": {
+      "version": 1,
+      "settings": [
+        "conditions:conditions",
+        "logic:select"
+      ]
+    },
+    "logic.loop": {
+      "version": 1,
+      "settings": [
+        "cap:number",
+        "items:text",
+        "onItemError:select"
+      ]
+    },
+    "logic.merge": {
+      "version": 1,
+      "settings": [
+        "mode:select"
+      ]
+    },
+    "logic.switch": {
+      "version": 1,
+      "settings": [
+        "cases:textarea",
+        "mode:select",
+        "rules:cases",
+        "value:text"
+      ]
+    },
+    "logic.waitForEvent": {
+      "version": 1,
+      "settings": [
+        "event:select",
+        "matchKey:text",
+        "matchValue:text",
+        "timeout:number",
+        "unit:select"
+      ]
+    },
+    "logic.waitUntil": {
+      "version": 1,
+      "settings": [
+        "until:text"
+      ]
+    },
+    "logic.while": {
+      "version": 1,
+      "settings": [
+        "atCap:select",
+        "cap:number",
+        "conditions:conditions",
+        "logic:select",
+        "mode:select"
+      ]
+    },
+    "mcp.call": {
+      "version": 1,
+      "settings": [
+        "arguments:code",
+        "connection:connection",
+        "tool:text"
+      ]
+    },
+    "sheets.append": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "row:text",
+        "sheet:text",
+        "spreadsheet:select"
+      ]
+    },
+    "slack.message": {
+      "version": 1,
+      "settings": [
+        "channel:select",
+        "connection:connection",
+        "message:textarea",
+        "unfurl:switch"
+      ]
+    },
+    "task.create": {
+      "version": 1,
+      "settings": [
+        "assignee:text",
+        "connection:connection",
+        "due:text",
+        "notes:textarea",
+        "title:text"
+      ]
+    },
+    "trigger.email": {
+      "version": 1,
+      "settings": [
+        "address:text",
+        "subjectContains:text"
+      ]
+    },
+    "trigger.event": {
+      "version": 1,
+      "settings": [
+        "event:select"
+      ]
+    },
+    "trigger.form": {
+      "version": 1,
+      "settings": [
+        "form:select",
+        "skipTests:switch"
+      ]
+    },
+    "trigger.manual": {
+      "version": 1,
+      "settings": [
+        "form:decisionForm",
+        "inputs:textarea"
+      ]
+    },
+    "trigger.record": {
+      "version": 1,
+      "settings": [
+        "connection:connection",
+        "event:select",
+        "source:select"
+      ]
+    },
+    "trigger.schedule": {
+      "version": 1,
+      "settings": [
+        "cron:cron",
+        "timezone:select"
+      ]
+    },
+    "trigger.webhook": {
+      "version": 1,
+      "settings": [
+        "auth:select",
+        "method:select",
+        "path:text",
+        "respond:select",
+        "respondStep:select",
+        "respondTimeout:number"
+      ]
+    },
+    "util.set": {
+      "version": 1,
+      "settings": [
+        "name:text",
+        "value:text"
+      ]
+    },
+    "util.transform": {
+      "version": 1,
+      "settings": [
+        "mapping:code"
+      ]
+    }
+  }
+}

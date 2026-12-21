@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-29T07:53:39.550Z",
+  "via": "direct",
+  "node": "v22.23.2",
+  "platform": "darwin 25.6.0",
+  "cpus": 10,
+  "loadAverage": [
+    16.8,
+    14.9,
+    12.9
+  ],
+  "memoryGb": 16,
+  "server": "16.11 (Homebrew)",
+  "quick": false,
+  "results": [
+    {
+      "processes": 1,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 95722,
+      "runsPerSecond": 84,
+      "queueLockWaitsPerSample": 0
+    },
+    {
+      "processes": 2,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 51907,
+      "runsPerSecond": 154,
+      "queueLockWaitsPerSample": 0
+    },
+    {
+      "processes": 4,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 25932,
+      "runsPerSecond": 308,
+      "queueLockWaitsPerSample": 0
+    },
+    {
+      "processes": 8,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 17819,
+      "runsPerSecond": 449,
+      "queueLockWaitsPerSample": 0
+    },
+    {
+      "processes": 12,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 14215,
+      "runsPerSecond": 563,
+      "queueLockWaitsPerSample": 0
+    },
+    {
+      "processes": 16,
+      "stepMs": 50,
+      "runs": 8000,
+      "ms": 13502,
+      "runsPerSecond": 593,
+      "queueLockWaitsPerSample": 0
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+/*
+ * KraftWizard design tokens for the workflow builder, run list and inspector.
+ * Scoped to each component's root (`.kw-root`), never `:root`, so embedding
+ * the editor changes nothing else on the page (EMB-15). Override any
+ * `--kw-*` variable on `.kw-root` to theme it (EMB-13); `data-kw-theme` is
+ * `light`, `dark` or `inherit`: the editor sets it from the host page
+ * (G-23); the run list and inspector follow the system.
+ */
+.kw-root {
+  --kw-bg: #f6f5f2;
+  --kw-surface: #ffffff;
+  --kw-surface-2: #fbfaf8;
+  --kw-sunken: #f0eee9;
+  --kw-hover: #f3f1ec;
+  --kw-border: #e7e4dd;
+  --kw-border-strong: #d5d1c7;
+  --kw-text: #17151f;
+  --kw-text-2: #4a4757;
+  --kw-text-3: #6b6779;
+  --kw-ink: #17151f;
+  --kw-on-ink: #ffffff;
+  --kw-overlay: rgba(23, 21, 31, 0.4);
+
+  --kw-forms: #5b4cf0;
+  --kw-forms-strong: #4a3ad9;
+  --kw-forms-soft: #efedfe;
+  --kw-forms-line: #c9c3fb;
+  --kw-flow: #0d8a6e;
+  --kw-flow-strong: #0a7560;
+  --kw-flow-soft: #e2f4ee;
+  --kw-flow-line: #a9dccb;
+  --kw-spark: #ea5a24;
+  --kw-spark-soft: #fdebe3;
+
+  --kw-success: #13805b;
+  --kw-success-soft: #e3f4ec;
+  --kw-warning: #a86200;
+  --kw-warning-soft: #fdf1dc;
+  --kw-danger: #cc3434;
+  --kw-danger-soft: #fde8e8;
+  --kw-info: #2160d8;
+  --kw-info-soft: #e4ecfc;
+
+  --kw-shadow-xs: 0 1px 0 rgba(23, 21, 31, 0.04);
+  --kw-shadow-sm: 0 1px 2px rgba(23, 21, 31, 0.06), 0 1px 1px rgba(23, 21, 31, 0.04);
+  --kw-shadow-md: 0 6px 16px -6px rgba(23, 21, 31, 0.14), 0 2px 4px rgba(23, 21, 31, 0.05);
+  --kw-shadow-lg: 0 24px 48px -16px rgba(23, 21, 31, 0.24), 0 4px 10px rgba(23, 21, 31, 0.06);
+
+  --kw-code-bg: #121118;
+  --kw-code-border: #262432;
+  --kw-code-text: #e6e4ef;
+
+  color-scheme: light;
+  --kw-r-xs: 4px;
+  --kw-r-sm: 6px;
+  --kw-r-md: 8px;
+  --kw-r-lg: 12px;
+  --kw-r-xl: 16px;
+  --kw-font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --kw-font-ui: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --kw-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --kw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kw-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --kw-t-fast: 120ms;
+  --kw-t-med: 200ms;
+  --kw-t-slow: 320ms;
+  --kw-accent: var(--kw-flow);
+  --kw-accent-strong: var(--kw-flow-strong);
+  --kw-accent-soft: var(--kw-flow-soft);
+  --kw-accent-line: var(--kw-flow-line);
+  --kw-focus: 0 0 0 3px color-mix(in srgb, var(--kw-accent) 28%, transparent);
+  font: 400 13.5px/1.45 var(--kw-font-ui);
+  color: var(--kw-text);
+}
+
+@media (prefers-color-scheme: dark) {
+  .kw-root:not([data-kw-theme='light']) {
+    --kw-bg: #0d0c11; --kw-surface: #15141b; --kw-surface-2: #1a1921; --kw-sunken: #111016; --kw-hover: #1f1e27;
+    --kw-border: #282632; --kw-border-strong: #383543; --kw-text: #f3f2f7; --kw-text-2: #bab7c7; --kw-text-3: #918da1;
+    --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64);
+    --kw-forms: #8d82ff; --kw-forms-strong: #a59cff; --kw-forms-soft: rgba(141, 130, 255, 0.14); --kw-forms-line: rgba(141, 130, 255, 0.42);
+    --kw-flow: #3cc9a0; --kw-flow-strong: #5ad8b2; --kw-flow-soft: rgba(60, 201, 160, 0.13); --kw-flow-line: rgba(60, 201, 160, 0.4);
+    --kw-spark: #ff7a45; --kw-spark-soft: rgba(255, 122, 69, 0.14);
+    --kw-success: #3fca8f; --kw-success-soft: rgba(63, 202, 143, 0.13); --kw-warning: #f2b445; --kw-warning-soft: rgba(242, 180, 69, 0.13);
+    --kw-danger: #f27373; --kw-danger-soft: rgba(242, 115, 115, 0.13); --kw-info: #6aa2ff; --kw-info-soft: rgba(106, 162, 255, 0.13);
+    --kw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5); --kw-shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+    --kw-shadow-lg: 0 28px 56px -16px rgba(0, 0, 0, 0.75);
+    --kw-code-bg: #0b0a0f; --kw-code-border: #24222d;
+    color-scheme: dark;
+  }
+}
+
+.kw-root[data-kw-theme='dark'] {
+  --kw-bg: #0d0c11; --kw-surface: #15141b; --kw-surface-2: #1a1921; --kw-sunken: #111016; --kw-hover: #1f1e27;
+  --kw-border: #282632; --kw-border-strong: #383543; --kw-text: #f3f2f7; --kw-text-2: #bab7c7; --kw-text-3: #918da1;
+  --kw-ink: #f3f2f7; --kw-on-ink: #15141b; --kw-overlay: rgba(5, 4, 8, 0.64);
+  --kw-forms: #8d82ff; --kw-forms-strong: #a59cff; --kw-forms-soft: rgba(141, 130, 255, 0.14); --kw-forms-line: rgba(141, 130, 255, 0.42);
+  --kw-flow: #3cc9a0; --kw-flow-strong: #5ad8b2; --kw-flow-soft: rgba(60, 201, 160, 0.13); --kw-flow-line: rgba(60, 201, 160, 0.4);
+  --kw-spark: #ff7a45; --kw-spark-soft: rgba(255, 122, 69, 0.14);
+  --kw-success: #3fca8f; --kw-success-soft: rgba(63, 202, 143, 0.13); --kw-warning: #f2b445; --kw-warning-soft: rgba(242, 180, 69, 0.13);
+  --kw-danger: #f27373; --kw-danger-soft: rgba(242, 115, 115, 0.13); --kw-info: #6aa2ff; --kw-info-soft: rgba(106, 162, 255, 0.13);
+  --kw-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5); --kw-shadow-md: 0 8px 20px -8px rgba(0, 0, 0, 0.6);
+  --kw-shadow-lg: 0 28px 56px -16px rgba(0, 0, 0, 0.75);
+  --kw-code-bg: #0b0a0f; --kw-code-border: #24222d;
+  color-scheme: dark;
+}
+
+/* A host accent (the accent prop): its shades follow it, in light and dark (EMB-13). */
+.kw-root[data-kw-accent] {
+  --kw-accent-strong: color-mix(in srgb, var(--kw-accent) 82%, #000);
+  --kw-accent-soft: color-mix(in srgb, var(--kw-accent) 13%, transparent);
+  --kw-accent-line: color-mix(in srgb, var(--kw-accent) 40%, transparent);
+}

@@ -1,0 +1,31 @@
+/** The tests strings, loaded with the code that shows them (see `addMessages`). */
+export const testsMessages = {
+  en: {
+    "tc.title": "Saved tests",
+    "tc.intro": "Each saved test runs the workflow with its input and checks that the same steps run and the run ends the same way.",
+    "tc.save": "Save the last test run",
+    "tc.saveHint": "Run a test first, then save it here.",
+    "tc.run": "Run all",
+    "tc.running": "Running…",
+    "tc.none": "No saved tests yet.",
+    "tc.pass": "Passes",
+    "tc.fail": "Fails",
+    "tc.caseName": "Test name",
+    "tc.delete": "Delete {name}",
+    "tc.required": "Publishing needs every saved test to pass.",
+  },
+  es: {
+    "tc.title": "Pruebas guardadas",
+    "tc.intro": "Cada prueba guardada ejecuta el flujo con sus datos y comprueba que se ejecutan los mismos pasos y que termina igual.",
+    "tc.save": "Guardar la última prueba",
+    "tc.saveHint": "Ejecuta antes una prueba y guárdala aquí.",
+    "tc.run": "Ejecutar todas",
+    "tc.running": "Ejecutando…",
+    "tc.none": "Aún no hay pruebas guardadas.",
+    "tc.pass": "Pasa",
+    "tc.fail": "Falla",
+    "tc.caseName": "Nombre de la prueba",
+    "tc.delete": "Borrar {name}",
+    "tc.required": "Para publicar, todas las pruebas guardadas deben pasar.",
+  },
+};

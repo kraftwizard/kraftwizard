@@ -1,0 +1,125 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+# Nothing by default: each job asks for what it needs. The token used to have
+# write and OIDC permissions in every step, including the ones that install
+# and run third-party code.
+permissions: {}
+
+jobs:
+  # The whole CI suite — typecheck, lint, unit and time-zone tests, the React
+  # matrix, Playwright and packaging — must pass before anything publishes.
+  # Release used to build and publish without running any of it, so a red main
+  # could reach npm, where a version can never be reused.
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  # The one build: packed into tarballs, checked, and kept for the release job,
+  # which publishes those files and builds nothing. A job with no write
+  # permission and no secrets: the smoke test installs fresh third-party
+  # packages (Next.js, Vite) and runs their install scripts.
+  verify:
+    name: Verify packaging
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      # Every published package's tarball, with its SHA-512 in manifest.json.
+      - name: Pack
+        run: node scripts/release-tarballs.mjs pack release-tarballs
+
+      # A release that skips these can ship a tarball that installs but does
+      # not work, which is unfixable: npm versions burn permanently and the
+      # unpublish window is 72 hours.
+      - name: Tarball contents, type resolution, consumer builds
+        run: |
+          npm run pack:check
+          npm run attw
+          npm run types:check
+          npm run smoke
+
+      # Packing again gives the same bytes: nothing the checks ran changed what ships.
+      - name: The checked tarballs are the packed ones
+        run: node scripts/release-tarballs.mjs verify release-tarballs
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-tarballs
+          path: release-tarballs/
+          retention-days: 7
+          if-no-files-found: error
+
+  # The only job that can write to the repository, mint an OIDC token or use
+  # the npm token. It builds nothing: it publishes the tarballs the verify job
+  # checked, after checking their hashes. It installs from the lockfile only
+  # for Changesets, without running lifecycle scripts, and keeps no git
+  # credentials on disk.
+  release:
+    name: Version or publish
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      # Required for npm provenance. Without it, `publishConfig.provenance:
+      # true` fails the publish rather than silently skipping the attestation.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          # Changesets reads history to work out what changed.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      # For Changesets' version step: nothing here builds or runs install scripts.
+      - run: npm ci --ignore-scripts
+
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-tarballs
+          path: release-tarballs
+
+      # Opens (or updates) a "Version Packages" PR when changesets are pending.
+      # Publishes when that PR is merged and no changesets remain.
+      - name: Create release PR or publish
+        uses: changesets/action@e0145edc7d9d8679003495b11f87bd8ef63c0cba # v1.5.3
+        with:
+          # The root script, which also refreshes the lockfile for the new versions.
+          version: npm run version
+          publish: node scripts/release-tarballs.mjs publish release-tarballs
+          commit: 'chore: version packages'
+          title: 'chore: version packages'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+          npm_config_ignore_scripts: 'true'

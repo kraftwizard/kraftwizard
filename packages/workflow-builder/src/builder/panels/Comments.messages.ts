@@ -1,0 +1,33 @@
+/** The comments panel's strings, loaded with it (see `addMessages`). */
+export const commentsMessages = {
+  en: {
+    "cm.title": "Comments",
+    "cm.on": "On “{name}”",
+    "cm.onWorkflow": "On the {workflow}",
+    "cm.all": "All comments",
+    "cm.add": "Add a comment",
+    "cm.post": "Comment",
+    "cm.reply": "Reply",
+    "cm.replyTo": "Reply to {name}",
+    "cm.resolve": "Resolve",
+    "cm.reopen": "Reopen",
+    "cm.resolved": "Resolved",
+    "cm.none": "No comments yet.",
+    "cm.ph": "Ask a question or leave a note for the others…",
+  },
+  es: {
+    "cm.title": "Comentarios",
+    "cm.on": "En «{name}»",
+    "cm.onWorkflow": "En el {workflow}",
+    "cm.all": "Todos los comentarios",
+    "cm.add": "Añadir un comentario",
+    "cm.post": "Comentar",
+    "cm.reply": "Responder",
+    "cm.replyTo": "Responder a {name}",
+    "cm.resolve": "Resolver",
+    "cm.reopen": "Reabrir",
+    "cm.resolved": "Resuelto",
+    "cm.none": "Aún no hay comentarios.",
+    "cm.ph": "Haz una pregunta o deja una nota para los demás…",
+  },
+};

@@ -1,0 +1,1970 @@
+/* No `@tailwind base` and no `@tailwind components`.
+
+   With preflight off, `base` emitted only Tailwind's `--tw-*` defaults — on
+   `*, ::before, ::after`, every element of the host page. In a Tailwind v4
+   app, whose utilities sit in a cascade layer, those unlayered resets beat the
+   host's own `shadow-*` and `translate-*`. `components` emitted only
+   `.container`. The defaults the utilities need are declared below, inside
+   the form root; utilities are scoped there too (see `important` in
+   tailwind.config.js). Every selector in the built file is KraftWizard's own,
+   and `src/test/stylesheet.test.ts` fails on any that is not. */
+
+/* Tailwind's per-element defaults for the variables its transform, ring,
+   shadow and filter utilities read. A utility that reads one with no value
+   set is invalid as a whole, so they must exist — but only here. Zero
+   specificity, so any utility still overrides them. */
+:where(.kwf-root) *,
+:where(.kwf-root) ::before,
+:where(.kwf-root) ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+/* The one preflight rule the `before:` and `after:` variants depend on. They
+   set `content: var(--tw-content)`; with no value the declaration is invalid
+   and the pseudo-element is never generated. */
+:where(.kwf-root) ::before,
+:where(.kwf-root) ::after {
+  --tw-content: '';
+}
+
+/* Preflight's border reset, for KraftWizard's own elements only. `border`
+   sets a width and nothing else, so without it a text input kept the
+   browser's `inset` style, darker on its top and left than on its bottom and
+   right, a button its `outset`, and a <div> drew no border at all. A host's
+   own elements inside the form, a custom field's or an HTML block's, keep
+   theirs. Zero specificity, so every rule and utility still sets its own. */
+:where(.kwf-root [class*='kwf-']) {
+  border-width: 0;
+  border-style: solid;
+}
+
+/* The rest of preflight's reset for controls, on our own only: a button with
+   no background of its own (a table's or a list's Add row) took the browser's
+   grey, under purple text, and controls took the browser's font. */
+:where(.kwf-root :is(button, input, select, textarea)[class*='kwf-']) {
+  font-family: inherit;
+}
+
+:where(.kwf-root button[class*='kwf-']) {
+  color: inherit;
+  background-color: transparent;
+  background-image: none;
+}
+
+/* NOTE: `@tailwind utilities` is emitted at the BOTTOM of this file, not here.
+   The component rules below are plain CSS at the same specificity as a
+   utility, so whichever comes last in the stylesheet wins. With utilities
+   injected up here, `.kwf-input`'s `@apply px-3` overrode every `pl-10` a
+   component set alongside it — the search field's icon sat on top of its own
+   placeholder text, and every similar override silently did nothing.
+
+   Wrapping the rules in `@layer components` would also fix the cascade, but
+   Tailwind only emits layered CSS whose selectors it finds in the content
+   globs, which would drop any class this library composes at runtime. */
+
+/* ========================================
+   KraftWizard Component Base Styles
+   ======================================== */
+
+.kwf-field {
+  @apply mb-4;
+}
+
+/* In a container row the gap spaces the cells; a field's own bottom margin
+   only pushed it out of line with its neighbours. */
+.kwf-container-cell > .kwf-field {
+  @apply mb-0;
+}
+
+
+/* ========================================
+   Design mode
+   ========================================
+   The builder canvas renders the real components so what you design is what
+   ships. Their controls are made pointer-inert here so clicks reach the
+   builder's selection chrome instead of, say, opening a date picker. Elements
+   the builder itself adds opt back in with .kwf-design-interactive. */
+
+.kwf-design-mode :is(input, select, textarea, button, a, [contenteditable], canvas) {
+  pointer-events: none;
+}
+
+.kwf-design-mode .kwf-design-interactive,
+.kwf-design-mode .kwf-design-interactive :is(input, select, textarea, button, a) {
+  pointer-events: auto;
+}
+
+/* NOTE: keeping design-time controls out of the tab order needs `tabindex`,
+   which is an HTML attribute and cannot be set from CSS. The canvas decorator
+   applies `inert` to the rendered field instead. */
+
+/* ========================================
+   Form Row Layout Styles
+   ======================================== */
+
+.kwf-form-row {
+  @apply flex flex-wrap gap-4 items-start mb-4;
+}
+
+.kwf-form-row-auto {
+  @apply block mb-4;
+}
+
+/* The Submit button <KraftForm> draws when the schema has none. */
+.kwf-form-submit {
+  @apply block mb-4;
+}
+
+/* An inline-label control beside stacked-label fields: drop it by the
+   label's height (20px line + 4px gap) and centre it in the input band
+   (42px), so it lines up with the inputs rather than their labels. */
+.kwf-form-cell--align-control .kwf-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: content-box;
+  padding-top: var(--kwf-label-offset, 1.5rem);
+  min-height: var(--kwf-control-height, 2.625rem);
+}
+
+.kwf-form-row > .kwf-field {
+  @apply mb-0;
+}
+
+/* Fields side by side stack where their row is narrow: a phone, a sidebar,
+   a half-width panel. The row measures itself, so a narrow panel on a wide
+   page stacks too. Each cell's span reads --kwf-cell-span (core's layout),
+   falling back to its own when no stylesheet sets it. */
+.kwf-form-row,
+.kwf-container-row {
+  container-type: inline-size;
+}
+
+@container (max-width: 30rem) {
+  .kwf-form-row > * {
+    --kwf-cell-span: 12;
+  }
+
+  .kwf-container-row > .kwf-container-cell {
+    --kwf-cell-flex: 0 0 100%;
+  }
+
+  /* A checkbox or switch lined up with its neighbour's input sits under its
+     own label once stacked: no offset for a label beside it. */
+  .kwf-form-cell--align-control .kwf-field {
+    padding-top: 0;
+    min-height: 0;
+  }
+}
+
+.kwf-label {
+  @apply block mb-1 text-sm font-medium text-kwf-text;
+}
+
+.kwf-label-required::after {
+  content: ' *';
+  @apply text-kwf-error-text;
+}
+
+/* Label plus the designer's optional tooltip icon, on one line. */
+/* A fixed prefix inside an input group (calling code, URL scheme). */
+.kwf-input-adornment {
+  @apply inline-flex items-center px-3 text-sm text-kwf-text-secondary bg-kwf-surface border border-kwf-control-border whitespace-nowrap;
+}
+
+/* A controlled document's details, above and below the form. */
+.kwf-document-header {
+  @apply mb-4 pb-2 border-b border-kwf-border;
+}
+
+.kwf-document-title {
+  @apply text-lg font-semibold text-kwf-text;
+}
+
+.kwf-document-facts,
+.kwf-document-footer {
+  @apply text-sm text-kwf-text-secondary;
+}
+
+.kwf-document-footer {
+  @apply mt-4 pt-2 border-t border-kwf-border;
+}
+
+/* A worked-out value: read, not filled in. */
+.kwf-output {
+  @apply block min-h-[2.5rem] py-2 text-base font-medium text-kwf-text tabular-nums border-b border-kwf-border;
+}
+
+.kwf-output-unit {
+  @apply font-normal text-kwf-text-secondary;
+}
+
+/* Calendar grid shared by the date pickers. Its buttons set their own
+   background: without Preflight a button keeps the browser's face, a grey
+   that took the today cell's text below AA in dark mode. */
+.kwf-calendar-nav {
+  @apply p-1 rounded text-kwf-text bg-transparent hover:bg-kwf-surface transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kwf-primary;
+}
+
+.kwf-calendar-select {
+  @apply py-0.5 ps-1 pe-0 text-sm font-medium text-kwf-text bg-kwf-background border border-transparent rounded cursor-pointer hover:border-kwf-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kwf-primary;
+}
+
+.kwf-calendar-grid {
+  @apply border-collapse;
+}
+
+.kwf-calendar-weekday {
+  @apply w-9 pb-1 text-center text-xs font-normal text-kwf-text-secondary;
+}
+
+.kwf-calendar-day {
+  @apply w-9 h-9 text-sm rounded-kwf text-kwf-text bg-transparent transition-colors hover:bg-kwf-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kwf-primary disabled:text-kwf-text-disabled disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed;
+}
+
+.kwf-calendar-day.kwf-today {
+  @apply font-semibold text-kwf-primary;
+}
+
+.kwf-calendar-day.kwf-in-range {
+  @apply bg-kwf-primary/10 rounded-none;
+}
+
+.kwf-calendar-day.kwf-selected {
+  @apply bg-kwf-primary-solid text-kwf-on-primary hover:bg-kwf-primary-solid-hover;
+}
+
+.kwf-time-part {
+  @apply flex flex-col gap-1;
+}
+
+.kwf-time-part-label {
+  @apply text-xs text-kwf-text-secondary;
+}
+
+.kwf-rating-on {
+  fill: var(--kwf-rating, #f5a524);
+  stroke: var(--kwf-rating, #f5a524);
+}
+
+.kwf-rating-half {
+  fill: color-mix(in srgb, var(--kwf-rating, #f5a524) 50%, transparent);
+  stroke: var(--kwf-rating, #f5a524);
+}
+
+/* Visually hidden, still focusable and announced. */
+/* Icon-only buttons — remove, clear, move, show — are at least 24 × 24 px
+   to hit (WCAG 2.5.8). Some were 12 to 20. */
+.kwf-icon-btn,
+.kwf-daterange-clear,
+.kwf-datetime-clear,
+.kwf-date-clear,
+.kwf-multiselect-chip-remove,
+.kwf-multiselect-clear,
+.kwf-repeater-btn,
+.kwf-table-reorder-btn,
+.kwf-table-delete-btn,
+.kwf-info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+}
+
+.kwf-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The Tooltip field's trigger is a button for keyboard and touch users,
+   drawn as the bare icon it always was. Preflight is off, so the browser's
+   button chrome has to go here. */
+.kwf-tooltip-trigger {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  border-radius: 9999px;
+}
+
+.kwf-tooltip-trigger:focus-visible {
+  @apply outline-none ring-2 ring-kwf-primary;
+}
+
+.kwf-qrcode-placeholder {
+  @apply flex items-center justify-center rounded-kwf bg-kwf-surface text-kwf-text-secondary text-sm border border-dashed border-kwf-border;
+}
+
+/* A value the code cannot hold: a sentence where the code would be. */
+.kwf-qrcode-too-long {
+  @apply p-3 text-center text-xs text-kwf-error-text border-kwf-error;
+}
+
+.kwf-error-dot {
+  @apply inline-block w-2 h-2 rounded-full bg-kwf-error;
+}
+
+.kwf-modal-design {
+  @apply border border-kwf-border rounded-kwf bg-kwf-background shadow-kwf;
+}
+
+.kwf-char-counter {
+  @apply mt-1 text-end text-xs text-kwf-text-secondary tabular-nums;
+}
+
+.kwf-label-row {
+  @apply flex items-center gap-1 mb-1;
+}
+
+.kwf-label-row .kwf-label {
+  @apply mb-0;
+}
+
+.kwf-info-tip {
+  @apply inline-flex items-center justify-center w-5 h-5 rounded-full text-kwf-text-secondary hover:text-kwf-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kwf-primary;
+}
+
+.kwf-tooltip-content {
+  @apply z-50 max-w-xs rounded-kwf px-2.5 py-1.5 text-xs leading-snug bg-kwf-text text-kwf-background shadow-kwf;
+}
+
+.kwf-tooltip-arrow {
+  @apply fill-kwf-text;
+}
+
+/* Field sizes (the designer's Size setting). Medium is the default styling. */
+.kwf-size-sm .kwf-input,
+.kwf-size-sm .kwf-select-trigger {
+  @apply px-2.5 py-1 text-sm;
+}
+
+.kwf-size-lg .kwf-input,
+.kwf-size-lg .kwf-select-trigger {
+  @apply px-4 py-3 text-lg;
+}
+
+.kwf-size-sm .kwf-label {
+  @apply text-xs;
+}
+
+.kwf-size-lg .kwf-label {
+  @apply text-base;
+}
+
+.kwf-input {
+  @apply w-full px-3 py-2 text-base text-kwf-text bg-kwf-background border border-kwf-control-border rounded-kwf outline-none transition-all duration-200;
+}
+
+.kwf-input::placeholder {
+  @apply text-kwf-text-placeholder;
+}
+
+.kwf-input:hover:not(:disabled) {
+  @apply border-kwf-text-secondary;
+}
+
+.kwf-input:focus {
+  @apply border-kwf-primary ring-1 ring-kwf-primary;
+}
+
+.kwf-input:disabled {
+  @apply bg-kwf-surface text-kwf-disabled cursor-not-allowed;
+}
+
+.kwf-input-error {
+  @apply border-kwf-error;
+}
+
+.kwf-input-error:focus {
+  @apply border-kwf-error ring-kwf-error;
+}
+
+.kwf-error-message {
+  @apply mt-1 text-sm text-kwf-error-text;
+}
+
+.kwf-helper-text {
+  @apply mt-1 text-sm text-kwf-text-secondary;
+}
+
+.kwf-disabled {
+  @apply opacity-60 cursor-not-allowed pointer-events-none;
+}
+
+.kwf-error {
+  @apply border-kwf-error;
+}
+
+/* ========================================
+   Signature Field Styles
+   ======================================== */
+
+.kwf-signature-field {
+  @apply relative;
+}
+
+/* Hugs the pad rather than spanning the column, so the frame and the drawing
+   area are the same shape. */
+.kwf-signature-canvas-wrapper {
+  @apply relative border border-kwf-border rounded-kwf overflow-hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.kwf-signature-canvas {
+  @apply block cursor-crosshair;
+  background: var(--kwf-signature-paper, #ffffff);
+}
+
+.kwf-signature-actions {
+  @apply mt-2 flex gap-2;
+}
+
+.kwf-signature-clear-btn {
+  @apply px-3 py-1 text-sm bg-kwf-surface border border-kwf-border rounded hover:bg-kwf-background transition-colors;
+}
+
+/* ========================================
+   Matrix Field Styles
+   ======================================== */
+
+.kwf-matrix-field {
+  @apply relative;
+}
+
+.kwf-matrix-wrapper {
+  @apply overflow-x-auto;
+}
+
+.kwf-matrix-table {
+  @apply w-full border-collapse;
+}
+
+.kwf-matrix-header-cell {
+  @apply px-3 py-2 text-sm font-medium text-kwf-text bg-kwf-surface border border-kwf-border text-center;
+}
+
+.kwf-matrix-row-header {
+  @apply px-3 py-2 text-sm font-medium text-kwf-text bg-kwf-surface border border-kwf-border text-start whitespace-nowrap;
+}
+
+.kwf-matrix-cell {
+  @apply px-3 py-2 text-center border border-kwf-border;
+}
+
+.kwf-matrix-radio,
+.kwf-matrix-checkbox {
+  @apply w-4 h-4 accent-kwf-primary cursor-pointer;
+}
+
+.kwf-matrix-input,
+.kwf-matrix-select {
+  @apply w-full px-2 py-1 text-sm border border-kwf-control-border rounded;
+}
+
+/* ========================================
+   Table Field Styles
+   ======================================== */
+
+.kwf-table-field {
+  @apply relative;
+}
+
+.kwf-table-wrapper {
+  @apply overflow-x-auto;
+}
+
+.kwf-table {
+  @apply w-full border-collapse;
+}
+
+.kwf-table-header-cell {
+  @apply px-3 py-2 text-sm font-medium text-kwf-text bg-kwf-surface border border-kwf-border text-start;
+}
+
+.kwf-table-row {
+  @apply hover:bg-kwf-surface/50 transition-colors;
+}
+
+.kwf-table-cell {
+  @apply px-3 py-2 border border-kwf-border;
+}
+
+.kwf-table-input,
+.kwf-table-select {
+  @apply w-full px-2 py-1 text-sm bg-transparent border border-transparent rounded hover:border-kwf-border focus:border-kwf-primary focus:outline-none transition-colors;
+}
+
+.kwf-table-checkbox {
+  @apply w-4 h-4 accent-kwf-primary cursor-pointer;
+}
+
+.kwf-table-delete-btn {
+  @apply w-6 h-6 text-kwf-text-secondary hover:text-kwf-error-text hover:bg-kwf-error/10 rounded transition-colors;
+}
+
+.kwf-table-reorder-btn {
+  @apply w-6 h-6 text-kwf-text-secondary hover:text-kwf-text hover:bg-kwf-surface rounded transition-colors;
+}
+
+.kwf-table-add-btn {
+  @apply mt-2 px-3 py-1.5 text-sm text-kwf-primary border border-dashed border-kwf-primary rounded hover:bg-kwf-primary/10 transition-colors;
+}
+
+/* A worksheet: ruled, preset cells read as text, worked-out ones as results,
+   and a cell to fill in looks like one. `border` sets no style without a
+   reset, so without this no line is drawn. */
+.kwf-table-worksheet th,
+.kwf-table-worksheet td {
+  border-style: solid;
+}
+
+.kwf-table-worksheet .kwf-table-input,
+.kwf-table-worksheet .kwf-table-select {
+  @apply border-kwf-control-border;
+  border-style: solid;
+}
+
+.kwf-table-group-cell {
+  @apply text-center;
+}
+
+.kwf-table-cell-fixed {
+  @apply text-sm font-normal text-kwf-text bg-kwf-surface/50 text-start;
+}
+
+.kwf-table-output {
+  @apply block text-sm font-medium text-kwf-text tabular-nums;
+}
+
+.kwf-table-unit {
+  @apply font-normal text-kwf-text-secondary;
+}
+
+.kwf-table-cell-error {
+  @apply block mt-1 text-xs text-kwf-error-text;
+}
+
+.kwf-table-input[aria-invalid='true'],
+.kwf-table-select[aria-invalid='true'] {
+  @apply border-kwf-error;
+}
+
+.kwf-table-total-row {
+  @apply bg-kwf-surface;
+}
+
+.kwf-table-total-label {
+  @apply text-sm font-semibold text-kwf-text text-end;
+}
+
+.kwf-table-total {
+  @apply text-sm font-semibold text-kwf-text tabular-nums;
+}
+
+/* On a narrow form, whatever the window's width, a row is a card of labelled
+   cells: thirteen readings don't fit across a phone, and sideways scrolling
+   hides the column a reading goes in. */
+.kwf-table-wrapper-worksheet {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  .kwf-table-worksheet thead {
+    @apply sr-only;
+  }
+
+  .kwf-table-worksheet,
+  .kwf-table-worksheet tbody,
+  .kwf-table-worksheet tfoot,
+  .kwf-table-worksheet tr {
+    display: block;
+  }
+
+  .kwf-table-worksheet tr {
+    @apply mb-3 border border-kwf-border rounded;
+  }
+
+  .kwf-table-worksheet tbody th,
+  .kwf-table-worksheet tbody td,
+  .kwf-table-worksheet tfoot th,
+  .kwf-table-worksheet tfoot td {
+    @apply flex items-center justify-between gap-3 border-0 border-b border-kwf-border text-start;
+  }
+
+  .kwf-table-worksheet [data-label]::before {
+    content: attr(data-label);
+    @apply shrink-0 text-sm text-kwf-text-secondary;
+  }
+
+  .kwf-table-worksheet .kwf-table-input,
+  .kwf-table-worksheet .kwf-table-select {
+    @apply max-w-[60%] border-kwf-border text-end;
+  }
+
+  .kwf-table-worksheet .kwf-table-cell-error {
+    @apply mt-0;
+  }
+
+  .kwf-table-worksheet tfoot td:empty {
+    display: none;
+  }
+}
+
+/* ========================================
+   Repeater Field Styles
+   ======================================== */
+
+.kwf-repeater-field {
+  @apply relative;
+}
+
+.kwf-repeater-items {
+  @apply space-y-3;
+}
+
+.kwf-repeater-item {
+  @apply border border-kwf-border rounded-lg overflow-hidden;
+}
+
+.kwf-repeater-item-header {
+  @apply flex items-center justify-between px-3 py-2 bg-kwf-surface;
+}
+
+.kwf-repeater-item-title {
+  @apply text-sm font-medium text-kwf-text;
+}
+
+.kwf-repeater-item-actions {
+  @apply flex items-center gap-1;
+}
+
+.kwf-repeater-btn {
+  @apply w-7 h-7 flex items-center justify-center text-kwf-text-secondary hover:text-kwf-text hover:bg-kwf-background rounded transition-colors;
+}
+
+.kwf-repeater-delete-btn {
+  @apply w-7 h-7 flex items-center justify-center text-kwf-text-secondary hover:text-kwf-error-text hover:bg-kwf-error/10 rounded transition-colors text-lg;
+}
+
+.kwf-repeater-item-content {
+  @apply p-3;
+}
+
+.kwf-repeater-add-btn {
+  @apply mt-3 w-full py-2 text-sm text-kwf-primary border border-dashed border-kwf-primary rounded-lg hover:bg-kwf-primary/10 transition-colors;
+}
+
+/* ========================================
+   Rich Text Field Styles
+   ======================================== */
+
+.kwf-richtext-field {
+  @apply relative;
+}
+
+.kwf-richtext-container {
+  @apply rounded-lg overflow-hidden;
+  border: 1px solid var(--kwf-border, rgba(0, 0, 0, 0.15));
+  background: var(--kwf-background, #ffffff);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  outline: none;
+}
+
+.kwf-richtext-container:hover {
+  outline: none;
+}
+
+.kwf-richtext-focused {
+  border-color: var(--kwf-primary, #6844e6);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.kwf-richtext-toolbar {
+  @apply flex flex-wrap items-center gap-0.5;
+  padding: 6px 8px;
+  min-height: 40px;
+  background: var(--kwf-surface, #f1f5f9);
+  border-bottom: 1px solid var(--kwf-border, rgba(0, 0, 0, 0.1));
+}
+
+.kwf-richtext-toolbar-btn {
+  @apply flex items-center justify-center rounded transition-colors;
+  width: 32px;
+  height: 32px;
+  color: var(--kwf-text-secondary, #64748b);
+}
+
+/* Keyboard focus shows. The buttons had `outline: none` and nothing in its
+   place, so a keyboard user could not tell which one they were on. */
+.kwf-richtext-toolbar-btn:focus {
+  outline: none;
+}
+
+.kwf-richtext-toolbar-btn:focus-visible {
+  outline: 2px solid var(--kwf-primary, #2563eb);
+  outline-offset: 1px;
+}
+
+.kwf-richtext-toolbar-btn[aria-pressed='true'] {
+  color: var(--kwf-primary, #2563eb);
+  background: var(--kwf-background, #ffffff);
+}
+
+/* The address a link or image tool asks for, in the toolbar. */
+.kwf-richtext-ask {
+  @apply flex flex-wrap items-center gap-2;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--kwf-border, rgba(0, 0, 0, 0.1));
+}
+
+.kwf-richtext-ask .kwf-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.kwf-richtext-toolbar-btn:hover:not(:disabled) {
+  color: var(--kwf-text, #0f172a);
+  background: var(--kwf-background, rgba(255, 255, 255, 0.9));
+}
+
+.kwf-richtext-toolbar-btn:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.kwf-richtext-toolbar-icon {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.kwf-richtext-toolbar-divider {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: var(--kwf-border, rgba(0, 0, 0, 0.15));
+}
+
+.kwf-richtext-editor {
+  @apply min-h-[150px] overflow-y-auto;
+  padding: 12px 14px;
+  color: var(--kwf-text, #0f172a);
+  background: var(--kwf-background, #ffffff);
+  line-height: 1.6;
+  outline: none;
+}
+
+.kwf-richtext-editor:hover,
+.kwf-richtext-editor:focus {
+  outline: none;
+}
+
+.kwf-richtext-editor[data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  @apply text-kwf-text-placeholder;
+}
+
+.kwf-richtext-editor p {
+  margin: 0 0 0.5em;
+}
+
+.kwf-richtext-editor p:last-child {
+  margin-bottom: 0;
+}
+
+.kwf-richtext-editor blockquote {
+  margin: 0.5em 0;
+  padding-inline-start: 1em;
+  border-inline-start: 4px solid var(--kwf-border, rgba(0, 0, 0, 0.2));
+  color: var(--kwf-text-secondary, #64748b);
+}
+
+.kwf-richtext-editor ul,
+.kwf-richtext-editor ol {
+  margin: 0.5em 0;
+  padding-inline-start: 1.5em;
+}
+
+.kwf-richtext-editor ul {
+  list-style-type: disc;
+}
+
+.kwf-richtext-editor ol {
+  list-style-type: decimal;
+}
+
+.kwf-richtext-editor li {
+  margin: 0.25em 0;
+}
+
+/* ========================================
+   Color Field Styles
+   ======================================== */
+
+.kwf-color-field {
+  @apply relative;
+}
+
+.kwf-color-input-wrapper {
+  @apply relative;
+}
+
+.kwf-color-swatch-btn {
+  @apply flex items-center gap-2 w-full min-w-0 px-3 py-2 border border-kwf-control-border rounded-kwf hover:border-kwf-primary transition-colors;
+}
+
+/* The inset ring is mixed from the text colour so a swatch matching the
+   background — the default #000000 on a dark theme — still has an edge. */
+.kwf-color-swatch {
+  @apply w-8 h-8 shrink-0 rounded border border-kwf-border;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kwf-text, #212121) 22%, transparent);
+}
+
+/* `min-w-0`: an <input> has an intrinsic width of ~20 characters, and a flex
+   item will not shrink below its content without it — the hex field pushed
+   21px out of a quarter-width column. */
+.kwf-color-text-input {
+  @apply flex-1 min-w-0 w-full border-none bg-transparent text-kwf-text uppercase text-sm font-mono;
+}
+
+.kwf-color-native-input {
+  @apply absolute inset-0 w-full h-full opacity-0 cursor-pointer;
+}
+
+/* Placed by the floating layer it sits in, outside the field. */
+.kwf-color-dropdown {
+  @apply p-3 bg-kwf-background border border-kwf-border rounded-lg shadow-lg;
+}
+
+.kwf-color-presets {
+  @apply grid grid-cols-7 gap-1;
+}
+
+.kwf-color-preset {
+  @apply w-6 h-6 rounded border border-kwf-border hover:scale-110 transition-transform;
+}
+
+.kwf-color-preset-active {
+  @apply ring-2 ring-kwf-primary;
+}
+
+.kwf-color-custom {
+  @apply mt-2 pt-2 border-t border-kwf-border;
+}
+
+.kwf-color-picker-large {
+  @apply w-full h-8 cursor-pointer;
+}
+
+/* ========================================
+   Multi-Select Field Styles
+   ======================================== */
+
+.kwf-multiselect-field {
+  @apply relative;
+}
+
+.kwf-multiselect-control {
+  @apply flex items-center gap-2 min-h-[42px] px-3 py-1.5 bg-kwf-background border border-kwf-control-border rounded-kwf cursor-text transition-colors;
+}
+
+.kwf-multiselect-focused,
+.kwf-multiselect-control:focus-within {
+  @apply border-kwf-primary ring-1 ring-kwf-primary;
+}
+
+.kwf-multiselect-values {
+  @apply flex flex-1 flex-wrap items-center gap-1;
+}
+
+.kwf-multiselect-chip {
+  @apply inline-flex items-center gap-1 px-2 py-0.5 text-sm bg-kwf-primary/10 text-kwf-primary rounded;
+}
+
+.kwf-chip-outline {
+  @apply bg-transparent border border-kwf-primary;
+}
+
+.kwf-chip-filled {
+  @apply bg-kwf-primary-solid text-kwf-on-primary;
+}
+
+.kwf-multiselect-chip-remove {
+  @apply w-4 h-4 flex items-center justify-center rounded-full hover:bg-kwf-primary/20;
+}
+
+.kwf-multiselect-input {
+  @apply flex-1 min-w-[80px] border-none bg-transparent text-kwf-text outline-none;
+}
+
+.kwf-multiselect-placeholder {
+  @apply text-kwf-text-placeholder;
+}
+
+.kwf-multiselect-actions {
+  @apply flex items-center gap-1;
+}
+
+.kwf-multiselect-clear {
+  @apply w-5 h-5 flex items-center justify-center text-kwf-text-secondary hover:text-kwf-text rounded;
+}
+
+.kwf-multiselect-arrow {
+  @apply text-xs text-kwf-text-secondary transition-transform;
+}
+
+.kwf-multiselect-arrow.kwf-open {
+  @apply rotate-180;
+}
+
+/* Placed by the floating layer it sits in, outside the field. */
+.kwf-multiselect-dropdown {
+  @apply max-h-60 overflow-y-auto bg-kwf-background border border-kwf-border rounded-lg shadow-lg;
+}
+
+.kwf-multiselect-select-all {
+  @apply flex justify-between px-3 py-2 border-b border-kwf-border;
+}
+
+.kwf-multiselect-select-all-btn,
+.kwf-multiselect-clear-all-btn {
+  @apply text-sm text-kwf-primary hover:underline;
+}
+
+.kwf-multiselect-options {
+  @apply py-1;
+}
+
+.kwf-multiselect-group-label {
+  @apply px-3 py-1 text-xs font-medium text-kwf-text-secondary uppercase tracking-wider;
+}
+
+.kwf-multiselect-option {
+  @apply flex items-center gap-2 px-3 py-2 cursor-pointer hover:bg-kwf-surface transition-colors;
+}
+
+.kwf-multiselect-option.kwf-selected {
+  @apply bg-kwf-primary/5;
+}
+
+.kwf-multiselect-option.kwf-disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.kwf-multiselect-option.kwf-active {
+  @apply bg-kwf-surface;
+}
+
+.kwf-multiselect-option-checkbox {
+  @apply inline-flex items-center justify-center w-4 h-4 shrink-0 rounded border border-kwf-control-border bg-kwf-background text-kwf-on-primary;
+}
+
+.kwf-multiselect-option-checkbox.kwf-on {
+  @apply bg-kwf-primary-solid border-kwf-primary-solid;
+}
+
+.kwf-multiselect-empty {
+  @apply px-3 py-4 text-center text-kwf-text-secondary;
+}
+
+.kwf-multiselect-footer {
+  @apply px-3 py-2 text-sm text-kwf-text-secondary border-t border-kwf-border;
+}
+
+/* ========================================
+   Checkbox Group Field Styles
+   ======================================== */
+
+.kwf-checkbox-group-field {
+  @apply relative;
+}
+
+.kwf-checkbox-group-select-all {
+  @apply mb-3 pb-3 border-b border-kwf-border;
+}
+
+.kwf-checkbox-group-options {
+  @apply space-y-2;
+}
+
+.kwf-checkbox-group-options.kwf-layout-horizontal {
+  @apply flex flex-wrap gap-4;
+}
+
+.kwf-checkbox-group-options.kwf-layout-grid {
+  @apply grid gap-3;
+}
+
+.kwf-checkbox-group-options.kwf-grid-cols-2 {
+  @apply grid-cols-2;
+}
+
+.kwf-checkbox-group-options.kwf-grid-cols-3 {
+  @apply grid-cols-3;
+}
+
+.kwf-checkbox-group-options.kwf-grid-cols-4 {
+  @apply grid-cols-4;
+}
+
+.kwf-checkbox-wrapper {
+  @apply flex items-start gap-2 cursor-pointer;
+}
+
+.kwf-checkbox-input {
+  @apply w-4 h-4 mt-0.5 accent-kwf-primary cursor-pointer;
+}
+
+.kwf-checkbox-content {
+  @apply flex flex-col;
+}
+
+.kwf-checkbox-label-text {
+  @apply text-sm text-kwf-text;
+}
+
+.kwf-checkbox-description {
+  @apply text-xs text-kwf-text-secondary;
+}
+
+/* ========================================
+   Date/Time Field Styles
+   ======================================== */
+
+.kwf-datetime-field,
+.kwf-daterange-field {
+  @apply relative;
+}
+
+.kwf-date-input-wrapper,
+.kwf-datetime-input-wrapper,
+.kwf-daterange-input-wrapper {
+  @apply relative flex items-center;
+}
+
+.kwf-datetime-trigger,
+.kwf-daterange-trigger {
+  @apply flex items-center justify-between gap-2 w-full min-w-0 px-3 py-2 bg-kwf-background border border-kwf-control-border rounded-kwf cursor-pointer hover:border-kwf-primary transition-colors;
+}
+
+/* The clear button, when shown, sits between the value and the calendar
+   icon: the value leaves room for it and the icon stays at the end. Padding
+   the whole control instead pushed the icon inwards, leaving the button
+   after it and a gap at the end. */
+.kwf-date-trigger:has(+ .kwf-date-clear) .kwf-date-value,
+.kwf-datetime-trigger:has(+ .kwf-datetime-clear) .kwf-datetime-value,
+.kwf-daterange-trigger:has(+ .kwf-daterange-clear) .kwf-daterange-value {
+  @apply me-6;
+}
+
+/* One line, truncated. In a narrow column "Select date range..." wrapped
+   onto two lines inside a single-line control, with the icon mid-line. */
+.kwf-datetime-value,
+.kwf-daterange-value {
+  @apply flex-1 min-w-0 truncate text-start text-kwf-text;
+}
+
+/* Placeholder text in a picker that holds no value. Its own name: as
+   `.kwf-placeholder` it also took the skeleton component's grey block. */
+.kwf-value-placeholder {
+  @apply text-kwf-text-placeholder;
+}
+
+.kwf-datetime-icon,
+.kwf-daterange-icon {
+  @apply text-kwf-text-secondary;
+}
+
+.kwf-date-clear,
+.kwf-datetime-clear,
+.kwf-daterange-clear {
+  @apply absolute end-10 w-5 h-5 flex items-center justify-center text-kwf-text-secondary hover:text-kwf-text;
+}
+
+.kwf-datetime-dropdown,
+.kwf-daterange-dropdown {
+  @apply absolute z-50 top-full start-0 mt-1 p-4 bg-kwf-background border border-kwf-border rounded-lg shadow-lg min-w-[280px];
+}
+
+.kwf-datetime-pickers {
+  @apply space-y-4;
+}
+
+.kwf-datetime-section-label,
+.kwf-daterange-input-label {
+  @apply block mb-1 text-xs font-medium text-kwf-text-secondary uppercase tracking-wider;
+}
+
+.kwf-datetime-date-input,
+.kwf-datetime-time-input,
+.kwf-daterange-date-input {
+  @apply w-full px-3 py-2 border border-kwf-control-border rounded bg-kwf-background text-kwf-text;
+}
+
+.kwf-datetime-actions,
+.kwf-daterange-actions {
+  @apply flex justify-end gap-2 mt-4 pt-3 border-t border-kwf-border;
+}
+
+.kwf-datetime-now-btn {
+  @apply px-3 py-1.5 text-sm text-kwf-text-secondary hover:text-kwf-text border border-kwf-border rounded hover:bg-kwf-surface;
+}
+
+.kwf-datetime-done-btn,
+.kwf-daterange-done-btn {
+  @apply px-3 py-1.5 text-sm text-kwf-on-primary bg-kwf-primary-solid rounded hover:bg-kwf-primary-solid-hover;
+}
+
+/* Beside the calendar from `sm` up, a short list down its side; above it on
+   a phone, a row that wraps. Stretched to the calendar's height, each button
+   was a column as tall as the month. */
+.kwf-daterange-presets {
+  @apply flex flex-wrap items-start content-start gap-2 mb-4 sm:flex-col sm:flex-nowrap sm:items-stretch sm:mb-0;
+}
+
+.kwf-daterange-preset-btn {
+  @apply px-2 py-1 text-xs text-start whitespace-nowrap border border-kwf-border rounded hover:bg-kwf-surface transition-colors;
+}
+
+.kwf-daterange-divider {
+  @apply border-t border-kwf-border my-3;
+}
+
+.kwf-daterange-inputs {
+  @apply flex items-end gap-2;
+}
+
+.kwf-daterange-input-group {
+  @apply flex-1;
+}
+
+.kwf-daterange-separator {
+  @apply pb-2 text-kwf-text-secondary;
+}
+
+/* ========================================
+   Range Field Styles
+   ======================================== */
+
+.kwf-range-field {
+  @apply relative;
+}
+
+.kwf-range-container {
+  @apply flex items-center gap-3;
+}
+
+.kwf-range-label {
+  @apply text-xs text-kwf-text-secondary whitespace-nowrap;
+}
+
+.kwf-range-track-container {
+  @apply relative flex-1 h-2;
+}
+
+.kwf-range-track {
+  @apply absolute inset-0 bg-kwf-border rounded-full;
+}
+
+.kwf-range-track-fill {
+  @apply absolute top-0 bottom-0 bg-kwf-primary rounded-full;
+}
+
+.kwf-range-handle {
+  @apply absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 bg-white border-2 border-kwf-primary rounded-full cursor-grab shadow transition-transform;
+}
+
+.kwf-range-handle:hover {
+  @apply scale-110;
+}
+
+.kwf-range-handle.kwf-active {
+  @apply scale-125 cursor-grabbing;
+}
+
+.kwf-range-handle-tooltip {
+  @apply absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-0.5 text-xs text-white bg-kwf-text rounded opacity-0 pointer-events-none transition-opacity;
+}
+
+.kwf-range-handle:hover .kwf-range-handle-tooltip,
+.kwf-range-handle.kwf-active .kwf-range-handle-tooltip {
+  @apply opacity-100;
+}
+
+.kwf-range-inputs {
+  @apply flex items-center gap-2 mt-3;
+}
+
+.kwf-range-input-group {
+  @apply flex-1;
+}
+
+.kwf-range-input-label {
+  @apply block mb-1 text-xs text-kwf-text-secondary;
+}
+
+.kwf-range-input {
+  @apply w-full px-2 py-1 text-sm border border-kwf-control-border rounded;
+}
+
+.kwf-range-input-separator {
+  @apply text-kwf-text-secondary mt-5;
+}
+
+.kwf-range-value-display {
+  @apply mt-2 text-center text-sm text-kwf-text-secondary;
+}
+
+/* ========================================
+   QR Code Field Styles
+   ======================================== */
+
+.kwf-qrcode-field {
+  @apply relative;
+}
+
+.kwf-qrcode-container {
+  @apply flex flex-col items-center gap-4;
+}
+
+.kwf-qrcode-canvas {
+  @apply border border-kwf-border rounded;
+}
+
+.kwf-qrcode-input-wrapper {
+  @apply relative w-full max-w-xs;
+}
+
+.kwf-qrcode-download-btn {
+  @apply absolute end-2 top-1/2 -translate-y-1/2 text-kwf-text-secondary hover:text-kwf-primary;
+}
+
+/* ========================================
+   Google Map Field Styles
+   ======================================== */
+
+.kwf-googlemap-field {
+  @apply relative;
+}
+
+.kwf-map-search {
+  @apply flex gap-2 mb-3;
+}
+
+.kwf-map-search-input {
+  @apply flex-1 px-3 py-2 border border-kwf-control-border rounded-kwf;
+}
+
+.kwf-map-search-btn {
+  @apply px-3 py-2 bg-kwf-primary-solid text-kwf-on-primary rounded-kwf hover:bg-kwf-primary-solid-hover;
+}
+
+.kwf-map-container {
+  @apply relative border border-kwf-border rounded-lg overflow-hidden bg-kwf-surface;
+}
+
+.kwf-map-placeholder {
+  @apply relative w-full h-full flex flex-col items-center justify-center;
+}
+
+.kwf-map-grid {
+  @apply absolute inset-0 grid grid-cols-3 grid-rows-3 gap-px opacity-20;
+}
+
+.kwf-map-grid-cell {
+  @apply bg-kwf-border;
+}
+
+.kwf-map-marker {
+  @apply text-4xl z-10;
+}
+
+.kwf-map-coords-overlay {
+  @apply absolute bottom-2 start-2 px-2 py-1 text-xs bg-kwf-background/80 rounded;
+}
+
+.kwf-map-hint {
+  @apply mt-2 text-sm text-kwf-text-secondary;
+}
+
+.kwf-map-inputs {
+  @apply flex items-end gap-3 mt-3;
+}
+
+.kwf-map-input-group {
+  @apply flex-1;
+}
+
+.kwf-map-input-label {
+  @apply block mb-1 text-xs text-kwf-text-secondary;
+}
+
+.kwf-map-coord-input {
+  @apply w-full px-2 py-1 text-sm border border-kwf-control-border rounded;
+}
+
+.kwf-map-open-btn {
+  @apply px-3 py-2 text-xl border border-kwf-border rounded hover:bg-kwf-surface;
+}
+
+.kwf-map-address {
+  @apply mt-2 text-sm text-kwf-text-secondary;
+}
+
+/* ========================================
+   Progress Circle Field Styles
+   ======================================== */
+
+.kwf-progress-circle-field {
+  @apply flex flex-col items-center;
+}
+
+.kwf-progress-circle-container {
+  @apply relative;
+}
+
+.kwf-progress-circle-svg {
+  @apply transform -rotate-90;
+}
+
+.kwf-progress-circle-value {
+  @apply absolute inset-0 flex items-center justify-center text-lg font-semibold text-kwf-text;
+}
+
+/* ========================================
+   Breadcrumb Field Styles
+   ======================================== */
+
+.kwf-breadcrumb-field {
+  @apply mb-0;
+}
+
+.kwf-breadcrumb-list {
+  @apply flex items-center flex-wrap gap-1 list-none p-0 m-0;
+}
+
+.kwf-breadcrumb-item {
+  @apply flex items-center;
+}
+
+.kwf-breadcrumb-link {
+  @apply text-sm text-kwf-primary hover:underline;
+}
+
+.kwf-breadcrumb-home {
+  @apply text-base;
+}
+
+.kwf-breadcrumb-current {
+  @apply text-sm text-kwf-text font-medium;
+}
+
+.kwf-breadcrumb-text {
+  @apply text-sm text-kwf-text-secondary;
+}
+
+.kwf-breadcrumb-separator {
+  @apply mx-2 text-kwf-text-secondary;
+}
+
+.kwf-breadcrumb-icon {
+  @apply me-1;
+}
+
+/* ========================================
+   Menu Field Styles
+   ======================================== */
+
+.kwf-menu-field {
+  @apply relative inline-block;
+}
+
+.kwf-menu-trigger {
+  @apply flex items-center gap-2 px-4 py-2 bg-kwf-background border border-kwf-border rounded-kwf hover:bg-kwf-surface transition-colors;
+}
+
+.kwf-menu-trigger.kwf-open {
+  @apply bg-kwf-surface;
+}
+
+.kwf-menu-trigger-arrow {
+  @apply text-xs text-kwf-text-secondary transition-transform;
+}
+
+.kwf-menu-trigger.kwf-open .kwf-menu-trigger-arrow {
+  @apply rotate-180;
+}
+
+/* Radix places the menu and its submenus (side, offset, flipping at the
+   viewport edge). These rules positioned it too: an absolute box inside
+   Radix's measured wrapper measured 0×0, so flipping worked against an empty
+   box and menus ran off the screen. */
+.kwf-menu-dropdown {
+  @apply z-50 min-w-[180px] bg-kwf-background border border-kwf-border rounded-lg shadow-lg overflow-hidden;
+}
+
+.kwf-menu-list {
+  @apply list-none p-0 m-0 py-1;
+}
+
+.kwf-menu-item {
+  @apply relative flex items-center gap-2 px-4 py-2 text-sm text-kwf-text cursor-pointer hover:bg-kwf-surface transition-colors;
+}
+
+.kwf-menu-item.kwf-disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.kwf-menu-item-icon {
+  @apply text-base;
+}
+
+.kwf-menu-item-arrow {
+  @apply ms-auto text-kwf-text-secondary;
+}
+
+.kwf-menu-divider {
+  @apply my-1 border-t border-kwf-border;
+}
+
+/* ========================================
+   Placeholder Field Styles
+   ======================================== */
+
+.kwf-placeholder {
+  @apply bg-kwf-surface rounded overflow-hidden;
+}
+
+.kwf-placeholder-animated {
+  @apply animate-pulse;
+  /* Two pulses, then still: content that moves for more than five seconds
+     needs a way to stop it (WCAG 2.2.2), and the pulse ran for as long as
+     the page was open. */
+  animation-iteration-count: 2;
+}
+
+.kwf-placeholder-text {
+  @apply space-y-2;
+}
+
+.kwf-placeholder-line {
+  @apply h-4 bg-kwf-border rounded;
+}
+
+.kwf-placeholder-line-short {
+  @apply w-3/4;
+}
+
+.kwf-placeholder-line-title {
+  @apply w-1/2 h-5;
+}
+
+.kwf-placeholder-line-name {
+  @apply w-24 h-4;
+}
+
+.kwf-placeholder-line-role {
+  @apply w-16 h-3;
+}
+
+.kwf-placeholder-image {
+  @apply flex items-center justify-center;
+}
+
+.kwf-placeholder-image-icon {
+  @apply w-12 h-12 text-kwf-border;
+}
+
+.kwf-placeholder-card {
+  @apply border border-kwf-border rounded-lg overflow-hidden;
+}
+
+.kwf-placeholder-card-image {
+  @apply bg-kwf-border;
+}
+
+.kwf-placeholder-card-content {
+  @apply p-4 space-y-2;
+}
+
+.kwf-placeholder-avatar-group {
+  @apply flex items-center gap-3;
+}
+
+.kwf-placeholder-avatar {
+  @apply rounded-full bg-kwf-border;
+}
+
+.kwf-placeholder-avatar-text {
+  @apply space-y-1;
+}
+
+.kwf-placeholder-table {
+  @apply border border-kwf-border rounded;
+}
+
+.kwf-placeholder-table-header,
+.kwf-placeholder-table-row {
+  @apply flex;
+}
+
+.kwf-placeholder-table-header {
+  @apply bg-kwf-surface border-b border-kwf-border;
+}
+
+.kwf-placeholder-table-cell {
+  @apply flex-1 h-8 m-1 bg-kwf-border rounded;
+}
+
+.kwf-placeholder-header-cell {
+  @apply bg-kwf-border/50;
+}
+
+.kwf-placeholder-graph {
+  @apply flex flex-col justify-end p-4;
+}
+
+.kwf-placeholder-graph-bars {
+  @apply flex items-end justify-between flex-1 gap-2;
+}
+
+.kwf-placeholder-bar {
+  @apply flex-1 bg-kwf-border rounded-t;
+}
+
+.kwf-placeholder-graph-axis-x {
+  @apply h-0.5 bg-kwf-border mt-2;
+}
+
+.kwf-placeholder-graph-axis-y {
+  @apply absolute start-4 top-4 bottom-4 w-0.5 bg-kwf-border;
+}
+
+/* ========================================
+   Modal Field Styles
+   ======================================== */
+
+/* The overlay is the fixed, full-viewport box and the dialog is its child
+   (see ModalField). Auto margins centre the dialog vertically while it fits
+   and, unlike align-items: center, never push a taller one above the top of
+   the screen, where it could not be scrolled to; the overlay scrolls
+   instead. */
+.kwf-modal-overlay {
+  @apply fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4;
+}
+
+.kwf-modal {
+  @apply relative my-auto w-full bg-kwf-background rounded-xl shadow-2xl overflow-hidden;
+}
+
+.kwf-modal-sm {
+  @apply max-w-sm;
+}
+
+.kwf-modal-md {
+  @apply max-w-md;
+}
+
+.kwf-modal-lg {
+  @apply max-w-lg;
+}
+
+.kwf-modal-xl {
+  @apply max-w-xl;
+}
+
+.kwf-modal-full {
+  @apply max-w-full mx-4;
+}
+
+.kwf-modal-header {
+  @apply flex items-center justify-between px-6 py-4 border-b border-kwf-border;
+}
+
+.kwf-modal-title {
+  @apply text-lg font-semibold text-kwf-text;
+}
+
+.kwf-modal-close {
+  @apply w-8 h-8 flex items-center justify-center text-xl text-kwf-text-secondary hover:text-kwf-text rounded-lg hover:bg-kwf-surface transition-colors;
+}
+
+.kwf-modal-content {
+  @apply px-6 py-4 max-h-[60vh] overflow-y-auto;
+}
+
+.kwf-modal-footer {
+  @apply flex justify-end gap-3 px-6 py-4 border-t border-kwf-border;
+}
+
+.kwf-modal-placeholder {
+  @apply py-8 text-center text-kwf-text-secondary;
+}
+
+/* ========================================
+   Button Styles
+   ======================================== */
+
+/* Every variant carries a 1px border — transparent where the variant has
+   none — so all buttons share one box height. The bordered secondary style
+   was 2px taller than the filled ones, so a Submit and a Reset side by side
+   never lined up. */
+.kwf-button {
+  @apply inline-flex items-center justify-center font-medium rounded-kwf transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 border border-transparent;
+}
+
+.kwf-button-sm {
+  @apply px-3 py-1.5 text-sm;
+}
+
+.kwf-button-md {
+  @apply px-4 py-2 text-base;
+}
+
+.kwf-button-lg {
+  @apply px-6 py-3 text-lg;
+}
+
+.kwf-button-primary {
+  @apply bg-kwf-primary-solid text-kwf-on-primary hover:bg-kwf-primary-solid-hover focus:ring-kwf-primary;
+}
+
+.kwf-button-secondary {
+  @apply bg-kwf-surface text-kwf-text border border-kwf-border hover:bg-kwf-background focus:ring-kwf-primary;
+}
+
+.kwf-button-danger {
+  @apply bg-kwf-error-solid text-kwf-on-primary hover:brightness-90 focus:ring-kwf-error;
+}
+
+.kwf-button-outline {
+  @apply bg-transparent border border-kwf-primary text-kwf-primary hover:bg-kwf-primary/10 focus:ring-kwf-primary;
+}
+
+.kwf-button-ghost {
+  @apply bg-transparent text-kwf-text hover:bg-kwf-surface focus:ring-kwf-border;
+}
+
+.kwf-button-full-width {
+  @apply w-full;
+}
+
+.kwf-button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+/* ========================================
+   Embedded Form Field Styles
+   ======================================== */
+
+.kwf-embedded-form {
+  @apply relative;
+}
+
+.kwf-embedded-form-bordered {
+  @apply border border-kwf-border rounded-lg p-4;
+}
+
+.kwf-embedded-form-loading {
+  @apply flex items-center justify-center gap-3 py-8 text-kwf-text-secondary;
+}
+
+.kwf-embedded-form-spinner {
+  @apply w-5 h-5 border-2 border-kwf-primary border-t-transparent rounded-full animate-spin;
+}
+
+.kwf-embedded-form-error {
+  @apply flex items-center gap-2 px-4 py-3 text-kwf-error-text bg-kwf-error/10 rounded-lg;
+}
+
+.kwf-embedded-form-placeholder {
+  @apply flex flex-col items-center gap-2 py-8 text-center;
+}
+
+.kwf-embedded-form-id {
+  @apply text-sm font-mono text-kwf-text-secondary;
+}
+
+.kwf-embedded-form-hint {
+  @apply text-sm text-kwf-text-secondary;
+}
+
+/* ========================================
+   Slot Field Styles
+   ======================================== */
+
+.kwf-slot {
+  @apply relative;
+}
+
+.kwf-slot-empty {
+  @apply flex flex-col items-center justify-center gap-1 py-8 border-2 border-dashed border-kwf-border rounded-lg bg-kwf-surface/50;
+}
+
+.kwf-slot-empty-label {
+  @apply text-sm font-medium text-kwf-text-secondary;
+}
+
+.kwf-slot-empty-hint {
+  @apply text-xs text-kwf-text-secondary;
+}
+
+/* ========================================
+   HTML Field Styles
+   ======================================== */
+
+.kwf-html-field {
+  @apply mb-0;
+}
+
+/* Sanitized HTML content. `@apply prose` was used here, but that requires
+   @tailwindcss/typography which is not a dependency — the utility did not
+   exist and broke any build that processed this file. These are the handful
+   of typographic resets that block of markup actually needs. */
+.kwf-html-content {
+  @apply max-w-none text-kwf-text;
+}
+
+.kwf-html-content :is(h1, h2, h3, h4, h5, h6) {
+  @apply font-semibold text-kwf-text mt-4 mb-2;
+}
+
+.kwf-html-content p {
+  @apply mb-2;
+}
+
+.kwf-html-content :is(ul, ol) {
+  @apply mb-2 ps-5;
+}
+
+.kwf-html-content ul {
+  @apply list-disc;
+}
+
+.kwf-html-content ol {
+  @apply list-decimal;
+}
+
+.kwf-html-content a {
+  @apply text-kwf-primary underline;
+}
+
+.kwf-html-content a {
+  @apply text-kwf-primary;
+}
+
+.kwf-html-content img {
+  @apply rounded;
+}
+
+/* ========================================
+   Cell & Header Cell Styles
+   ======================================== */
+
+.kwf-cell {
+  @apply p-2;
+}
+
+.kwf-cell-align-left {
+  @apply text-left;
+}
+
+.kwf-cell-align-center {
+  @apply text-center;
+}
+
+.kwf-cell-align-right {
+  @apply text-right;
+}
+
+/* A cell is a grid item, not a table cell, so `vertical-align` did
+   nothing. Its content is laid out as a column within the cell's full
+   height instead. */
+.kwf-cell-valign-top {
+  @apply flex flex-col justify-start;
+}
+
+.kwf-cell-valign-middle {
+  @apply flex flex-col justify-center;
+}
+
+.kwf-cell-valign-bottom {
+  @apply flex flex-col justify-end;
+}
+
+.kwf-header-cell {
+  @apply p-2 font-medium text-kwf-text bg-kwf-surface;
+}
+
+.kwf-header-cell-sortable {
+  @apply cursor-pointer select-none hover:bg-kwf-background transition-colors;
+}
+
+.kwf-header-cell-label {
+  @apply me-1;
+}
+
+.kwf-header-cell-sort {
+  @apply text-kwf-text-secondary;
+}
+
+/* ========================================
+   Column Group Field Styles
+   ======================================== */
+
+.kwf-column-group {
+  @apply w-full;
+  grid-template-columns: var(--kwf-columns, repeat(2, minmax(0, 1fr)));
+}
+
+/* The group measures its own width, so columns stack in a narrow sidebar as
+   well as on a phone. */
+.kwf-column-group-container {
+  container-type: inline-size;
+}
+
+@container (max-width: 480px) {
+  .kwf-column-group--stacks > .kwf-column-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.kwf-column-group-placeholder,
+.kwf-column-group-empty {
+  @apply p-4 border border-dashed border-kwf-border rounded-lg text-center text-kwf-text-secondary;
+}
+
+/* A spacer is invisible at runtime; in the designer it shows its extent. */
+.kwf-spacer--design {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  border: 1px dashed color-mix(in srgb, var(--kwf-text-secondary, #757575) 45%, transparent);
+  border-radius: var(--kwf-radius, 4px);
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0 6px,
+    color-mix(in srgb, var(--kwf-text-secondary, #757575) 8%, transparent) 6px 12px
+  );
+}
+
+.kwf-spacer-label {
+  font-size: 11px;
+  color: var(--kwf-text-secondary, #757575);
+}
+
+/* A collapsible section header's hover state.
+
+   This was `hover:bg-gray-100` on the component — a fixed near-white from
+   Tailwind's palette, so hovering a panel in a dark theme flashed the header
+   almost pure white and made its own label unreadable. Mixing the *text*
+   colour into the surface instead moves the right direction in either theme:
+   darker on light, lighter on dark, with no new token to thread through every
+   stylesheet. */
+.kwf-panel-header:hover:not(:disabled),
+.kwf-card-header:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--kwf-text) 7%, var(--kwf-surface));
+}
+
+/* Utilities last, so a utility on a component always wins. See the note at
+   the top of this file. */
+/* ========================================
+   Reduced motion and print
+   ======================================== */
+
+/* Spinners, pulses, slides and transitions — the inline ones too — stop for
+   people who ask their system for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .kwf-root *,
+  .kwf-root *::before,
+  .kwf-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* A printed form is read, not operated: no shadows or motion, no field cut
+   across a page break, and no controls that do nothing on paper. */
+@media print {
+  .kwf-root *,
+  .kwf-root *::before,
+  .kwf-root *::after {
+    box-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .kwf-root .kwf-field,
+  .kwf-root .kwf-panel,
+  .kwf-root .kwf-card {
+    break-inside: avoid;
+  }
+  .kwf-root .kwf-alert-dismiss,
+  .kwf-root .kwf-wizard-nav,
+  .kwf-root [data-kwf-portal] {
+    display: none !important;
+  }
+}
+
+@tailwind utilities;
