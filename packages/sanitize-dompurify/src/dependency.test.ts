@@ -7,10 +7,11 @@ import DOMPurify from 'dompurify';
  *
  * The range was `^3.0.0`, so a consumer's tree could keep any 3.x up to
  * 3.4.15 — inside GHSA-p98j-92pf-mc4p and GHSA-6688-9rhm-gjv2 — under the
- * package whose whole job is sanitising.
+ * package whose whole job is sanitising. 3.5.0 is the first release outside
+ * GHSA-qm7q-q8h9-jg8q and GHSA-hrxw-jjj6-2g2j (SAFE_FOR_TEMPLATES bypasses).
  */
 
-const FIRST_FIXED = '3.4.16';
+const FIRST_FIXED = '3.5.0';
 
 const parts = (version: string) => version.split('.').map(Number);
 const atLeast = (version: string, floor: string) => {
