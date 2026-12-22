@@ -100,7 +100,7 @@ Submitting logs `{ fullName: '…', email: '…', message: '…' }`. Values are 
 by each field's `name`, so give every field one; the form builder derives it
 from the label.
 
-## Form builder
+## The designer
 
 ```tsx
 'use client';
@@ -183,21 +183,29 @@ Choose from `default`, `dark`, `material`, `bootstrap` and `compact`. Themes are
 scoped to `[data-kwf-theme]`, so two forms on one page can use different ones.
 A custom theme is a set of `--kwf-*` custom properties, with no build step.
 
-### Next.js App Router
+## Server rendering and CSP
 
-The packages' entry points carry `"use client"`, so a Server Component can
-render `<KraftForm>` or `<FormBuilder>` directly, with no `dynamic(…, { ssr: false })`.
-Call `registerAllComponents()` in client code: the file that renders the form,
-or a `'use client'` module it imports. For server-only code, such as checking
-a schema in a route handler, use `@kraftwizard/forms-core/server` and
-`@kraftwizard/forms-builder/server`.
+Forms render on the server and hydrate. In the Next.js App Router the
+packages' entry points carry `"use client"`, so a Server Component can render
+`<KraftForm>` or `<FormBuilder>` directly, with no `dynamic(…, { ssr: false })`
+wrapper. Call `registerAllComponents()` in client code: the file that renders
+the form, or a `'use client'` module it imports. Calling it from a Server
+Component, such as a root layout, throws.
 
-### Content Security Policy
+For code that must run on the server, such as checking a schema in a route
+handler or verifying a licence, use `@kraftwizard/forms-core/server` and
+`@kraftwizard/forms-builder/server`, which carry no directive.
 
-Nothing evaluates strings as code, so no `'unsafe-eval'` is needed. Fields set
-inline `style` attributes, so `style-src-attr` needs `'unsafe-inline'`. To keep
-it off `<style>` elements, pass your policy's nonce as `nonce` on `<KraftForm>`
-or `<FormBuilder>`, or wrap a page in `<StyleNonceProvider nonce>`.
+Nothing evaluates strings as code, so a Content Security Policy without
+`'unsafe-eval'` works. The components set inline `style` attributes, so
+`style-src` needs `'unsafe-inline'`.
+
+To keep `'unsafe-inline'` off `<style>` elements, pass your policy's nonce as
+`nonce` on `<KraftForm>`, `<KraftFormProvider>` or `<FormBuilder>`, or wrap a
+page of forms in `<StyleNonceProvider nonce>`. It reaches the `<style>`
+elements that select lists, menus and dialogs add, so `style-src-elem` can be
+`'self' 'nonce-…'`. Server rendering still writes `style` attributes, which
+`style-src-attr 'unsafe-inline'` allows.
 
 ## Security
 
@@ -216,15 +224,23 @@ KraftWizard treats it as untrusted:
 
 To report a vulnerability, see the [security policy](packages/core/SECURITY.md).
 
-## Compatibility
+## Requirements
 
 | | Supported |
 |---|---|
 | React | 18 and 19 |
-| Browsers | Chrome and Edge 111+, Firefox 121+, Safari 16.2+ (older browsers render working forms with simpler styling) |
 | Node.js | 22 or later |
-| TypeScript | `moduleResolution` `bundler`, `node16` or `nodenext` |
+| TypeScript | `"moduleResolution"` set to `"bundler"`, `"node16"` or `"nodenext"` |
 | Modules | ESM and CommonJS |
+
+The older `"node"` (`node10`) resolution doesn't read `exports`, so it finds
+the main entries but not subpaths such as
+`@kraftwizard/forms-core/server/validate`.
+
+## Browser support
+
+Forms look as designed in Chrome and Edge 111+, Firefox 121+ and Safari 16.2+.
+Older browsers still render working forms, without some tints and alignment.
 
 Every release is tested on React 18 and 19, built into Vite and Next.js apps
 from the packed packages, and run in Chromium, Firefox, WebKit and on Android
